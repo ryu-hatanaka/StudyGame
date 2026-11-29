@@ -1,0 +1,2 @@
+パス/対象ファイル名 filter=lfs diff=lfs merge=lfs -text
+Assets/_Project/Fonts/NotoSansJP[[:space:]]TMP.asset filter=lfs diff=lfs merge=lfs -text
