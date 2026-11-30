@@ -14,6 +14,8 @@ namespace StudyRPG.Presentation
         public static GameFlowService Flow { get; private set; }
         public static TMP_FontAsset JapaneseFont { get; private set; }
         public static bool IsInitialized { get; private set; }
+        public static BattleSession BattleSession { get; private set; }
+        public static BattleResult PendingBattleResult { get; private set; }
 
         /// <summary>画面遷移中に共有する実行時データを初期化します。</summary>
         public static void Initialize(
@@ -36,6 +38,34 @@ namespace StudyRPG.Presentation
             Flow = new GameFlowService();
             JapaneseFont = japaneseFont;
             IsInitialized = true;
+        }
+
+        /// <summary>開始したバトルを画面間で保持し、終了結果を後続画面へ渡します。</summary>
+        public static void SetBattle(BattleSession battleSession)
+        {
+            if (battleSession == null)
+            {
+                throw new ArgumentNullException(nameof(battleSession));
+            }
+
+            BattleSession = battleSession;
+            PendingBattleResult = null;
+        }
+
+        /// <summary>バトル終了結果を一度だけ後続画面へ渡すため保持します。</summary>
+        public static void SetPendingBattleResult(BattleResult battleResult)
+        {
+            if (battleResult == null)
+            {
+                throw new ArgumentNullException(nameof(battleResult));
+            }
+
+            if (PendingBattleResult != null)
+            {
+                return;
+            }
+
+            PendingBattleResult = battleResult;
         }
     }
 }

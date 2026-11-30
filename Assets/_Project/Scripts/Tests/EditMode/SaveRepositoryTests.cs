@@ -4,6 +4,7 @@ using NUnit.Framework;
 using StudyRPG.Domain;
 using StudyRPG.Infrastructure;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace StudyRPG.Tests.EditMode
 {
@@ -106,6 +107,7 @@ namespace StudyRPG.Tests.EditMode
             Directory.CreateDirectory(_testDirectory);
             File.WriteAllText(repository.SavePath, "{ broken json");
 
+            ExpectSaveReadFailureLog();
             Assert.Throws<InvalidSaveDataException>(() => repository.Load());
         }
 
@@ -117,6 +119,7 @@ namespace StudyRPG.Tests.EditMode
             Directory.CreateDirectory(_testDirectory);
             File.WriteAllText(repository.SavePath, "{}");
 
+            ExpectSaveReadFailureLog();
             Assert.Throws<InvalidSaveDataException>(() => repository.Load());
         }
 
@@ -145,6 +148,7 @@ namespace StudyRPG.Tests.EditMode
             Directory.CreateDirectory(_testDirectory);
             File.WriteAllText(repository.SavePath, "{\"metadata\":{\"schemaVersion\":0}}");
 
+            ExpectSaveReadFailureLog();
             Assert.Throws<InvalidSaveDataException>(() => repository.Load());
         }
 
@@ -176,6 +180,7 @@ namespace StudyRPG.Tests.EditMode
                 repository.SavePath,
                 "{\"metadata\":{\"schemaVersion\":0,\"schemaVersion\":1}}");
 
+            ExpectSaveReadFailureLog();
             Assert.Throws<InvalidSaveDataException>(() => repository.Load());
         }
 
@@ -239,6 +244,7 @@ namespace StudyRPG.Tests.EditMode
                 repository.SavePath,
                 "{\"schemaVersion\":99,\"player\":{\"level\":1,\"exp\":0}}");
 
+            ExpectSaveReadFailureLog();
             Assert.Throws<UnsupportedSaveSchemaException>(() => repository.Load());
         }
 
@@ -263,6 +269,12 @@ namespace StudyRPG.Tests.EditMode
             Assert.That(migrated.subjectProgress, Is.Empty);
             Assert.That(migrated.clearedUnits, Is.Empty);
             Assert.That(migrated.dailyProgress, Is.Not.Null);
+        }
+
+        /// <summary>読み込み失敗を呼び出し側へ返す際のエラーログを許可します。</summary>
+        private static void ExpectSaveReadFailureLog()
+        {
+            LogAssert.Expect(LogType.Error, "セーブデータの読み込みに失敗しました。");
         }
     }
 }

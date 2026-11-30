@@ -265,7 +265,7 @@ namespace StudyRPG.Presentation
                 return;
             }
 
-            SetMessage("単元の選択を保持しました。バトル画面は次の実装項目で接続します。");
+            SceneNavigator.Load("Battle");
         }
 
         private void SetMessage(string message)

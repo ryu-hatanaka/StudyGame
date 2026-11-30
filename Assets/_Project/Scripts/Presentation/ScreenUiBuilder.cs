@@ -74,7 +74,7 @@ namespace StudyRPG.Presentation
             label.fontSize = fontSize;
             label.alignment = TextAlignmentOptions.Center;
             label.color = Color.white;
-            label.enableWordWrapping = true;
+            label.textWrappingMode = TextWrappingModes.Normal;
             if (_font != null)
             {
                 label.font = _font;
@@ -92,6 +92,81 @@ namespace StudyRPG.Presentation
             rectTransform.pivot = new Vector2(0.5f, 0.5f);
             rectTransform.sizeDelta = new Vector2(900f, height);
             return button;
+        }
+
+        /// <summary>可変長テキストをスクロール表示する領域を生成します。</summary>
+        public TextMeshProUGUI AddScrollableLabel(
+            string name,
+            float anchorMinY,
+            float anchorMaxY,
+            int fontSize)
+        {
+            GameObject scrollObject = new GameObject(
+                name,
+                typeof(RectTransform),
+                typeof(Image),
+                typeof(ScrollRect));
+            scrollObject.transform.SetParent(_safeArea, false);
+            RectTransform scrollRectTransform = scrollObject.GetComponent<RectTransform>();
+            scrollRectTransform.anchorMin = new Vector2(0.08f, anchorMinY);
+            scrollRectTransform.anchorMax = new Vector2(0.92f, anchorMaxY);
+            scrollRectTransform.offsetMin = Vector2.zero;
+            scrollRectTransform.offsetMax = Vector2.zero;
+
+            Image scrollImage = scrollObject.GetComponent<Image>();
+            scrollImage.color = new Color(1f, 1f, 1f, 0.04f);
+
+            GameObject viewportObject = new GameObject(
+                "Viewport",
+                typeof(RectTransform),
+                typeof(Image),
+                typeof(Mask));
+            viewportObject.transform.SetParent(scrollObject.transform, false);
+            RectTransform viewportRect = viewportObject.GetComponent<RectTransform>();
+            viewportRect.anchorMin = Vector2.zero;
+            viewportRect.anchorMax = Vector2.one;
+            viewportRect.offsetMin = Vector2.zero;
+            viewportRect.offsetMax = Vector2.zero;
+            viewportObject.GetComponent<Image>().color = Color.white;
+            viewportObject.GetComponent<Mask>().showMaskGraphic = false;
+
+            GameObject contentObject = new GameObject(
+                "Content",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(TextMeshProUGUI));
+            contentObject.transform.SetParent(viewportObject.transform, false);
+            RectTransform contentRect = contentObject.GetComponent<RectTransform>();
+            contentRect.anchorMin = new Vector2(0f, 1f);
+            contentRect.anchorMax = new Vector2(1f, 1f);
+            contentRect.pivot = new Vector2(0.5f, 1f);
+            contentRect.sizeDelta = new Vector2(0f, 0f);
+
+            TextMeshProUGUI label = contentObject.GetComponent<TextMeshProUGUI>();
+            label.fontSize = fontSize;
+            label.alignment = TextAlignmentOptions.TopLeft;
+            label.color = Color.white;
+            label.textWrappingMode = TextWrappingModes.Normal;
+            label.text = "";
+            if (_font != null)
+            {
+                label.font = _font;
+            }
+
+            contentRect.offsetMin = new Vector2(24f, 0f);
+            contentRect.offsetMax = new Vector2(-24f, 0f);
+            ContentSizeFitter sizeFitter = contentObject.AddComponent<ContentSizeFitter>();
+            sizeFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            sizeFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            ScrollRect scrollRect = scrollObject.GetComponent<ScrollRect>();
+            scrollRect.viewport = viewportRect;
+            scrollRect.content = contentRect;
+            scrollRect.horizontal = false;
+            scrollRect.vertical = true;
+            scrollRect.movementType = ScrollRect.MovementType.Elastic;
+
+            return label;
         }
 
         public Transform CreateVerticalList(float topAnchor, float bottomAnchor)
@@ -214,7 +289,7 @@ namespace StudyRPG.Presentation
             label.text = text;
             label.alignment = TextAlignmentOptions.Center;
             label.color = Color.white;
-            label.enableWordWrapping = true;
+            label.textWrappingMode = TextWrappingModes.Normal;
             if (_font != null)
             {
                 label.font = _font;
