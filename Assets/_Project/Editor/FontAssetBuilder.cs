@@ -52,11 +52,15 @@ public static class FontAssetBuilder
         }
 
         AssetDatabase.CreateAsset(fontAsset, FONT_ASSET_PATH);
+        AssetDatabase.AddObjectToAsset(fontAsset.atlasTextures[0], fontAsset);
+        AssetDatabase.AddObjectToAsset(fontAsset.material, fontAsset);
         fontAsset.atlasPopulationMode = AtlasPopulationMode.Dynamic;
         fontAsset.isMultiAtlasTexturesEnabled = true;
         fontAsset.TryAddCharacters(BuildCharacterSet(), out uint[] missingCharacters);
 
         EditorUtility.SetDirty(fontAsset);
+        EditorUtility.SetDirty(fontAsset.material);
+        EditorUtility.SetDirty(fontAsset.atlasTextures[0]);
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
