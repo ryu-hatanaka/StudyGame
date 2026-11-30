@@ -1,0 +1,279 @@
+using System;
+using System.Collections.Generic;
+using StudyRPG.Domain;
+using TMPro;
+using UnityEngine;
+
+namespace StudyRPG.Presentation
+{
+    /// <summary>ホーム・科目選択・単元選択の表示と入力を担当します。</summary>
+    public sealed class GameFlowScreenPresenter : MonoBehaviour
+    {
+        public const string HOME_SCENE_NAME = "Home";
+        public const string SUBJECT_SELECT_SCENE_NAME = "SubjectSelect";
+        public const string UNIT_SELECT_SCENE_NAME = "UnitSelect";
+        public const string BOOTSTRAP_SCENE_NAME = "Bootstrap";
+
+        private enum ScreenKind
+        {
+            Home,
+            SubjectSelect,
+            UnitSelect
+        }
+
+        [SerializeField] private ScreenKind _screenKind;
+
+        private TextMeshProUGUI _messageText;
+
+        /// <summary>共有状態を確認して、現在のシーンに対応するUIを構築します。</summary>
+        private void Start()
+        {
+            if (!GameFlowRuntime.IsInitialized)
+            {
+                SceneNavigator.Load(BOOTSTRAP_SCENE_NAME);
+                return;
+            }
+
+            ScreenUiBuilder ui = ScreenUiBuilder.Create(
+                _screenKind + "Canvas",
+                GameFlowRuntime.JapaneseFont);
+
+            switch (_screenKind)
+            {
+                case ScreenKind.Home:
+                    BuildHome(ui);
+                    break;
+                case ScreenKind.SubjectSelect:
+                    BuildSubjectSelect(ui);
+                    break;
+                case ScreenKind.UnitSelect:
+                    BuildUnitSelect(ui);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(_screenKind));
+            }
+        }
+
+        private void BuildHome(ScreenUiBuilder ui)
+        {
+            SaveData saveData = GameFlowRuntime.SaveData;
+            ui.AddLabel("ホーム", 0.92f, 90f, 58);
+            ui.AddLabel(
+                "レベル " + saveData.player.level + "　EXP " + saveData.player.exp,
+                0.79f,
+                90f,
+                42);
+            ui.AddLabel(
+                "連続学習 " + saveData.dailyProgress.streakDays + " 日",
+                0.68f,
+                80f,
+                38);
+            ui.AddButton("科目を選ぶ", 0.48f, 140f, OpenSubjectSelect);
+            ui.AddButton("復習戦", 0.32f, 140f, ShowReviewNotReady);
+            _messageText = ui.AddLabel("", 0.19f, 120f, 30);
+        }
+
+        private void BuildSubjectSelect(ScreenUiBuilder ui)
+        {
+            ui.AddLabel("科目を選択", 0.92f, 90f, 54);
+            Transform list = ui.CreateVerticalList(0.81f, 0.13f);
+            HashSet<string> availableSubjectIds = GetAvailableSubjectIds();
+            SubjectDefinition[] subjects = SubjectDefinition.GetAll();
+
+            for (int index = 0; index < subjects.Length; index++)
+            {
+                SubjectDefinition subject = subjects[index];
+                if (!availableSubjectIds.Contains(subject.Id))
+                {
+                    continue;
+                }
+
+                string subjectId = subject.Id;
+                int mastery = GetSubjectCorrectRate(subjectId);
+                ui.AddListButton(
+                    list,
+                    subject.DisplayName + "\n正答率 " + mastery + "%",
+                    delegate
+                    {
+                        GameFlowRuntime.Flow.SelectSubject(subjectId);
+                        SceneNavigator.Load(UNIT_SELECT_SCENE_NAME);
+                    });
+            }
+
+            ui.AddButton("ホームへ戻る", 0.06f, 100f, OpenHome);
+        }
+
+        private void BuildUnitSelect(ScreenUiBuilder ui)
+        {
+            SubjectDefinition subject;
+            if (!SubjectDefinition.TryGetById(GameFlowRuntime.Flow.SelectedSubjectId, out subject))
+            {
+                SceneNavigator.Load(SUBJECT_SELECT_SCENE_NAME);
+                return;
+            }
+
+            ui.AddLabel(subject.DisplayName + "：単元を選択", 0.92f, 90f, 48);
+            Transform list = ui.CreateVerticalList(0.82f, 0.3f);
+            List<KeyValuePair<string, int>> units = GetUnitQuestionCounts(subject.Id);
+            foreach (KeyValuePair<string, int> unit in units)
+            {
+                string unitId = unit.Key;
+                int questionCount = unit.Value;
+                bool isCleared = IsUnitCleared(unitId);
+                string clearBadge = isCleared ? "　クリア済み" : "";
+                ui.AddListButton(
+                    list,
+                    unitId + "\n問題数 " + questionCount + clearBadge,
+                    delegate
+                    {
+                        IReadOnlyList<QuestionData> questions =
+                            GameFlowRuntime.Catalog.GetBySubjectAndUnit(subject.Id, unitId);
+                        if (questions.Count == 0)
+                        {
+                            SetMessage("この単元には問題がないため開始できません。");
+                            return;
+                        }
+
+                        GameFlowRuntime.Flow.SelectUnit(unitId);
+                        SetMessage(unitId + " を選択しました。");
+                    });
+            }
+
+            _messageText = ui.AddLabel("", 0.23f, 110f, 28);
+            ui.AddButton("この単元で学習を開始", 0.13f, 110f, StartSelectedUnit);
+            ui.AddButton("科目選択へ戻る", 0.045f, 90f, OpenSubjectSelect);
+        }
+
+        private HashSet<string> GetAvailableSubjectIds()
+        {
+            HashSet<string> subjectIds = new HashSet<string>(StringComparer.Ordinal);
+            IReadOnlyList<QuestionData> questions = GameFlowRuntime.Catalog.Questions;
+            for (int index = 0; index < questions.Count; index++)
+            {
+                QuestionData question = questions[index];
+                if (question != null && !string.IsNullOrWhiteSpace(question.subjectId))
+                {
+                    subjectIds.Add(question.subjectId);
+                }
+            }
+
+            return subjectIds;
+        }
+
+        private int GetSubjectCorrectRate(string subjectId)
+        {
+            long answeredCount = 0;
+            long correctCount = 0;
+            SubjectProgress[] progressItems = GameFlowRuntime.SaveData.subjectProgress;
+            for (int index = 0; index < progressItems.Length; index++)
+            {
+                SubjectProgress progress = progressItems[index];
+                if (progress != null &&
+                    string.Equals(progress.subjectId, subjectId, StringComparison.Ordinal))
+                {
+                    answeredCount += progress.answeredCount;
+                    correctCount += progress.correctCount;
+                }
+            }
+
+            return answeredCount == 0
+                ? 0
+                : (int)Math.Round(correctCount * 100d / answeredCount);
+        }
+
+        private List<KeyValuePair<string, int>> GetUnitQuestionCounts(string subjectId)
+        {
+            Dictionary<string, int> questionCounts =
+                new Dictionary<string, int>(StringComparer.Ordinal);
+            List<string> unitOrder = new List<string>();
+            IReadOnlyList<QuestionData> questions = GameFlowRuntime.Catalog.GetBySubject(subjectId);
+            for (int index = 0; index < questions.Count; index++)
+            {
+                QuestionData question = questions[index];
+                if (question == null || string.IsNullOrWhiteSpace(question.unitId))
+                {
+                    continue;
+                }
+
+                int count;
+                if (questionCounts.TryGetValue(question.unitId, out count))
+                {
+                    questionCounts[question.unitId] = count + 1;
+                }
+                else
+                {
+                    questionCounts.Add(question.unitId, 1);
+                    unitOrder.Add(question.unitId);
+                }
+            }
+
+            List<KeyValuePair<string, int>> units =
+                new List<KeyValuePair<string, int>>(unitOrder.Count);
+            for (int index = 0; index < unitOrder.Count; index++)
+            {
+                string unitId = unitOrder[index];
+                units.Add(new KeyValuePair<string, int>(unitId, questionCounts[unitId]));
+            }
+
+            return units;
+        }
+
+        private bool IsUnitCleared(string unitId)
+        {
+            ClearedUnitProgress[] clearedUnits = GameFlowRuntime.SaveData.clearedUnits;
+            for (int index = 0; index < clearedUnits.Length; index++)
+            {
+                ClearedUnitProgress progress = clearedUnits[index];
+                if (progress != null &&
+                    string.Equals(progress.unitId, unitId, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void OpenHome()
+        {
+            SceneNavigator.Load(HOME_SCENE_NAME);
+        }
+
+        private void OpenSubjectSelect()
+        {
+            SceneNavigator.Load(SUBJECT_SELECT_SCENE_NAME);
+        }
+
+        private void ShowReviewNotReady()
+        {
+            SetMessage("復習戦は後続の実装項目で接続します。");
+        }
+
+        private void StartSelectedUnit()
+        {
+            string subjectId = GameFlowRuntime.Flow.SelectedSubjectId;
+            string unitId = GameFlowRuntime.Flow.SelectedUnitId;
+            if (string.IsNullOrWhiteSpace(subjectId) || string.IsNullOrWhiteSpace(unitId))
+            {
+                SetMessage("開始する単元を選択してください。");
+                return;
+            }
+
+            if (GameFlowRuntime.Catalog.GetBySubjectAndUnit(subjectId, unitId).Count == 0)
+            {
+                SetMessage("この単元には問題がないため開始できません。");
+                return;
+            }
+
+            SetMessage("単元の選択を保持しました。バトル画面は次の実装項目で接続します。");
+        }
+
+        private void SetMessage(string message)
+        {
+            if (_messageText != null)
+            {
+                _messageText.text = message;
+            }
+        }
+    }
+}
