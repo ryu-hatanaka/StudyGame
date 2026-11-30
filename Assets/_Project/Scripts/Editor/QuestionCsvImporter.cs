@@ -16,7 +16,7 @@ namespace StudyRPG.Editor
         private static void ImportFromDialog()
         {
             string initialDirectory = Path.GetFullPath(
-                Path.Combine(Application.dataPath, "..", "..", "docs", "data"));
+                Path.Combine(UnityEngine.Application.dataPath, "..", "..", "docs", "data"));
             string csvPath = EditorUtility.OpenFilePanel("問題CSVを選択", initialDirectory, "csv");
             if (string.IsNullOrEmpty(csvPath))
             {
@@ -75,12 +75,14 @@ namespace StudyRPG.Editor
                 return CreateFileError("CSVファイルを読み取れません: " + exception.Message);
             }
 
+            // 全行を検証し終えるまでAssets上のCatalogやフォルダーには触れない。
             QuestionCsvValidationResult result = QuestionCsvParser.Validate(csvContent);
             if (!result.IsValid)
             {
                 return result;
             }
 
+            // 検証成功後に限り、既存Catalogの置換または新規作成を行う。
             EnsureCatalogFolder();
             QuestionCatalogAsset catalog = AssetDatabase.LoadAssetAtPath<QuestionCatalogAsset>(CATALOG_PATH);
             if (catalog == null)

@@ -1,0 +1,6 @@
+{
+  "name": "StudyRPG.Application",
+  "references": [
+    "StudyRPG.Domain"
+  ]
+}

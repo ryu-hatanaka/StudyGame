@@ -205,6 +205,7 @@ namespace StudyRPG.Editor
                     string assignedSubjectId;
                     if (unitSubjects.TryGetValue(values[2], out assignedSubjectId))
                     {
+                        // 同じ単元IDの問題行は許可し、科目の割当が異なる場合だけ不整合にする。
                         if (!string.Equals(assignedSubjectId, values[1], StringComparison.Ordinal))
                         {
                             errors.Add(new QuestionCsvValidationError(
@@ -277,6 +278,7 @@ namespace StudyRPG.Editor
             int lineNumber = 1;
             int recordLineNumber = 1;
             int fieldIndex = 0;
+            // 引用セル内では区切り文字を値として扱い、AfterQuoteでは次の区切り/改行だけを認める。
             CsvFieldState state = CsvFieldState.Start;
 
             for (int index = 0; index < text.Length; index++)
@@ -301,6 +303,7 @@ namespace StudyRPG.Editor
                         field.Append(character);
                         if (character == '\r')
                         {
+                            // CRLFは値に両文字を保持しつつ、物理行数は1行分だけ進める。
                             if (index + 1 < text.Length && text[index + 1] == '\n')
                             {
                                 field.Append('\n');
@@ -331,6 +334,7 @@ namespace StudyRPG.Editor
                         index++;
                     }
 
+                    // 引用セル内で追跡した物理行数から、次レコードの開始行を設定する。
                     lineNumber++;
                     recordLineNumber = lineNumber;
                     continue;
@@ -432,6 +436,7 @@ namespace StudyRPG.Editor
 
         private enum CsvFieldState
         {
+            // 引用符で始まるセルと通常セルを分け、閉じ引用符直後の不正文字も検出する。
             Start,
             Unquoted,
             Quoted,

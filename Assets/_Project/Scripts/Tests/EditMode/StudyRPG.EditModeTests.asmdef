@@ -1,0 +1,13 @@
+{
+  "name": "StudyRPG.EditModeTests",
+  "references": [
+    "StudyRPG.Domain",
+    "StudyRPG.Application"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
