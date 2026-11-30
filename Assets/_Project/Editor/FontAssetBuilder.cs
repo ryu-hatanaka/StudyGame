@@ -10,8 +10,8 @@ using UnityEngine.TextCore.LowLevel;
 /// </summary>
 public static class FontAssetBuilder
 {
-    private const string SourceFontPath = "Assets/_Project/Fonts/NotoSansJP-VF.ttf";
-    private const string FontAssetPath = "Assets/_Project/Fonts/NotoSansJP TMP.asset";
+    private const string SOURCE_FONT_PATH = "Assets/_Project/Fonts/NotoSansJP-VF.ttf";
+    private const string FONT_ASSET_PATH = "Assets/_Project/Fonts/NotoSansJP TMP.asset";
 
     [MenuItem("Tools/Fonts/Build Noto Sans JP Font Asset")]
     /// <summary>
@@ -22,18 +22,18 @@ public static class FontAssetBuilder
         // Font Asset生成に必要なTMP Settingsとシェーダーを先に揃える。
         EnsureTMPSettings();
 
-        Font sourceFont = AssetDatabase.LoadAssetAtPath<Font>(SourceFontPath);
+        Font sourceFont = AssetDatabase.LoadAssetAtPath<Font>(SOURCE_FONT_PATH);
         if (sourceFont == null)
         {
-            Debug.LogError($"Noto Sans JP source font was not found at {SourceFontPath}");
+            Debug.LogError($"Noto Sans JP source font was not found at {SOURCE_FONT_PATH}");
             return;
         }
 
         // 再生成時は古いアトラスを操作せず、ソースフォントから新しいアセットを作成する。
-        TMP_FontAsset existingFontAsset = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetPath);
+        TMP_FontAsset existingFontAsset = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FONT_ASSET_PATH);
         if (existingFontAsset != null)
         {
-            AssetDatabase.DeleteAsset(FontAssetPath);
+            AssetDatabase.DeleteAsset(FONT_ASSET_PATH);
         }
 
         TMP_FontAsset fontAsset = TMP_FontAsset.CreateFontAsset(
@@ -51,7 +51,7 @@ public static class FontAssetBuilder
             return;
         }
 
-        AssetDatabase.CreateAsset(fontAsset, FontAssetPath);
+        AssetDatabase.CreateAsset(fontAsset, FONT_ASSET_PATH);
         fontAsset.atlasPopulationMode = AtlasPopulationMode.Dynamic;
         fontAsset.isMultiAtlasTexturesEnabled = true;
         fontAsset.TryAddCharacters(BuildCharacterSet(), out uint[] missingCharacters);
@@ -60,7 +60,7 @@ public static class FontAssetBuilder
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
-        Debug.Log($"Built {FontAssetPath}. Missing characters: {missingCharacters.Length}");
+        Debug.Log($"Built {FONT_ASSET_PATH}. Missing characters: {missingCharacters.Length}");
     }
 
     /// <summary>
@@ -101,11 +101,11 @@ public static class FontAssetBuilder
             return;
         }
 
-        const string settingsDirectory = "Assets/TextMesh Pro/Resources";
-        Directory.CreateDirectory(settingsDirectory);
+        const string SETTINGS_DIRECTORY = "Assets/TextMesh Pro/Resources";
+        Directory.CreateDirectory(SETTINGS_DIRECTORY);
 
         settings = ScriptableObject.CreateInstance<TMP_Settings>();
-        AssetDatabase.CreateAsset(settings, $"{settingsDirectory}/TMP Settings.asset");
+        AssetDatabase.CreateAsset(settings, $"{SETTINGS_DIRECTORY}/TMP Settings.asset");
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
     }
