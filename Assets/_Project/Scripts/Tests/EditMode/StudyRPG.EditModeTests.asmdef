@@ -2,7 +2,8 @@
   "name": "StudyRPG.EditModeTests",
   "references": [
     "StudyRPG.Domain",
-    "StudyRPG.Application"
+    "StudyRPG.Application",
+    "StudyRPG.Infrastructure"
   ],
   "includePlatforms": [
     "Editor"

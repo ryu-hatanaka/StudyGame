@@ -1,0 +1,6 @@
+{
+  "name": "StudyRPG.Infrastructure",
+  "references": [
+    "StudyRPG.Domain"
+  ]
+}
