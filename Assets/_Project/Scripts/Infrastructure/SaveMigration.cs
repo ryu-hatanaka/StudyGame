@@ -7,6 +7,7 @@ namespace StudyRPG.Infrastructure
     public sealed class SaveMigration
     {
         /// <summary>指定された旧版のデータを現行スキーマへ変換します。</summary>
+        /// <summary>旧版の欠損項目を補完し、現行スキーマへ移行します。</summary>
         public SaveData Migrate(SaveData data, int fromVersion)
         {
             if (data == null)
@@ -44,12 +45,15 @@ namespace StudyRPG.Infrastructure
                 throw new UnsupportedSaveSchemaException(fromVersion);
             }
 
+            data.appliedResultIds = data.appliedResultIds ?? Array.Empty<string>();
+
             data.schemaVersion = SaveData.CURRENT_SCHEMA_VERSION;
             ValidateCurrentSchema(data);
             return data;
         }
 
         /// <summary>現行スキーマの必須項目と進捗値を検証します。</summary>
+        /// <summary>現行セーブの必須項目、配列、進捗値の整合性を検証します。</summary>
         public static void ValidateCurrentSchema(SaveData data)
         {
             if (data == null)
@@ -80,6 +84,7 @@ namespace StudyRPG.Infrastructure
             if (data.questionHistories == null ||
                 data.subjectProgress == null ||
                 data.clearedUnits == null ||
+                data.appliedResultIds == null ||
                 data.dailyProgress == null)
             {
                 throw new InvalidSaveDataException("セーブデータの配列または日次進捗が不足しています。");
@@ -88,6 +93,7 @@ namespace StudyRPG.Infrastructure
             ValidateQuestionHistories(data.questionHistories);
             ValidateSubjectProgress(data.subjectProgress);
             ValidateClearedUnits(data.clearedUnits);
+            ValidateAppliedResultIds(data.appliedResultIds);
 
             if (data.dailyProgress.streakDays < 0)
             {
@@ -101,6 +107,7 @@ namespace StudyRPG.Infrastructure
         }
 
         /// <summary>問題履歴のID、件数、最終挑戦日時を検証します。</summary>
+        /// <summary>問題履歴のID、件数、最終挑戦時刻を検証します。</summary>
         private static void ValidateQuestionHistories(QuestionHistory[] histories)
         {
             foreach (QuestionHistory history in histories)
@@ -119,6 +126,7 @@ namespace StudyRPG.Infrastructure
         }
 
         /// <summary>科目別の回答数と正解数の整合性を検証します。</summary>
+        /// <summary>科目別進捗の回答数と正解数の整合性を検証します。</summary>
         private static void ValidateSubjectProgress(SubjectProgress[] progress)
         {
             foreach (SubjectProgress item in progress)
@@ -137,6 +145,7 @@ namespace StudyRPG.Infrastructure
         }
 
         /// <summary>クリア済み単元のIDとクリア日時を検証します。</summary>
+        /// <summary>クリア済み単元のIDとクリア時刻を検証します。</summary>
         private static void ValidateClearedUnits(ClearedUnitProgress[] progress)
         {
             foreach (ClearedUnitProgress item in progress)
@@ -148,6 +157,19 @@ namespace StudyRPG.Infrastructure
                 }
             }
         }
+
+        /// <summary>適用済み戦闘結果のIDに空値が含まれていないことを検証します。</summary>
+        /// <summary>適用済み戦闘結果の重複防止IDに空値がないか検証します。</summary>
+        private static void ValidateAppliedResultIds(string[] resultIds)
+        {
+            foreach (string resultId in resultIds)
+            {
+                if (string.IsNullOrWhiteSpace(resultId))
+                {
+                    throw new InvalidSaveDataException("適用済み戦闘結果のIDが不正です。");
+                }
+            }
+        }
     }
 
     /// <summary>セーブデータ処理で利用者へ通知する基底例外です。</summary>
@@ -155,11 +177,13 @@ namespace StudyRPG.Infrastructure
     public class SaveException : Exception
     {
         /// <summary>メッセージを指定してセーブ例外を作成します。</summary>
+        /// <summary>利用者向けメッセージを指定してセーブ例外を作成します。</summary>
         public SaveException(string message) : base(message)
         {
         }
 
         /// <summary>原因例外を含めてセーブ例外を作成します。</summary>
+        /// <summary>利用者向けメッセージと原因例外を指定してセーブ例外を作成します。</summary>
         public SaveException(string message, Exception innerException) : base(message, innerException)
         {
         }
@@ -170,11 +194,13 @@ namespace StudyRPG.Infrastructure
     public sealed class InvalidSaveDataException : SaveException
     {
         /// <summary>エラー内容を指定して例外を作成します。</summary>
+        /// <summary>不正なセーブ内容を示す例外を作成します。</summary>
         public InvalidSaveDataException(string message) : base(message)
         {
         }
 
         /// <summary>エラー内容と原因例外を指定して例外を作成します。</summary>
+        /// <summary>不正なセーブ内容と原因例外を指定して例外を作成します。</summary>
         public InvalidSaveDataException(string message, Exception innerException) : base(message, innerException)
         {
         }
@@ -185,6 +211,7 @@ namespace StudyRPG.Infrastructure
     public sealed class UnsupportedSaveSchemaException : SaveException
     {
         /// <summary>未対応のスキーマ番号を含む例外を作成します。</summary>
+        /// <summary>未対応のセーブスキーマ番号を保持する例外を作成します。</summary>
         public UnsupportedSaveSchemaException(int schemaVersion)
             : base("未対応のセーブデータ版です: " + schemaVersion)
         {
@@ -199,6 +226,7 @@ namespace StudyRPG.Infrastructure
     public sealed class SaveIoException : SaveException
     {
         /// <summary>エラー内容と原因例外を指定して例外を作成します。</summary>
+        /// <summary>セーブ入出力の失敗内容と原因例外を指定して例外を作成します。</summary>
         public SaveIoException(string message, Exception innerException) : base(message, innerException)
         {
         }

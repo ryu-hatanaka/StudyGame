@@ -8,6 +8,9 @@ namespace StudyRPG.Domain
     {
         private readonly IReadOnlyList<QuestionData> _questions;
         private readonly BattleBalanceConfig _balanceConfig;
+        private readonly BattleMode _battleMode;
+        private readonly List<string> _answeredQuestionIds = new List<string>();
+        private readonly List<string> _correctQuestionIds = new List<string>();
         private readonly List<string> _incorrectQuestionIds = new List<string>();
         private int _currentQuestionIndex;
         private int _correctCount;
@@ -49,7 +52,11 @@ namespace StudyRPG.Domain
             get { return _result; }
         }
 
-        internal BattleSession(IReadOnlyList<QuestionData> questions, BattleBalanceConfig balanceConfig)
+        /// <summary>問題、バランス、モードを受けて初期HPのバトルセッションを作成します。</summary>
+        internal BattleSession(
+            IReadOnlyList<QuestionData> questions,
+            BattleBalanceConfig balanceConfig,
+            BattleMode battleMode)
         {
             if (questions == null)
             {
@@ -63,10 +70,12 @@ namespace StudyRPG.Domain
 
             _questions = questions;
             _balanceConfig = balanceConfig;
+            _battleMode = battleMode;
             PlayerHp = balanceConfig.PlayerMaxHp;
             EnemyHp = balanceConfig.EnemyMaxHp;
         }
 
+        /// <summary>回答を一度だけ確定し、正誤集計・HP更新・終了判定を行います。</summary>
         public BattleAnswerResult SubmitAnswer(int choiceIndex)
         {
             if (IsFinished)
@@ -86,9 +95,11 @@ namespace StudyRPG.Domain
             }
 
             bool isCorrect = choiceIndex == question.correctIndex;
+            _answeredQuestionIds.Add(question.id);
             if (isCorrect)
             {
                 _correctCount++;
+                _correctQuestionIds.Add(question.id);
                 EnemyHp = Math.Max(0, EnemyHp - _balanceConfig.CorrectDamage);
             }
             else
@@ -107,6 +118,7 @@ namespace StudyRPG.Domain
                 _result);
         }
 
+        /// <summary>回答済みかつ未終了の場合に次の問題へ進みます。</summary>
         public bool AdvanceToNextQuestion()
         {
             if (IsFinished || !_isWaitingForNextQuestion || IsLastQuestion)
@@ -124,6 +136,7 @@ namespace StudyRPG.Domain
             get { return _currentQuestionIndex == _questions.Count - 1; }
         }
 
+        /// <summary>勝敗条件を確認し、到達時に戦闘結果を確定します。</summary>
         private void FinishIfBattleEnded()
         {
             if (EnemyHp == 0)
@@ -136,17 +149,26 @@ namespace StudyRPG.Domain
             }
         }
 
+        /// <summary>二重回答や終了後回答などの拒否結果を現在の状態で作成します。</summary>
         private BattleAnswerResult CreateRejectedAnswer(BattleAnswerStatus status)
         {
             return new BattleAnswerResult(status, PlayerHp, EnemyHp, _result);
         }
 
+        /// <summary>戦闘結果IDと回答集計を生成し、進捗反映用データを確定します。</summary>
         private void Finish(bool isVictory)
         {
+            QuestionData firstQuestion = _questions.Count > 0 ? _questions[0] : null;
             _result = new BattleResult
             {
+                resultId = Guid.NewGuid().ToString("N"),
                 isVictory = isVictory,
                 correctCount = _correctCount,
+                subjectId = firstQuestion == null ? null : firstQuestion.subjectId,
+                unitId = firstQuestion == null ? null : firstQuestion.unitId,
+                battleMode = _battleMode,
+                answeredQuestionIds = _answeredQuestionIds.ToArray(),
+                correctQuestionIds = _correctQuestionIds.ToArray(),
                 incorrectQuestionIds = _incorrectQuestionIds.ToArray()
             };
         }

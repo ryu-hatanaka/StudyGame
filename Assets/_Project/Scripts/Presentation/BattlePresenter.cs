@@ -10,6 +10,7 @@ namespace StudyRPG.Presentation
     public sealed class BattlePresenter : MonoBehaviour
     {
         public const string UNIT_SELECT_SCENE_NAME = "UnitSelect";
+        public const string RESULT_SCENE_NAME = "Result";
 
         private BattleService _battleService;
         private BattleSession _battleSession;
@@ -69,6 +70,7 @@ namespace StudyRPG.Presentation
             }
         }
 
+        /// <summary>現在の問題とHPをバトル画面へ表示します。</summary>
         private void ShowCurrentQuestion()
         {
             QuestionData question = _battleSession.CurrentQuestion;
@@ -125,6 +127,7 @@ namespace StudyRPG.Presentation
             }
         }
 
+        /// <summary>回答ロック中で未終了なら次の問題へ進みます。</summary>
         private void AdvanceToNextQuestion()
         {
             if (_isAnswerLocked &&
@@ -135,6 +138,7 @@ namespace StudyRPG.Presentation
             }
         }
 
+        /// <summary>戦闘中断確認を表示します。</summary>
         private void ShowAbortConfirmation()
         {
             if (_isFinishHandled)
@@ -146,6 +150,7 @@ namespace StudyRPG.Presentation
             _battleView.ShowAbortConfirmation();
         }
 
+        /// <summary>中断確認を閉じて現在の回答操作へ戻します。</summary>
         private void HideAbortConfirmation()
         {
             _isAbortConfirmationVisible = false;
@@ -153,6 +158,7 @@ namespace StudyRPG.Presentation
                 !_isAnswerLocked);
         }
 
+        /// <summary>中断を確定して単元選択へ戻します。</summary>
         private void AbortBattle()
         {
             SceneNavigator.Load(UNIT_SELECT_SCENE_NAME);
@@ -174,7 +180,7 @@ namespace StudyRPG.Presentation
 
             _isFinishHandled = true;
             GameFlowRuntime.SetPendingBattleResult(result);
-            SceneNavigator.Load(UNIT_SELECT_SCENE_NAME);
+            SceneNavigator.Load(RESULT_SCENE_NAME);
         }
     }
 }

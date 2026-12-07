@@ -13,9 +13,11 @@ namespace StudyRPG.Domain
         public QuestionHistory[] questionHistories;
         public SubjectProgress[] subjectProgress;
         public ClearedUnitProgress[] clearedUnits;
+        public string[] appliedResultIds;
         public DailyProgress dailyProgress;
 
         /// <summary>新規ユーザー用の初期進捗データを作成します。</summary>
+        /// <summary>新規ユーザーの初期レベル、空履歴、クリア情報を作成します。</summary>
         public static SaveData CreateForNewUser()
         {
             return new SaveData
@@ -29,6 +31,7 @@ namespace StudyRPG.Domain
                 questionHistories = Array.Empty<QuestionHistory>(),
                 subjectProgress = Array.Empty<SubjectProgress>(),
                 clearedUnits = Array.Empty<ClearedUnitProgress>(),
+                appliedResultIds = Array.Empty<string>(),
                 dailyProgress = new DailyProgress()
             };
         }

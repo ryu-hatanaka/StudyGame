@@ -6,8 +6,14 @@ namespace StudyRPG.Domain
     [Serializable]
     public sealed class BattleResult
     {
+        public string resultId;
         public bool isVictory;
         public int correctCount;
+        public string subjectId;
+        public string unitId;
+        public BattleMode battleMode;
+        public string[] answeredQuestionIds;
+        public string[] correctQuestionIds;
         public string[] incorrectQuestionIds;
     }
 }
