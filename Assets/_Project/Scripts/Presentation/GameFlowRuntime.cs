@@ -16,6 +16,7 @@ namespace StudyRPG.Presentation
         public static bool IsInitialized { get; private set; }
         public static BattleSession BattleSession { get; private set; }
         public static BattleResult PendingBattleResult { get; private set; }
+        public static BattleMode CurrentBattleMode { get; private set; }
 
         /// <summary>画面遷移中に共有する実行時データを初期化します。</summary>
         public static void Initialize(
@@ -37,7 +38,19 @@ namespace StudyRPG.Presentation
             SaveData = saveData;
             Flow = new GameFlowService();
             JapaneseFont = japaneseFont;
+            CurrentBattleMode = BattleMode.Normal;
             IsInitialized = true;
+        }
+
+        /// <summary>次に開始する戦闘のモードを画面遷移間で保持します。</summary>
+        public static void SetBattleMode(BattleMode battleMode)
+        {
+            if (battleMode != BattleMode.Normal && battleMode != BattleMode.Review)
+            {
+                throw new ArgumentOutOfRangeException(nameof(battleMode));
+            }
+
+            CurrentBattleMode = battleMode;
         }
 
         /// <summary>開始したバトルを画面間で保持し、終了結果を後続画面へ渡します。</summary>

@@ -51,9 +51,11 @@ namespace StudyRPG.Presentation
                 70f,
                 40);
             ui.AddLabel(
-                "単元 " + (string.IsNullOrEmpty(battleResult.unitId)
-                    ? "不明"
-                    : battleResult.unitId),
+                battleResult.battleMode == BattleMode.Review
+                    ? "復習問題"
+                    : "単元 " + (string.IsNullOrEmpty(battleResult.unitId)
+                        ? "不明"
+                        : battleResult.unitId),
                 0.77f,
                 60f,
                 34);

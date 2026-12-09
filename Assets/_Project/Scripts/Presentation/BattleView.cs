@@ -56,7 +56,7 @@ namespace StudyRPG.Presentation
 
         /// <summary>バトル画面の共通レイアウトを生成します。</summary>
         public static BattleView Create(
-            string unitId,
+            string battleTitle,
             Action onBack,
             Action onNext,
             Action onFinish,
@@ -68,7 +68,7 @@ namespace StudyRPG.Presentation
                 "BattleCanvas",
                 GameFlowRuntime.JapaneseFont);
 
-            ui.AddLabel(unitId + " バトル", 0.94f, 90f, 46);
+            ui.AddLabel(battleTitle, 0.94f, 90f, 46);
             TextMeshProUGUI progressText = ui.AddLabel("問題 1 / 1", 0.86f, 60f, 34);
             TextMeshProUGUI playerHpText = ui.AddLabel("味方 HP 100", 0.79f, 58f, 34);
             TextMeshProUGUI enemyHpText = ui.AddLabel("敵 HP 100", 0.73f, 58f, 34);
@@ -196,6 +196,13 @@ namespace StudyRPG.Presentation
             _feedbackText.color = isVictory
                 ? new Color(0.45f, 1f, 0.65f)
                 : new Color(1f, 0.55f, 0.55f);
+        }
+
+        /// <summary>学習日付の保存失敗を回答結果と併せて表示します。</summary>
+        public void ShowSaveFailure(string message)
+        {
+            _feedbackText.text += "\n学習記録の保存に失敗しました: " + message;
+            _feedbackText.color = new Color(1f, 0.55f, 0.55f);
         }
 
         /// <summary>戻る操作に確認パネルを表示します。</summary>

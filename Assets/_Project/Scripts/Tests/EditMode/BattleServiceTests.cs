@@ -170,6 +170,43 @@ namespace StudyRPG.Tests.EditMode
             Assert.That(session.Questions[2].id, Is.EqualTo("question-1"));
         }
 
+        /// <summary>復習戦の結果を各問題が属する科目別に集計します。</summary>
+        [Test]
+        public void Answer_TracksSubjectSummariesForMixedReviewQuestions()
+        {
+            List<QuestionData> questions = new List<QuestionData>
+            {
+                new QuestionData
+                {
+                    id = "question-a",
+                    subjectId = "subject-a",
+                    choices = new[] { "A", "B" },
+                    correctIndex = 0
+                },
+                new QuestionData
+                {
+                    id = "question-b",
+                    subjectId = "subject-b",
+                    choices = new[] { "A", "B" },
+                    correctIndex = 0
+                }
+            };
+            BattleSession session =
+                CreateService().CreateSession(questions, BattleMode.Review);
+
+            session.SubmitAnswer(0);
+            session.AdvanceToNextQuestion();
+            BattleResult result = session.SubmitAnswer(1).BattleResult;
+
+            Assert.That(result.subjectAnswerSummaries.Length, Is.EqualTo(2));
+            Assert.That(result.subjectAnswerSummaries[0].subjectId, Is.EqualTo("subject-a"));
+            Assert.That(result.subjectAnswerSummaries[0].answeredCount, Is.EqualTo(1));
+            Assert.That(result.subjectAnswerSummaries[0].correctCount, Is.EqualTo(1));
+            Assert.That(result.subjectAnswerSummaries[1].subjectId, Is.EqualTo("subject-b"));
+            Assert.That(result.subjectAnswerSummaries[1].answeredCount, Is.EqualTo(1));
+            Assert.That(result.subjectAnswerSummaries[1].correctCount, Is.Zero);
+        }
+
         private static BattleService CreateService()
         {
             return new BattleService(new SequenceRandomSource(0));

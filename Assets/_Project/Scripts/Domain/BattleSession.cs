@@ -12,6 +12,8 @@ namespace StudyRPG.Domain
         private readonly List<string> _answeredQuestionIds = new List<string>();
         private readonly List<string> _correctQuestionIds = new List<string>();
         private readonly List<string> _incorrectQuestionIds = new List<string>();
+        private readonly SortedDictionary<string, SubjectAnswerSummary> _subjectAnswerSummaries =
+            new SortedDictionary<string, SubjectAnswerSummary>(StringComparer.Ordinal);
         private int _currentQuestionIndex;
         private int _correctCount;
         private bool _isWaitingForNextQuestion;
@@ -96,6 +98,7 @@ namespace StudyRPG.Domain
 
             bool isCorrect = choiceIndex == question.correctIndex;
             _answeredQuestionIds.Add(question.id);
+            RecordSubjectAnswer(question.subjectId, isCorrect);
             if (isCorrect)
             {
                 _correctCount++;
@@ -116,6 +119,28 @@ namespace StudyRPG.Domain
                 PlayerHp,
                 EnemyHp,
                 _result);
+        }
+
+        /// <summary>科目IDがある回答を科目別集計へ加算します。</summary>
+        private void RecordSubjectAnswer(string subjectId, bool isCorrect)
+        {
+            if (string.IsNullOrWhiteSpace(subjectId))
+            {
+                return;
+            }
+
+            SubjectAnswerSummary summary;
+            if (!_subjectAnswerSummaries.TryGetValue(subjectId, out summary))
+            {
+                summary = new SubjectAnswerSummary { subjectId = subjectId };
+                _subjectAnswerSummaries.Add(subjectId, summary);
+            }
+
+            summary.answeredCount++;
+            if (isCorrect)
+            {
+                summary.correctCount++;
+            }
         }
 
         /// <summary>回答済みかつ未終了の場合に次の問題へ進みます。</summary>
@@ -167,6 +192,8 @@ namespace StudyRPG.Domain
                 subjectId = firstQuestion == null ? null : firstQuestion.subjectId,
                 unitId = firstQuestion == null ? null : firstQuestion.unitId,
                 battleMode = _battleMode,
+                subjectAnswerSummaries =
+                    new List<SubjectAnswerSummary>(_subjectAnswerSummaries.Values).ToArray(),
                 answeredQuestionIds = _answeredQuestionIds.ToArray(),
                 correctQuestionIds = _correctQuestionIds.ToArray(),
                 incorrectQuestionIds = _incorrectQuestionIds.ToArray()

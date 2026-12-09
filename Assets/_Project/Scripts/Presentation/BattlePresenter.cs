@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using StudyRPG.Application;
 using StudyRPG.Domain;
+using StudyRPG.Infrastructure;
 using UnityEngine;
 
 namespace StudyRPG.Presentation
@@ -19,7 +20,7 @@ namespace StudyRPG.Presentation
         private bool _isAbortConfirmationVisible;
         private bool _isFinishHandled;
 
-        /// <summary>選択単元の問題を使ってバトルセッションを開始します。</summary>
+        /// <summary>現在のバトルモードに応じた問題でセッションを開始します。</summary>
         private void Start()
         {
             if (!GameFlowRuntime.IsInitialized)
@@ -28,22 +29,38 @@ namespace StudyRPG.Presentation
                 return;
             }
 
-            string subjectId = GameFlowRuntime.Flow.SelectedSubjectId;
+            BattleMode battleMode = GameFlowRuntime.CurrentBattleMode;
             string unitId = GameFlowRuntime.Flow.SelectedUnitId;
-            IReadOnlyList<QuestionData> questions =
-                GameFlowRuntime.Catalog.GetBySubjectAndUnit(subjectId, unitId);
+            IReadOnlyList<QuestionData> questions;
+            if (battleMode == BattleMode.Review)
+            {
+                questions = new ReviewService().GetQuestionsForReview(
+                    GameFlowRuntime.Catalog.Questions,
+                    GameFlowRuntime.SaveData.questionHistories);
+                unitId = "復習戦";
+            }
+            else
+            {
+                string subjectId = GameFlowRuntime.Flow.SelectedSubjectId;
+                questions =
+                    GameFlowRuntime.Catalog.GetBySubjectAndUnit(subjectId, unitId);
+            }
+
             if (questions.Count == 0)
             {
-                SceneNavigator.Load(UNIT_SELECT_SCENE_NAME);
+                SceneNavigator.Load(
+                    battleMode == BattleMode.Review
+                        ? GameFlowScreenPresenter.HOME_SCENE_NAME
+                        : UNIT_SELECT_SCENE_NAME);
                 return;
             }
 
             _battleService = new BattleService();
-            _battleSession = _battleService.CreateSession(questions, BattleMode.Normal);
+            _battleSession = _battleService.CreateSession(questions, battleMode);
             GameFlowRuntime.SetBattle(_battleSession);
 
             _battleView = BattleView.Create(
-                unitId,
+                battleMode == BattleMode.Review ? "復習戦" : unitId + " バトル",
                 ShowAbortConfirmation,
                 AdvanceToNextQuestion,
                 ShowBattleFinish,
@@ -124,6 +141,30 @@ namespace StudyRPG.Presentation
                 _battleView.ShowBattleFinished(
                     result != null && result.isVictory,
                     result == null ? 0 : result.correctCount);
+            }
+
+            RecordAcceptedAnswerStudyDay();
+        }
+
+        /// <summary>初回の確定回答日を端末ローカル日付で保存します。</summary>
+        private void RecordAcceptedAnswerStudyDay()
+        {
+            bool wasUpdated = new DailyProgressService().RecordStudyDay(
+                GameFlowRuntime.SaveData.dailyProgress,
+                DateTime.Now);
+            if (!wasUpdated)
+            {
+                return;
+            }
+
+            try
+            {
+                new SaveRepository().Save(GameFlowRuntime.SaveData);
+            }
+            catch (SaveException exception)
+            {
+                Debug.LogException(exception);
+                _battleView.ShowSaveFailure(exception.Message);
             }
         }
 

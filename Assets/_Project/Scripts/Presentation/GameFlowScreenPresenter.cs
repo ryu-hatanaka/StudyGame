@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using StudyRPG.Application;
 using StudyRPG.Domain;
 using TMPro;
 using UnityEngine;
@@ -54,9 +55,11 @@ namespace StudyRPG.Presentation
             }
         }
 
+        /// <summary>レベル、ストリーク、復習対象の有無をホームに表示します。</summary>
         private void BuildHome(ScreenUiBuilder ui)
         {
             SaveData saveData = GameFlowRuntime.SaveData;
+            IReadOnlyList<QuestionData> reviewQuestions = GetReviewQuestions();
             ui.AddLabel("ホーム", 0.92f, 90f, 58);
             ui.AddLabel(
                 "レベル " + saveData.player.level + "　EXP " + saveData.player.exp,
@@ -69,10 +72,18 @@ namespace StudyRPG.Presentation
                 80f,
                 38);
             ui.AddButton("科目を選ぶ", 0.48f, 140f, OpenSubjectSelect);
-            ui.AddButton("復習戦", 0.32f, 140f, ShowReviewNotReady);
-            _messageText = ui.AddLabel("", 0.19f, 120f, 30);
+            ui.AddButton("復習戦", 0.32f, 140f, StartReviewBattle).interactable =
+                reviewQuestions.Count > 0;
+            _messageText = ui.AddLabel(
+                reviewQuestions.Count == 0
+                    ? "復習対象はありません。復習戦を開始できません。"
+                    : "",
+                0.19f,
+                120f,
+                30);
         }
 
+        /// <summary>科目別習熟度を添えて選択可能な科目を表示します。</summary>
         private void BuildSubjectSelect(ScreenUiBuilder ui)
         {
             ui.AddLabel("科目を選択", 0.92f, 90f, 54);
@@ -89,10 +100,12 @@ namespace StudyRPG.Presentation
                 }
 
                 string subjectId = subject.Id;
-                int mastery = GetSubjectCorrectRate(subjectId);
+                int mastery = new ProgressService().GetSubjectMasteryPercentage(
+                    GameFlowRuntime.SaveData,
+                    subjectId);
                 ui.AddListButton(
                     list,
-                    subject.DisplayName + "\n正答率 " + mastery + "%",
+                    subject.DisplayName + "\n習熟度 " + mastery + "%",
                     delegate
                     {
                         GameFlowRuntime.Flow.SelectSubject(subjectId);
@@ -160,25 +173,12 @@ namespace StudyRPG.Presentation
             return subjectIds;
         }
 
-        private int GetSubjectCorrectRate(string subjectId)
+        /// <summary>保存済みの誤答履歴から復習対象問題を取得します。</summary>
+        private IReadOnlyList<QuestionData> GetReviewQuestions()
         {
-            long answeredCount = 0;
-            long correctCount = 0;
-            SubjectProgress[] progressItems = GameFlowRuntime.SaveData.subjectProgress;
-            for (int index = 0; index < progressItems.Length; index++)
-            {
-                SubjectProgress progress = progressItems[index];
-                if (progress != null &&
-                    string.Equals(progress.subjectId, subjectId, StringComparison.Ordinal))
-                {
-                    answeredCount += progress.answeredCount;
-                    correctCount += progress.correctCount;
-                }
-            }
-
-            return answeredCount == 0
-                ? 0
-                : (int)Math.Round(correctCount * 100d / answeredCount);
+            return new ReviewService().GetQuestionsForReview(
+                GameFlowRuntime.Catalog.Questions,
+                GameFlowRuntime.SaveData.questionHistories);
         }
 
         private List<KeyValuePair<string, int>> GetUnitQuestionCounts(string subjectId)
@@ -244,11 +244,20 @@ namespace StudyRPG.Presentation
             SceneNavigator.Load(SUBJECT_SELECT_SCENE_NAME);
         }
 
-        private void ShowReviewNotReady()
+        /// <summary>復習対象を再確認し、問題があれば復習戦を開始します。</summary>
+        private void StartReviewBattle()
         {
-            SetMessage("復習戦は後続の実装項目で接続します。");
+            if (GetReviewQuestions().Count == 0)
+            {
+                SetMessage("復習対象はありません。復習戦を開始できません。");
+                return;
+            }
+
+            GameFlowRuntime.SetBattleMode(BattleMode.Review);
+            SceneNavigator.Load("Battle");
         }
 
+        /// <summary>有効な選択単元を通常バトルとして開始します。</summary>
         private void StartSelectedUnit()
         {
             string subjectId = GameFlowRuntime.Flow.SelectedSubjectId;
@@ -265,6 +274,7 @@ namespace StudyRPG.Presentation
                 return;
             }
 
+            GameFlowRuntime.SetBattleMode(BattleMode.Normal);
             SceneNavigator.Load("Battle");
         }
 

@@ -4,7 +4,7 @@ using StudyRPG.Domain;
 
 namespace StudyRPG.Application
 {
-    /// <summary>戦闘結果をEXP、問題履歴、科目履歴、クリア情報へ一度だけ反映します。</summary>
+    /// <summary>戦闘結果を進捗へ一度だけ反映し、科目別習熟度を集計します。</summary>
     public sealed class ProgressService
     {
         /// <summary>未適用の戦闘結果だけを保存データへ反映します。</summary>
@@ -72,6 +72,40 @@ namespace StudyRPG.Application
                 gainedExp);
         }
 
+        /// <summary>科目別の累積回答数から正答率を整数パーセントで返します。</summary>
+        public int GetSubjectMasteryPercentage(SaveData saveData, string subjectId)
+        {
+            if (saveData == null)
+            {
+                throw new ArgumentNullException(nameof(saveData));
+            }
+
+            if (string.IsNullOrWhiteSpace(subjectId))
+            {
+                throw new ArgumentException("科目IDが指定されていません。", nameof(subjectId));
+            }
+
+            long answeredCount = 0;
+            long correctCount = 0;
+            SubjectProgress[] progressItems = saveData.subjectProgress;
+            for (int index = 0;
+                 progressItems != null && index < progressItems.Length;
+                 index++)
+            {
+                SubjectProgress progress = progressItems[index];
+                if (progress != null &&
+                    string.Equals(progress.subjectId, subjectId, StringComparison.Ordinal))
+                {
+                    answeredCount += progress.answeredCount;
+                    correctCount += progress.correctCount;
+                }
+            }
+
+            return answeredCount == 0
+                ? 0
+                : (int)(correctCount * 100 / answeredCount);
+        }
+
         /// <summary>回答済み問題ごとの正解・不正解回数と最終挑戦時刻を更新します。</summary>
         private static void UpdateQuestionHistories(
             SaveData saveData,
@@ -120,17 +154,53 @@ namespace StudyRPG.Application
             SaveData saveData,
             BattleResult battleResult)
         {
+            SubjectAnswerSummary[] summaries = battleResult.subjectAnswerSummaries;
+            if (summaries != null && summaries.Length > 0)
+            {
+                foreach (SubjectAnswerSummary summary in summaries)
+                {
+                    if (summary != null &&
+                        !string.IsNullOrWhiteSpace(summary.subjectId))
+                    {
+                        AddSubjectAnswerProgress(
+                            saveData,
+                            summary.subjectId,
+                            summary.answeredCount,
+                            summary.correctCount);
+                    }
+                }
+
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(battleResult.subjectId))
             {
                 return;
             }
 
+            int answeredCount = battleResult.answeredQuestionIds == null
+                ? 0
+                : battleResult.answeredQuestionIds.Length;
+            AddSubjectAnswerProgress(
+                saveData,
+                battleResult.subjectId,
+                answeredCount,
+                battleResult.correctCount);
+        }
+
+        /// <summary>科目進捗を作成または更新して回答数と正解数を加算します。</summary>
+        private static void AddSubjectAnswerProgress(
+            SaveData saveData,
+            string subjectId,
+            int answeredCount,
+            int correctCount)
+        {
             SubjectProgress progress = null;
             for (int index = 0; index < saveData.subjectProgress.Length; index++)
             {
                 SubjectProgress item = saveData.subjectProgress[index];
                 if (item != null &&
-                    string.Equals(item.subjectId, battleResult.subjectId, StringComparison.Ordinal))
+                    string.Equals(item.subjectId, subjectId, StringComparison.Ordinal))
                 {
                     progress = item;
                     break;
@@ -141,7 +211,7 @@ namespace StudyRPG.Application
             {
                 progress = new SubjectProgress
                 {
-                    subjectId = battleResult.subjectId,
+                    subjectId = subjectId,
                     answeredCount = 0,
                     correctCount = 0
                 };
@@ -151,10 +221,8 @@ namespace StudyRPG.Application
                 saveData.subjectProgress = items.ToArray();
             }
 
-            progress.answeredCount += battleResult.answeredQuestionIds == null
-                ? 0
-                : battleResult.answeredQuestionIds.Length;
-            progress.correctCount += battleResult.correctCount;
+            progress.answeredCount += answeredCount;
+            progress.correctCount += correctCount;
         }
 
         /// <summary>通常戦で勝利した場合に限り、単元の初回クリア時刻を記録します。</summary>

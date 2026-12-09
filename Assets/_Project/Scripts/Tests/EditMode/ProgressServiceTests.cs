@@ -72,6 +72,51 @@ namespace StudyRPG.Tests.EditMode
             Assert.That(saveData.clearedUnits[0].unitId, Is.EqualTo("unit-a"));
         }
 
+        /// <summary>複数科目の回答集計を正しく反映し整数切り捨ての習熟度を返します。</summary>
+        [Test]
+        public void Apply_ReviewSummariesUpdateEachSubjectAndMasteryRoundsDown()
+        {
+            SaveData saveData = SaveData.CreateForNewUser();
+            BattleResult result = CreateBattleResult(true);
+            result.subjectAnswerSummaries = new[]
+            {
+                new SubjectAnswerSummary
+                {
+                    subjectId = "subject-a",
+                    answeredCount = 3,
+                    correctCount = 2
+                },
+                new SubjectAnswerSummary
+                {
+                    subjectId = "subject-b",
+                    answeredCount = 2,
+                    correctCount = 1
+                }
+            };
+
+            new ProgressService().Apply(
+                saveData,
+                result,
+                new DateTime(2026, 12, 7, 12, 0, 0, DateTimeKind.Utc));
+
+            ProgressService service = new ProgressService();
+            Assert.That(saveData.subjectProgress.Length, Is.EqualTo(2));
+            Assert.That(service.GetSubjectMasteryPercentage(saveData, "subject-a"), Is.EqualTo(66));
+            Assert.That(service.GetSubjectMasteryPercentage(saveData, "subject-b"), Is.EqualTo(50));
+        }
+
+        /// <summary>回答履歴がない科目の習熟度を0パーセントで返します。</summary>
+        [Test]
+        public void GetSubjectMasteryPercentage_ReturnsZeroWhenNoAnswersExist()
+        {
+            SaveData saveData = SaveData.CreateForNewUser();
+
+            int percentage =
+                new ProgressService().GetSubjectMasteryPercentage(saveData, "subject-a");
+
+            Assert.That(percentage, Is.Zero);
+        }
+
         /// <summary>勝敗を指定したテスト用戦闘結果を作成します。</summary>
         private static BattleResult CreateBattleResult(bool isVictory)
         {
