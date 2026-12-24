@@ -233,8 +233,8 @@ namespace StudyRPG.Presentation
         {
             Button button = CreateButton("ListItem", parent, label, onClick);
             LayoutElement layout = button.gameObject.AddComponent<LayoutElement>();
-            layout.minHeight = 128f;
-            layout.preferredHeight = 128f;
+            layout.minHeight = 132f;
+            layout.preferredHeight = 132f;
             return button;
         }
 

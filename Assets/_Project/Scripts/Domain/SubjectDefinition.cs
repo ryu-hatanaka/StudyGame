@@ -64,5 +64,7 @@ namespace StudyRPG.Domain
     {
         public string id;
         public string subjectId;
+        public string displayName;
+        public int sortOrder;
     }
 }

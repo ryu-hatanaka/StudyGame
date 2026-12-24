@@ -113,9 +113,10 @@ namespace StudyRPG.Presentation
                     });
             }
 
-            ui.AddButton("ホームへ戻る", 0.06f, 100f, OpenHome);
+            ui.AddButton("ホームへ戻る", 0.06f, 132f, OpenHome);
         }
 
+        /// <summary>単元マスタの表示名・順序と問題数を単元選択画面に表示します。</summary>
         private void BuildUnitSelect(ScreenUiBuilder ui)
         {
             SubjectDefinition subject;
@@ -127,36 +128,29 @@ namespace StudyRPG.Presentation
 
             ui.AddLabel(subject.DisplayName + "：単元を選択", 0.92f, 90f, 48);
             Transform list = ui.CreateVerticalList(0.82f, 0.3f);
-            List<KeyValuePair<string, int>> units = GetUnitQuestionCounts(subject.Id);
-            foreach (KeyValuePair<string, int> unit in units)
+            List<KeyValuePair<UnitDefinition, int>> units = GetUnitQuestionCounts(subject.Id);
+            foreach (KeyValuePair<UnitDefinition, int> unit in units)
             {
-                string unitId = unit.Key;
+                string unitId = unit.Key.id;
                 int questionCount = unit.Value;
                 bool isCleared = IsUnitCleared(unitId);
                 string clearBadge = isCleared ? "　クリア済み" : "";
                 ui.AddListButton(
                     list,
-                    unitId + "\n問題数 " + questionCount + clearBadge,
+                    unit.Key.displayName + "\n問題数 " + questionCount + clearBadge,
                     delegate
                     {
-                        IReadOnlyList<QuestionData> questions =
-                            GameFlowRuntime.Catalog.GetBySubjectAndUnit(subject.Id, unitId);
-                        if (questions.Count == 0)
-                        {
-                            SetMessage("この単元には問題がないため開始できません。");
-                            return;
-                        }
-
                         GameFlowRuntime.Flow.SelectUnit(unitId);
-                        SetMessage(unitId + " を選択しました。");
+                        SetMessage(unit.Key.displayName + " を選択しました。");
                     });
             }
 
             _messageText = ui.AddLabel("", 0.23f, 110f, 28);
-            ui.AddButton("この単元で学習を開始", 0.13f, 110f, StartSelectedUnit);
-            ui.AddButton("科目選択へ戻る", 0.045f, 90f, OpenSubjectSelect);
+            ui.AddButton("この単元で学習を開始", 0.13f, 132f, StartSelectedUnit);
+            ui.AddButton("科目選択へ戻る", 0.045f, 132f, OpenSubjectSelect);
         }
 
+        /// <summary>問題または単元マスタが登録されている科目IDを取得します。</summary>
         private HashSet<string> GetAvailableSubjectIds()
         {
             HashSet<string> subjectIds = new HashSet<string>(StringComparer.Ordinal);
@@ -167,6 +161,16 @@ namespace StudyRPG.Presentation
                 if (question != null && !string.IsNullOrWhiteSpace(question.subjectId))
                 {
                     subjectIds.Add(question.subjectId);
+                }
+            }
+
+            IReadOnlyList<UnitDefinition> units = GameFlowRuntime.Catalog.Units;
+            for (int index = 0; index < units.Count; index++)
+            {
+                UnitDefinition unit = units[index];
+                if (unit != null && !string.IsNullOrWhiteSpace(unit.subjectId))
+                {
+                    subjectIds.Add(unit.subjectId);
                 }
             }
 
@@ -181,11 +185,11 @@ namespace StudyRPG.Presentation
                 GameFlowRuntime.SaveData.questionHistories);
         }
 
-        private List<KeyValuePair<string, int>> GetUnitQuestionCounts(string subjectId)
+        /// <summary>単元マスタの順序で単元とCatalog内の問題数を組み合わせます。</summary>
+        private List<KeyValuePair<UnitDefinition, int>> GetUnitQuestionCounts(string subjectId)
         {
             Dictionary<string, int> questionCounts =
                 new Dictionary<string, int>(StringComparer.Ordinal);
-            List<string> unitOrder = new List<string>();
             IReadOnlyList<QuestionData> questions = GameFlowRuntime.Catalog.GetBySubject(subjectId);
             for (int index = 0; index < questions.Count; index++)
             {
@@ -203,21 +207,24 @@ namespace StudyRPG.Presentation
                 else
                 {
                     questionCounts.Add(question.unitId, 1);
-                    unitOrder.Add(question.unitId);
                 }
             }
 
-            List<KeyValuePair<string, int>> units =
-                new List<KeyValuePair<string, int>>(unitOrder.Count);
-            for (int index = 0; index < unitOrder.Count; index++)
+            IReadOnlyList<UnitDefinition> catalogUnits = GameFlowRuntime.Catalog.GetUnitsBySubject(subjectId);
+            List<KeyValuePair<UnitDefinition, int>> units =
+                new List<KeyValuePair<UnitDefinition, int>>(catalogUnits.Count);
+            for (int index = 0; index < catalogUnits.Count; index++)
             {
-                string unitId = unitOrder[index];
-                units.Add(new KeyValuePair<string, int>(unitId, questionCounts[unitId]));
+                UnitDefinition unit = catalogUnits[index];
+                int questionCount;
+                questionCounts.TryGetValue(unit.id, out questionCount);
+                units.Add(new KeyValuePair<UnitDefinition, int>(unit, questionCount));
             }
 
             return units;
         }
 
+        /// <summary>セーブデータに単元クリア記録があるかを確認します。</summary>
         private bool IsUnitCleared(string unitId)
         {
             ClearedUnitProgress[] clearedUnits = GameFlowRuntime.SaveData.clearedUnits;
@@ -234,11 +241,13 @@ namespace StudyRPG.Presentation
             return false;
         }
 
+        /// <summary>ホームシーンを開きます。</summary>
         private void OpenHome()
         {
             SceneNavigator.Load(HOME_SCENE_NAME);
         }
 
+        /// <summary>科目選択シーンを開きます。</summary>
         private void OpenSubjectSelect()
         {
             SceneNavigator.Load(SUBJECT_SELECT_SCENE_NAME);
@@ -278,6 +287,7 @@ namespace StudyRPG.Presentation
             SceneNavigator.Load("Battle");
         }
 
+        /// <summary>単元選択画面の操作結果を表示します。</summary>
         private void SetMessage(string message)
         {
             if (_messageText != null)

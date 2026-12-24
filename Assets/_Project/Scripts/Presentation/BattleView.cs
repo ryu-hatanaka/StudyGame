@@ -74,18 +74,18 @@ namespace StudyRPG.Presentation
             TextMeshProUGUI enemyHpText = ui.AddLabel("敵 HP 100", 0.73f, 58f, 34);
             TextMeshProUGUI questionText = ui.AddScrollableLabel("Problem", 0.48f, 0.68f, 38);
 
-            TextMeshProUGUI feedbackText = ui.AddLabel("", 0.42f, 60f, 34);
-            TextMeshProUGUI explanationText = ui.AddScrollableLabel("Explanation", 0.33f, 0.40f, 30);
+            TextMeshProUGUI feedbackText = ui.AddLabel("", 0.45f, 60f, 34);
+            TextMeshProUGUI explanationText = ui.AddScrollableLabel("Explanation", 0.38f, 0.42f, 30);
 
             Button[] choiceButtons = new Button[4];
-            float[] choiceAnchors = { 0.285f, 0.225f, 0.165f, 0.105f };
+            float[] choiceAnchors = { 0.34f, 0.268f, 0.196f, 0.124f };
             for (int index = 0; index < choiceButtons.Length; index++)
             {
                 int choiceIndex = index;
                 choiceButtons[index] = ui.AddButton(
                     "",
                     choiceAnchors[index],
-                    118f,
+                    132f,
                     delegate
                     {
                         if (choiceButtons[choiceIndex].interactable)
@@ -95,21 +95,21 @@ namespace StudyRPG.Presentation
                     });
             }
 
-            Button nextButton = ui.AddButton("次の問題へ", 0.035f, 82f, onNext);
+            Button nextButton = ui.AddButton("次の問題へ", 0.04f, 132f, onNext);
             nextButton.gameObject.SetActive(false);
 
-            Button finishButton = ui.AddButton("戦闘結果を確認", 0.035f, 82f, onFinish);
+            Button finishButton = ui.AddButton("戦闘結果を確認", 0.04f, 132f, onFinish);
             finishButton.gameObject.SetActive(false);
 
-            Button backButton = ui.AddButton("バトルを中断", 0.035f, 82f, onBack);
+            Button backButton = ui.AddButton("バトルを中断", 0.04f, 132f, onBack);
 
             TextMeshProUGUI confirmTitle = ui.AddLabel("バトルを中断しますか？", 0.63f, 160f, 44);
             TextMeshProUGUI confirmDescription =
                 ui.AddLabel("中断した戦闘の進捗は記録されません。", 0.52f, 100f, 32);
             Button abortYesButton =
-                ui.AddButton("中断して単元選択へ", 0.42f, 120f, onAbortConfirmed);
+                ui.AddButton("中断して単元選択へ", 0.42f, 132f, onAbortConfirmed);
             Button abortNoButton =
-                ui.AddButton("バトルに戻る", 0.31f, 120f, onAbortCancelled);
+                ui.AddButton("バトルに戻る", 0.31f, 132f, onAbortCancelled);
 
             confirmTitle.gameObject.SetActive(false);
             confirmDescription.gameObject.SetActive(false);

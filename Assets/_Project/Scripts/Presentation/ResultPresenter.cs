@@ -60,7 +60,7 @@ namespace StudyRPG.Presentation
                 60f,
                 34);
 
-            _statusText = ui.AddLabel("", 0.15f, 80f, 28);
+            _statusText = ui.AddLabel("", 0.32f, 80f, 28);
             ProgressApplyResult applyResult = ApplyProgress(battleResult);
             if (applyResult != null)
             {
@@ -89,14 +89,14 @@ namespace StudyRPG.Presentation
             TextMeshProUGUI explanationLabel =
                 ui.AddScrollableLabel(
                     BuildIncorrectAnswerReview(battleResult),
-                    0.43f,
-                    0.42f,
+                    0.40f,
+                    0.53f,
                     28);
             explanationLabel.gameObject.SetActive(true);
 
-            ui.AddButton("もう一度バトル", 0.11f, 90f, RetryBattle);
-            ui.AddButton("単元選択へ", 0.065f, 90f, OpenUnitSelect);
-            ui.AddButton("ホームへ", 0.02f, 90f, OpenHome);
+            ui.AddButton("もう一度バトル", 0.24f, 132f, RetryBattle);
+            ui.AddButton("単元選択へ", 0.17f, 132f, OpenUnitSelect);
+            ui.AddButton("ホームへ", 0.10f, 132f, OpenHome);
         }
 
         /// <summary>進捗とセーブへの反映を試行し、保存失敗を画面へ通知します。</summary>

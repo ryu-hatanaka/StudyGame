@@ -28,8 +28,8 @@ namespace StudyRPG.Presentation
             ScreenUiBuilder ui = ScreenUiBuilder.Create("BootstrapCanvas", _resolvedJapaneseFont);
             ui.AddLabel("Study RPG", 0.7f, 100f, 64);
             _statusText = ui.AddLabel("初期化しています…", 0.52f, 220f, 40);
-            _retryButton = ui.AddButton("再試行", 0.34f, 120f, RetryInitialization);
-            _quitButton = ui.AddButton("終了", 0.23f, 120f, UnityEngine.Application.Quit);
+            _retryButton = ui.AddButton("再試行", 0.34f, 132f, RetryInitialization);
+            _quitButton = ui.AddButton("終了", 0.23f, 132f, UnityEngine.Application.Quit);
             _retryButton.gameObject.SetActive(false);
             _quitButton.gameObject.SetActive(false);
 
@@ -45,6 +45,7 @@ namespace StudyRPG.Presentation
             TryInitialize();
         }
 
+        /// <summary>Catalogとセーブデータの準備を確認し、実行時状態を初期化します。</summary>
         private void TryInitialize()
         {
             try
@@ -79,6 +80,7 @@ namespace StudyRPG.Presentation
             }
         }
 
+        /// <summary>初期化に失敗した理由と回復操作を表示します。</summary>
         private void ShowInitializationFailure(string reason)
         {
             _statusText.text = "初期化に失敗しました。\n" + reason;
