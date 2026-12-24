@@ -13,6 +13,8 @@ namespace StudyRPG.Presentation
         public const string UNIT_SELECT_SCENE_NAME = "UnitSelect";
         public const string RESULT_SCENE_NAME = "Result";
 
+        [SerializeField] private Sprite _battleBackground;
+
         private BattleService _battleService;
         private BattleSession _battleSession;
         private BattleView _battleView;
@@ -61,6 +63,7 @@ namespace StudyRPG.Presentation
 
             _battleView = BattleView.Create(
                 battleMode == BattleMode.Review ? "復習戦" : unitId + " バトル",
+                _battleBackground,
                 ShowAbortConfirmation,
                 AdvanceToNextQuestion,
                 ShowBattleFinish,

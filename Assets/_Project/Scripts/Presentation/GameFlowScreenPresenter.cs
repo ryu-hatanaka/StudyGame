@@ -25,6 +25,7 @@ namespace StudyRPG.Presentation
         [SerializeField] private ScreenKind _screenKind;
         [SerializeField] private Sprite _homeBackground;
         [SerializeField] private Sprite _subjectSelectBackground;
+        [SerializeField] private Sprite _unitSelectBackground;
         [SerializeField] private Sprite _homeHero;
         [SerializeField] private Sprite _homeMascot;
         [SerializeField] private Sprite[] _subjectIcons;
@@ -81,9 +82,9 @@ namespace StudyRPG.Presentation
             ui.AddImage(
                 "HomeMascot",
                 RequireSprite(_homeMascot, "ホームのマスコット"),
-                0.84f,
-                0.94f,
-                new Vector2(76f, 100f));
+                0.83f,
+                0.79f,
+                new Vector2(120f, 156f));
 
             ui.AddPanel("ProgressCard", 0.59f, 920f, 176f, Color.white);
             TextMeshProUGUI levelLabel = ui.AddLabel(
@@ -176,6 +177,10 @@ namespace StudyRPG.Presentation
         /// <summary>単元マスタの表示名・順序と問題数を単元選択画面に表示します。</summary>
         private void BuildUnitSelect(ScreenUiBuilder ui)
         {
+            ui.SetBackgroundSprite(
+                RequireSprite(_unitSelectBackground, "単元選択背景"),
+                new Color(0.82f, 0.9f, 0.96f, 1f));
+
             SubjectDefinition subject;
             if (!SubjectDefinition.TryGetById(GameFlowRuntime.Flow.SelectedSubjectId, out subject))
             {
@@ -183,7 +188,13 @@ namespace StudyRPG.Presentation
                 return;
             }
 
-            ui.AddLabel(subject.DisplayName + "：単元を選択", 0.92f, 90f, 48);
+            ui.AddPanel("UnitTitleCard", 0.92f, 960f, 110f, Color.white);
+            TextMeshProUGUI title = ui.AddLabel(
+                subject.DisplayName + "：単元を選択",
+                0.92f,
+                90f,
+                48);
+            title.color = new Color(0.16f, 0.21f, 0.33f, 1f);
             Transform list = ui.CreateVerticalList(0.82f, 0.3f);
             List<KeyValuePair<UnitDefinition, int>> units = GetUnitQuestionCounts(subject.Id);
             foreach (KeyValuePair<UnitDefinition, int> unit in units)
@@ -202,7 +213,8 @@ namespace StudyRPG.Presentation
                     });
             }
 
-            _messageText = ui.AddLabel("", 0.23f, 110f, 28);
+            ui.AddPanel("UnitMessageCard", 0.23f, 920f, 110f, Color.white);
+            _messageText = ui.AddLabel("", 0.23f, 100f, 28);
             ui.AddButton("この単元で学習を開始", 0.13f, 132f, StartSelectedUnit);
             ui.AddButton("科目選択へ戻る", 0.045f, 132f, OpenSubjectSelect);
         }

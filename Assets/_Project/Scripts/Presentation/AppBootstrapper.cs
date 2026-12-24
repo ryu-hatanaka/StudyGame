@@ -15,6 +15,9 @@ namespace StudyRPG.Presentation
         [SerializeField] private QuestionCatalogAsset _questionCatalog;
         [SerializeField] private TMP_FontAsset _japaneseFont;
         [SerializeField] private Font _japaneseSourceFont;
+        [SerializeField] private Sprite _bootstrapBackground;
+        [SerializeField] private Sprite _bootstrapHero;
+        [SerializeField] private Sprite _bootstrapRainbow;
 
         private TextMeshProUGUI _statusText;
         private Button _retryButton;
@@ -26,6 +29,22 @@ namespace StudyRPG.Presentation
         {
             _resolvedJapaneseFont = ResolveJapaneseFont();
             ScreenUiBuilder ui = ScreenUiBuilder.Create("BootstrapCanvas", _resolvedJapaneseFont);
+            ui.SetBackgroundSprite(
+                RequireSprite(_bootstrapBackground, "起動画面背景"),
+                new Color(0.82f, 0.9f, 0.96f, 1f));
+            ui.AddPanel("BootstrapCard", 0.46f, 960f, 900f, Color.white);
+            ui.AddImage(
+                "BootstrapHero",
+                RequireSprite(_bootstrapHero, "起動画面の主役イラスト"),
+                0.5f,
+                0.86f,
+                new Vector2(180f, 180f));
+            ui.AddImage(
+                "BootstrapRainbow",
+                RequireSprite(_bootstrapRainbow, "起動画面の虹"),
+                0.82f,
+                0.86f,
+                new Vector2(150f, 105f));
             ui.AddLabel("Study RPG", 0.7f, 100f, 64);
             _statusText = ui.AddLabel("初期化しています…", 0.52f, 220f, 40);
             _retryButton = ui.AddButton("再試行", 0.34f, 132f, RetryInitialization);
@@ -34,6 +53,18 @@ namespace StudyRPG.Presentation
             _quitButton.gameObject.SetActive(false);
 
             TryInitialize();
+        }
+
+        /// <summary>Bootstrapシーンに割り当てた必須イラストを検証します。</summary>
+        private static Sprite RequireSprite(Sprite sprite, string assetName)
+        {
+            if (sprite == null)
+            {
+                throw new InvalidOperationException(
+                    assetName + "のSprite参照が設定されていません。");
+            }
+
+            return sprite;
         }
 
         /// <summary>初期化を再実行し、失敗時は原因と回復操作を表示します。</summary>

@@ -166,6 +166,9 @@ MonoBehaviour:
   _questionCatalog: {fileID: 11400000, guid: b634971f10be2984dab017ff4833b2c8, type: 2}
   _japaneseFont: {fileID: 11400000, guid: 84e3f1db1124a0f4590f15b37936fa68, type: 2}
   _japaneseSourceFont: {fileID: 12800000, guid: 7547050a7ba823f4c8360224af730bcf, type: 3}
+  _bootstrapBackground: {fileID: -1599951174422146338, guid: 084db57e8c820e34e9c17a4c9537873f, type: 3}
+  _bootstrapHero: {fileID: -8294285444716257393, guid: a74a0a27f926d1d4a9d024fe71ae0dec, type: 3}
+  _bootstrapRainbow: {fileID: 7600374844863576244, guid: 09428d3b50abcae4c95db8a835ef1b65, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

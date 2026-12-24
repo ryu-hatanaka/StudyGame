@@ -43,7 +43,7 @@ namespace StudyRPG.Presentation
             scaler.matchWidthOrHeight = 0.5f;
 
             Image background = canvasObject.AddComponent<Image>();
-            background.color = new Color(0.08f, 0.12f, 0.2f, 1f);
+            background.color = new Color(0.88f, 0.93f, 0.98f, 1f);
             background.raycastTarget = false;
 
             RectTransform safeArea = CreateRectTransform("SafeArea", canvasObject.transform);
@@ -88,7 +88,7 @@ namespace StudyRPG.Presentation
         }
 
         /// <summary>Safe Area上に読みやすさを支える不透明カードを配置します。</summary>
-        public void AddPanel(
+        public Image AddPanel(
             string name,
             float anchorY,
             float width,
@@ -111,6 +111,7 @@ namespace StudyRPG.Presentation
             Image image = panelObject.GetComponent<Image>();
             image.color = color;
             image.raycastTarget = false;
+            return image;
         }
 
         /// <summary>指定位置とサイズに縦横比を保つスプライトを表示します。</summary>
@@ -170,7 +171,7 @@ namespace StudyRPG.Presentation
             label.text = text;
             label.fontSize = fontSize;
             label.alignment = TextAlignmentOptions.Center;
-            label.color = Color.white;
+            label.color = new Color(0.16f, 0.2f, 0.31f, 1f);
             label.textWrappingMode = TextWrappingModes.Normal;
             if (_font != null)
             {
@@ -212,7 +213,7 @@ namespace StudyRPG.Presentation
             scrollRectTransform.offsetMax = Vector2.zero;
 
             Image scrollImage = scrollObject.GetComponent<Image>();
-            scrollImage.color = new Color(1f, 1f, 1f, 0.04f);
+            scrollImage.color = new Color(1f, 1f, 1f, 0.98f);
 
             GameObject viewportObject = new GameObject(
                 "Viewport",
@@ -243,7 +244,7 @@ namespace StudyRPG.Presentation
             TextMeshProUGUI label = contentObject.GetComponent<TextMeshProUGUI>();
             label.fontSize = fontSize;
             label.alignment = TextAlignmentOptions.TopLeft;
-            label.color = Color.white;
+            label.color = new Color(0.16f, 0.2f, 0.31f, 1f);
             label.textWrappingMode = TextWrappingModes.Normal;
             label.text = "";
             if (_font != null)
@@ -283,7 +284,7 @@ namespace StudyRPG.Presentation
             listRect.offsetMax = Vector2.zero;
 
             Image listImage = listObject.GetComponent<Image>();
-            listImage.color = new Color(1f, 1f, 1f, 0.04f);
+            listImage.color = new Color(0.96f, 0.96f, 1f, 0.12f);
 
             GameObject viewportObject = new GameObject(
                 "Viewport",
@@ -351,7 +352,13 @@ namespace StudyRPG.Presentation
             }
 
             Button button = AddListButton(parent, label, onClick);
-            button.GetComponent<Image>().color = new Color(0.98f, 0.99f, 1f, 1f);
+            ColorBlock colors = button.colors;
+            colors.normalColor = new Color(0.98f, 0.99f, 1f, 1f);
+            colors.highlightedColor = new Color(0.91f, 0.93f, 1f, 1f);
+            colors.pressedColor = new Color(0.84f, 0.87f, 0.97f, 1f);
+            colors.selectedColor = colors.highlightedColor;
+            button.colors = colors;
+            button.GetComponent<Image>().color = colors.normalColor;
 
             TextMeshProUGUI buttonLabel = button.GetComponentInChildren<TextMeshProUGUI>();
             RectTransform labelRect = buttonLabel.GetComponent<RectTransform>();
@@ -397,9 +404,17 @@ namespace StudyRPG.Presentation
             buttonObject.transform.SetParent(parent, false);
 
             Image image = buttonObject.GetComponent<Image>();
-            image.color = new Color(0.16f, 0.34f, 0.55f, 1f);
+            image.color = new Color(0.36f, 0.29f, 0.62f, 1f);
             Button button = buttonObject.GetComponent<Button>();
             button.targetGraphic = image;
+            ColorBlock colors = button.colors;
+            colors.normalColor = new Color(0.36f, 0.29f, 0.62f, 1f);
+            colors.highlightedColor = new Color(0.46f, 0.37f, 0.71f, 1f);
+            colors.pressedColor = new Color(0.28f, 0.22f, 0.51f, 1f);
+            colors.selectedColor = colors.highlightedColor;
+            colors.disabledColor = new Color(0.34f, 0.33f, 0.39f, 1f);
+            colors.fadeDuration = 0.12f;
+            button.colors = colors;
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             button.onClick.AddListener(delegate
             {

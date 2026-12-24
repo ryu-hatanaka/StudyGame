@@ -19,6 +19,7 @@ namespace StudyRPG.Presentation
         private readonly Button _finishButton;
         private readonly Button _abortYesButton;
         private readonly Button _abortNoButton;
+        private readonly Image _abortPanel;
         private readonly TextMeshProUGUI[] _confirmLabels;
         private readonly Button[] _choiceButtons;
         private bool _nextButtonWasVisible;
@@ -36,6 +37,7 @@ namespace StudyRPG.Presentation
             Button finishButton,
             Button abortYesButton,
             Button abortNoButton,
+            Image abortPanel,
             TextMeshProUGUI[] confirmLabels,
             Button[] choiceButtons)
         {
@@ -50,6 +52,7 @@ namespace StudyRPG.Presentation
             _finishButton = finishButton;
             _abortYesButton = abortYesButton;
             _abortNoButton = abortNoButton;
+            _abortPanel = abortPanel;
             _confirmLabels = confirmLabels;
             _choiceButtons = choiceButtons;
         }
@@ -57,6 +60,7 @@ namespace StudyRPG.Presentation
         /// <summary>バトル画面の共通レイアウトを生成します。</summary>
         public static BattleView Create(
             string battleTitle,
+            Sprite battleBackground,
             Action onBack,
             Action onNext,
             Action onFinish,
@@ -67,14 +71,21 @@ namespace StudyRPG.Presentation
             ScreenUiBuilder ui = ScreenUiBuilder.Create(
                 "BattleCanvas",
                 GameFlowRuntime.JapaneseFont);
+            ui.SetBackgroundSprite(
+                battleBackground,
+                new Color(0.82f, 0.9f, 0.96f, 1f));
 
+            ui.AddPanel("BattleHeaderCard", 0.8f, 960f, 330f, Color.white);
             ui.AddLabel(battleTitle, 0.94f, 90f, 46);
             TextMeshProUGUI progressText = ui.AddLabel("問題 1 / 1", 0.86f, 60f, 34);
             TextMeshProUGUI playerHpText = ui.AddLabel("味方 HP 100", 0.79f, 58f, 34);
             TextMeshProUGUI enemyHpText = ui.AddLabel("敵 HP 100", 0.73f, 58f, 34);
+            ui.AddPanel("QuestionCard", 0.58f, 1010f, 410f, Color.white);
             TextMeshProUGUI questionText = ui.AddScrollableLabel("Problem", 0.48f, 0.68f, 38);
 
+            ui.AddPanel("FeedbackCard", 0.425f, 960f, 160f, Color.white);
             TextMeshProUGUI feedbackText = ui.AddLabel("", 0.45f, 60f, 34);
+            feedbackText.color = new Color(0.16f, 0.2f, 0.31f, 1f);
             TextMeshProUGUI explanationText = ui.AddScrollableLabel("Explanation", 0.38f, 0.42f, 30);
 
             Button[] choiceButtons = new Button[4];
@@ -103,6 +114,14 @@ namespace StudyRPG.Presentation
 
             Button backButton = ui.AddButton("バトルを中断", 0.04f, 132f, onBack);
 
+            Image abortPanel = ui.AddPanel(
+                "AbortConfirmationCard",
+                0.5f,
+                1010f,
+                1700f,
+                new Color(1f, 1f, 1f, 0.98f));
+            abortPanel.raycastTarget = true;
+            abortPanel.gameObject.SetActive(false);
             TextMeshProUGUI confirmTitle = ui.AddLabel("バトルを中断しますか？", 0.63f, 160f, 44);
             TextMeshProUGUI confirmDescription =
                 ui.AddLabel("中断した戦闘の進捗は記録されません。", 0.52f, 100f, 32);
@@ -130,6 +149,7 @@ namespace StudyRPG.Presentation
                 finishButton,
                 abortYesButton,
                 abortNoButton,
+                abortPanel,
                 confirmLabels,
                 choiceButtons);
         }
@@ -148,7 +168,7 @@ namespace StudyRPG.Presentation
             _enemyHpText.text = "敵 HP " + enemyHp;
             _questionText.text = questionText;
             _feedbackText.text = "";
-            _feedbackText.color = Color.white;
+            _feedbackText.color = new Color(0.16f, 0.2f, 0.31f, 1f);
             _explanationText.text = "";
             _nextButton.gameObject.SetActive(false);
             _finishButton.gameObject.SetActive(false);
@@ -177,8 +197,8 @@ namespace StudyRPG.Presentation
             _enemyHpText.text = "敵 HP " + enemyHp;
             _feedbackText.text = isCorrect ? "正解！弱点ヒット！" : "不正解！味方がダメージ！";
             _feedbackText.color = isCorrect
-                ? new Color(0.45f, 1f, 0.65f)
-                : new Color(1f, 0.55f, 0.55f);
+                ? new Color(0.12f, 0.48f, 0.25f)
+                : new Color(0.68f, 0.17f, 0.2f);
             _explanationText.text = "解説\n" + explanation;
             _nextButton.gameObject.SetActive(true);
         }
@@ -194,15 +214,15 @@ namespace StudyRPG.Presentation
                 ? "勝利！正解 " + correctCount + " 問"
                 : "敗北！正解 " + correctCount + " 問";
             _feedbackText.color = isVictory
-                ? new Color(0.45f, 1f, 0.65f)
-                : new Color(1f, 0.55f, 0.55f);
+                ? new Color(0.12f, 0.48f, 0.25f)
+                : new Color(0.68f, 0.17f, 0.2f);
         }
 
         /// <summary>学習日付の保存失敗を回答結果と併せて表示します。</summary>
         public void ShowSaveFailure(string message)
         {
             _feedbackText.text += "\n学習記録の保存に失敗しました: " + message;
-            _feedbackText.color = new Color(1f, 0.55f, 0.55f);
+            _feedbackText.color = new Color(0.68f, 0.17f, 0.2f);
         }
 
         /// <summary>戻る操作に確認パネルを表示します。</summary>
@@ -214,6 +234,7 @@ namespace StudyRPG.Presentation
             _backButton.gameObject.SetActive(false);
             _nextButton.gameObject.SetActive(false);
             _finishButton.gameObject.SetActive(false);
+            _abortPanel.gameObject.SetActive(true);
             for (int index = 0; index < _confirmLabels.Length; index++)
             {
                 _confirmLabels[index].gameObject.SetActive(true);
@@ -232,6 +253,7 @@ namespace StudyRPG.Presentation
             }
             _abortYesButton.gameObject.SetActive(false);
             _abortNoButton.gameObject.SetActive(false);
+            _abortPanel.gameObject.SetActive(false);
             _nextButton.gameObject.SetActive(_nextButtonWasVisible);
             _finishButton.gameObject.SetActive(_finishButtonWasVisible);
             SetChoicesInteractable(choicesShouldBeInteractable);

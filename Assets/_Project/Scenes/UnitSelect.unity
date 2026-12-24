@@ -45,6 +45,12 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   _screenKind: 2
+  _homeBackground: {fileID: 0}
+  _subjectSelectBackground: {fileID: 0}
+  _unitSelectBackground: {fileID: -1599951174422146338, guid: 084db57e8c820e34e9c17a4c9537873f, type: 3}
+  _homeHero: {fileID: 0}
+  _homeMascot: {fileID: 0}
+  _subjectIcons: []
 --- !u!1 &200000
 GameObject:
   m_ObjectHideFlags: 0

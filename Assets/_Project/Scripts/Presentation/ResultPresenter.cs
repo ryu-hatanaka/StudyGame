@@ -15,6 +15,8 @@ namespace StudyRPG.Presentation
         public const string UNIT_SELECT_SCENE_NAME = "UnitSelect";
         public const string HOME_SCENE_NAME = "Home";
 
+        [SerializeField] private Sprite _resultBackground;
+
         private TextMeshProUGUI _statusText;
 
         /// <summary>一度だけ進捗へ反映し、再戦・単元選択・Homeへ遷移できるUIを構築します。</summary>
@@ -36,12 +38,20 @@ namespace StudyRPG.Presentation
             ScreenUiBuilder ui = ScreenUiBuilder.Create(
                 "ResultCanvas",
                 GameFlowRuntime.JapaneseFont);
+            ui.SetBackgroundSprite(
+                _resultBackground,
+                new Color(0.82f, 0.9f, 0.96f, 1f));
 
-            ui.AddLabel(
+            ui.AddPanel("ResultTitleCard", 0.94f, 920f, 110f, Color.white);
+            TextMeshProUGUI title = ui.AddLabel(
                 battleResult.isVictory ? "勝利" : "敗北",
                 0.94f,
                 90f,
                 58);
+            title.color = battleResult.isVictory
+                ? new Color(0.12f, 0.48f, 0.25f, 1f)
+                : new Color(0.68f, 0.17f, 0.2f, 1f);
+            ui.AddPanel("ResultSummaryCard", 0.7f, 960f, 650f, Color.white);
             ui.AddLabel(
                 "正解 " + battleResult.correctCount + " / " +
                 (battleResult.answeredQuestionIds == null
@@ -60,6 +70,7 @@ namespace StudyRPG.Presentation
                 60f,
                 34);
 
+            ui.AddPanel("ResultStatusCard", 0.32f, 920f, 100f, Color.white);
             _statusText = ui.AddLabel("", 0.32f, 80f, 28);
             ProgressApplyResult applyResult = ApplyProgress(battleResult);
             if (applyResult != null)
