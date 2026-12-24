@@ -45,6 +45,20 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   _screenKind: 1
+  _homeBackground: {fileID: 0}
+  _subjectSelectBackground: {fileID: -1599951174422146338, guid: 084db57e8c820e34e9c17a4c9537873f, type: 3}
+  _homeHero: {fileID: 0}
+  _homeMascot: {fileID: 0}
+  _subjectIcons:
+  - {fileID: -1584713125228793290, guid: 6f1a85c44eae8834694b496bb0322c70, type: 3}
+  - {fileID: 2389146070634967346, guid: 485722e41ce41244bb8abaf16996c963, type: 3}
+  - {fileID: -7662386274908087368, guid: eae56ddc67189814aaac75a406b8a535, type: 3}
+  - {fileID: 8607621544418174163, guid: d751ff239d4a9f44994c618dbd3118a4, type: 3}
+  - {fileID: -8306439658283838304, guid: 32ba723412230584886a3e19f770d06a, type: 3}
+  - {fileID: -4111866103683874980, guid: cab2159f94f76a7419c14a80d8537033, type: 3}
+  - {fileID: 3144385266282675832, guid: 967656b22b5b4a848b904fdb92128110, type: 3}
+  - {fileID: -7629717697573830675, guid: 26ed0b2a95f21a946873a464ab06b95c, type: 3}
+  - {fileID: -8749485573570204997, guid: 2555eb620d554aa4d867d3dde363c3dd, type: 3}
 --- !u!1 &200000
 GameObject:
   m_ObjectHideFlags: 0

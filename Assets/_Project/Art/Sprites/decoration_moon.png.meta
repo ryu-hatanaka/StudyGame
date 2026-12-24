@@ -1,0 +1,2821 @@
+fileFormatVersion: 2
+guid: e7a6f61520762604b9c126ccbf4b4a5e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1074364300005036570
+    second: decoration_moon_0
+  - first:
+      213: -741470403923630925
+    second: decoration_moon_1
+  - first:
+      213: -7077930709965386309
+    second: decoration_moon_2
+  - first:
+      213: 1602050650118291209
+    second: decoration_moon_3
+  - first:
+      213: 6365838374598557375
+    second: decoration_moon_4
+  - first:
+      213: 1101226941879048582
+    second: decoration_moon_5
+  - first:
+      213: 2019115129629077217
+    second: decoration_moon_6
+  - first:
+      213: 3919139581705804672
+    second: decoration_moon_7
+  - first:
+      213: 7003416561901094728
+    second: decoration_moon_8
+  - first:
+      213: 5671984726635032486
+    second: decoration_moon_9
+  - first:
+      213: -1953146429828864174
+    second: decoration_moon_10
+  - first:
+      213: 6309684902833068411
+    second: decoration_moon_11
+  - first:
+      213: 1628186534226326298
+    second: decoration_moon_12
+  - first:
+      213: 7380810859433657422
+    second: decoration_moon_13
+  - first:
+      213: -51169922891116136
+    second: decoration_moon_14
+  - first:
+      213: 8926727505739331083
+    second: decoration_moon_15
+  - first:
+      213: 2648451827517365625
+    second: decoration_moon_16
+  - first:
+      213: 7971953696501643018
+    second: decoration_moon_17
+  - first:
+      213: 4545834447308981874
+    second: decoration_moon_18
+  - first:
+      213: -1298849788177714056
+    second: decoration_moon_19
+  - first:
+      213: 2900984661799097067
+    second: decoration_moon_20
+  - first:
+      213: -7500171549683749735
+    second: decoration_moon_21
+  - first:
+      213: 2719871387271404100
+    second: decoration_moon_22
+  - first:
+      213: 2662902443816638590
+    second: decoration_moon_23
+  - first:
+      213: -3832279424276704017
+    second: decoration_moon_24
+  - first:
+      213: -4573773272157545499
+    second: decoration_moon_25
+  - first:
+      213: -9160821605745815246
+    second: decoration_moon_26
+  - first:
+      213: 1529515999713976330
+    second: decoration_moon_27
+  - first:
+      213: -2434726935705345271
+    second: decoration_moon_28
+  - first:
+      213: 3050556261862996497
+    second: decoration_moon_29
+  - first:
+      213: -1506387753562643966
+    second: decoration_moon_30
+  - first:
+      213: 1669896362348223701
+    second: decoration_moon_31
+  - first:
+      213: 2806171932647926291
+    second: decoration_moon_32
+  - first:
+      213: 2128460251468510018
+    second: decoration_moon_33
+  - first:
+      213: 4606418018524268249
+    second: decoration_moon_34
+  - first:
+      213: 7956660625562197626
+    second: decoration_moon_35
+  - first:
+      213: -2659769551997937019
+    second: decoration_moon_36
+  - first:
+      213: 4170396712449285326
+    second: decoration_moon_37
+  - first:
+      213: 8428669591439731658
+    second: decoration_moon_38
+  - first:
+      213: -6856332643726729374
+    second: decoration_moon_39
+  - first:
+      213: 4681232548093094171
+    second: decoration_moon_40
+  - first:
+      213: -8119044920205916026
+    second: decoration_moon_41
+  - first:
+      213: 7638325526664097007
+    second: decoration_moon_42
+  - first:
+      213: 9122925998732618314
+    second: decoration_moon_43
+  - first:
+      213: 8086222472401479175
+    second: decoration_moon_44
+  - first:
+      213: 2519864394761926357
+    second: decoration_moon_45
+  - first:
+      213: 5427049087076944973
+    second: decoration_moon_46
+  - first:
+      213: -4271893171622862260
+    second: decoration_moon_47
+  - first:
+      213: 5986079874319815818
+    second: decoration_moon_48
+  - first:
+      213: 4208576191300940678
+    second: decoration_moon_49
+  - first:
+      213: 4488358877988723032
+    second: decoration_moon_50
+  - first:
+      213: 3448411945868125505
+    second: decoration_moon_51
+  - first:
+      213: -9038053288049037949
+    second: decoration_moon_52
+  - first:
+      213: 2930277512724691841
+    second: decoration_moon_53
+  - first:
+      213: 2987713443697481033
+    second: decoration_moon_54
+  - first:
+      213: 1416847840403787049
+    second: decoration_moon_55
+  - first:
+      213: 1791903903751949208
+    second: decoration_moon_56
+  - first:
+      213: -2276397950850030788
+    second: decoration_moon_57
+  - first:
+      213: 4615747774583219252
+    second: decoration_moon_58
+  - first:
+      213: 989761818319262876
+    second: decoration_moon_59
+  - first:
+      213: 7956529524534569663
+    second: decoration_moon_60
+  - first:
+      213: -168312386325640034
+    second: decoration_moon_61
+  - first:
+      213: 2246756624567841824
+    second: decoration_moon_62
+  - first:
+      213: 2056904872611506946
+    second: decoration_moon_63
+  - first:
+      213: -4004648415724471137
+    second: decoration_moon_64
+  - first:
+      213: 798619954671774896
+    second: decoration_moon_65
+  - first:
+      213: 2955830699085473076
+    second: decoration_moon_66
+  - first:
+      213: -5849570741075429469
+    second: decoration_moon_67
+  - first:
+      213: -768307710583114570
+    second: decoration_moon_68
+  - first:
+      213: -7293492168332401473
+    second: decoration_moon_69
+  - first:
+      213: 6693122534686633269
+    second: decoration_moon_70
+  - first:
+      213: -7904925491372347100
+    second: decoration_moon_71
+  - first:
+      213: -9060502209730240765
+    second: decoration_moon_72
+  - first:
+      213: 2843824245500317093
+    second: decoration_moon_73
+  - first:
+      213: -5058845226038764037
+    second: decoration_moon_74
+  - first:
+      213: -2384162425309591241
+    second: decoration_moon_75
+  - first:
+      213: 8259422391574089975
+    second: decoration_moon_76
+  - first:
+      213: 2072877548462833955
+    second: decoration_moon_77
+  - first:
+      213: -3110031282613655279
+    second: decoration_moon_78
+  - first:
+      213: -8007938966572028778
+    second: decoration_moon_79
+  - first:
+      213: -4452066328250512080
+    second: decoration_moon_80
+  - first:
+      213: -6001030243562373170
+    second: decoration_moon_81
+  - first:
+      213: -3299446934073149240
+    second: decoration_moon_82
+  - first:
+      213: -8883791797517989475
+    second: decoration_moon_83
+  - first:
+      213: 5873451628408875951
+    second: decoration_moon_84
+  - first:
+      213: 7543643390069127668
+    second: decoration_moon_85
+  - first:
+      213: -4576526484947506134
+    second: decoration_moon_86
+  - first:
+      213: 3153960548911906595
+    second: decoration_moon_87
+  - first:
+      213: 1060480254227818801
+    second: decoration_moon_88
+  - first:
+      213: 551571644863644215
+    second: decoration_moon_89
+  - first:
+      213: -7104904650767090720
+    second: decoration_moon_90
+  - first:
+      213: -6760030025753955338
+    second: decoration_moon_91
+  - first:
+      213: 5951174134716439354
+    second: decoration_moon_92
+  - first:
+      213: 5557373526161757705
+    second: decoration_moon_93
+  - first:
+      213: 2803054249772987648
+    second: decoration_moon_94
+  - first:
+      213: 5590666757634393514
+    second: decoration_moon_95
+  - first:
+      213: 2906031268184543830
+    second: decoration_moon_96
+  - first:
+      213: 2201886998381039970
+    second: decoration_moon_97
+  - first:
+      213: -604300146441275033
+    second: decoration_moon_98
+  - first:
+      213: 8601526687088018274
+    second: decoration_moon_99
+  - first:
+      213: 3037189466289675594
+    second: decoration_moon_100
+  - first:
+      213: 2725840084315065395
+    second: decoration_moon_101
+  - first:
+      213: 4652461104820004698
+    second: decoration_moon_102
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: decoration_moon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 81
+        height: 416
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a12592d73a8e8ee00800000000000000
+      internalID: 1074364300005036570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 353
+        width: 28
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4aaaa9894c5b5f0800000000000000
+      internalID: -741470403923630925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 293
+        width: 70
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbd4faf058326cd90800000000000000
+      internalID: -7077930709965386309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_3
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 381
+        width: 87
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ffb780490ab3610800000000000000
+      internalID: 1602050650118291209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_4
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 371
+        width: 48
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe3f772640085850800000000000000
+      internalID: 6365838374598557375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_5
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 371
+        width: 67
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6895acfa118584f00800000000000000
+      internalID: 1101226941879048582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_6
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 399
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee682e3386550c10800000000000000
+      internalID: 2019115129629077217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_7
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 359
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b5fb06fa4936630800000000000000
+      internalID: 3919139581705804672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_8
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 411
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847c332e142213160800000000000000
+      internalID: 7003416561901094728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_9
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 382
+        width: 22
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6afa582be00f6be40800000000000000
+      internalID: 5671984726635032486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_10
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 405
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2576ab79ba705e4e0800000000000000
+      internalID: -1953146429828864174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_11
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 411
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79920e2df0809750800000000000000
+      internalID: 6309684902833068411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_12
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 367
+        width: 14
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1372a0c60b789610800000000000000
+      internalID: 1628186534226326298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_13
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 389
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4483e61f58ed6660800000000000000
+      internalID: 7380810859433657422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_14
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 397
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89114eae9353a4ff0800000000000000
+      internalID: -51169922891116136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_15
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 374
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b063d42ee5b12eb70800000000000000
+      internalID: 8926727505739331083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 378
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d18efa7e031c420800000000000000
+      internalID: 2648451827517365625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_17
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 377
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a07b7d556a112ae60800000000000000
+      internalID: 7971953696501643018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_18
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 280
+        width: 34
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276069f485c061f30800000000000000
+      internalID: 4545834447308981874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 262
+        width: 22
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874731fcffe89fde0800000000000000
+      internalID: -1298849788177714056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_20
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 344
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be254690e2e524820800000000000000
+      internalID: 2900984661799097067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_21
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 3
+        width: 351
+        height: 371
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ceb9296b90ae790800000000000000
+      internalID: -7500171549683749735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_22
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 354
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44a9f01cd9ceeb520800000000000000
+      internalID: 2719871387271404100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_23
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 356
+        width: 5
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78d53bf9a784f420800000000000000
+      internalID: 2662902443816638590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_24
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 343
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4d2fbfa2201dac0800000000000000
+      internalID: -3832279424276704017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_25
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 345
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb9fdd1171b680c0800000000000000
+      internalID: -4573773272157545499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_26
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 331
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2311cc229493ed080800000000000000
+      internalID: -9160821605745815246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_27
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 286
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a006a31b2bee93510800000000000000
+      internalID: 1529515999713976330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_28
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 285
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903253070cc163ed0800000000000000
+      internalID: -2434726935705345271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_29
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 280
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11affa3f1c0c55a20800000000000000
+      internalID: 3050556261862996497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_30
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 271
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20266eeb15c381be0800000000000000
+      internalID: -1506387753562643966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_31
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 263
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc9b71e4e9ac2710800000000000000
+      internalID: 1669896362348223701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_32
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 265
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31aa628418681f620800000000000000
+      internalID: 2806171932647926291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_33
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 247
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243b157525fc98d10800000000000000
+      internalID: 2128460251468510018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_34
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 239
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d6091138c84def30800000000000000
+      internalID: 4606418018524268249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_35
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 224
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ed8f8ceacbb6e60800000000000000
+      internalID: 7956660625562197626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_36
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 229
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a53cc3fa9961bd0800000000000000
+      internalID: -2659769551997937019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_37
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 228
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc1ff9d6b930e930800000000000000
+      internalID: 4170396712449285326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_38
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 210
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acbe6ee1656a8f470800000000000000
+      internalID: 8428669591439731658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_39
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 219
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26fd0c479c969d0a0800000000000000
+      internalID: -6856332643726729374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_40
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 215
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19e514433417f040800000000000000
+      internalID: 4681232548093094171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_41
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 208
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688cfaf59ab535f80800000000000000
+      internalID: -8119044920205916026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_42
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 186
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fecac9fc898c00a60800000000000000
+      internalID: 7638325526664097007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_43
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a22aa4cd42b9e70800000000000000
+      internalID: 9122925998732618314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_44
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 191
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706654afe78083070800000000000000
+      internalID: 8086222472401479175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_45
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 183
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d670f3f05b58f220800000000000000
+      internalID: 2519864394761926357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_46
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 175
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c44d51460c05b40800000000000000
+      internalID: 5427049087076944973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_47
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 169
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42a00b3bcf27b4c0800000000000000
+      internalID: -4271893171622862260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_48
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 157
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8492f91ee3d21350800000000000000
+      internalID: 5986079874319815818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_49
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 165
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683b8ac7fbdd76a30800000000000000
+      internalID: 4208576191300940678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_50
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 157
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8591df28e9ad94e30800000000000000
+      internalID: 4488358877988723032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_51
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 160
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145eea0f4683bdf20800000000000000
+      internalID: 3448411945868125505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_52
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 135
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d29c09b62629280800000000000000
+      internalID: -9038053288049037949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_53
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 124
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b354f5fdf6aa820800000000000000
+      internalID: 2930277512724691841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_54
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 126
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9455f362c8d767920800000000000000
+      internalID: 2987713443697481033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 101
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d0c04aa97a9a310800000000000000
+      internalID: 1416847840403787049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_56
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 115
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b45c64b1f1ed810800000000000000
+      internalID: 1791903903751949208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_57
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 113
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c332824ef1c9860e0800000000000000
+      internalID: -2276397950850030788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_58
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 86
+        width: 30
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43425dc452e6e0040800000000000000
+      internalID: 4615747774583219252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_59
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 113
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c941a2931275cbd00800000000000000
+      internalID: 989761818319262876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_60
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 98
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba6ac272754b6e60800000000000000
+      internalID: 7956529524534569663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_61
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 111
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c03c1c6c80aadf0800000000000000
+      internalID: -168312386325640034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_62
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 102
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0243f180f351e2f10800000000000000
+      internalID: 2246756624567841824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_63
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 102
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b67cc65189b8c10800000000000000
+      internalID: 2056904872611506946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_64
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 107
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c7962cb71ac68c0800000000000000
+      internalID: -4004648415724471137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_65
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 94
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bcefb41e94451b00800000000000000
+      internalID: 798619954671774896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_66
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 83
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4352f233c58350920800000000000000
+      internalID: 2955830699085473076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_67
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 97
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a73ea1476622dea0800000000000000
+      internalID: -5849570741075429469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_68
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 80
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4ff78353c6655f0800000000000000
+      internalID: -768307710583114570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_69
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 56
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb42476f38f48ca90800000000000000
+      internalID: -7293492168332401473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_70
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 70
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53da82ecb7fb2ec50800000000000000
+      internalID: 6693122534686633269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_71
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 60
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42132dec5201c4290800000000000000
+      internalID: -7904925491372347100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_72
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 49
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f136eae31a24280800000000000000
+      internalID: -9060502209730240765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_73
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 60
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad80b4851b477720800000000000000
+      internalID: 2843824245500317093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_74
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 64
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd5740e11f5bc9b0800000000000000
+      internalID: -5058845226038764037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_75
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 22
+        width: 62
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7398690f7e0c9eed0800000000000000
+      internalID: -2384162425309591241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_76
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 36
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f05ea3a7ec5f9270800000000000000
+      internalID: 8259422391574089975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_77
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 68
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3218203d52754cc10800000000000000
+      internalID: 2072877548462833955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_78
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 48
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119e57fa603f6d4d0800000000000000
+      internalID: -3110031282613655279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_79
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 37
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c277210f51ed090800000000000000
+      internalID: -8007938966572028778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_80
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 55
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d862433451732c0800000000000000
+      internalID: -4452066328250512080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_81
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 59
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecfb61ec9ce08bca0800000000000000
+      internalID: -6001030243562373170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_82
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 49
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c87153ae720632d0800000000000000
+      internalID: -3299446934073149240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_83
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 38
+        width: 31
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d994962bd6e66b480800000000000000
+      internalID: -8883791797517989475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_84
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 49
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab20cc1321b28150800000000000000
+      internalID: 5873451628408875951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_85
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 41
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f93b4102b760b860800000000000000
+      internalID: 7543643390069127668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_86
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 43
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c698fc869ec70c0800000000000000
+      internalID: -4576526484947506134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_87
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 41
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f7d79a86e15cb20800000000000000
+      internalID: 3153960548911906595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_88
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 33
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139a09c2c2597be00800000000000000
+      internalID: 1060480254227818801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_89
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 39
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73286481d7397a700800000000000000
+      internalID: 551571644863644215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_90
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 40
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ebb1001dde466d90800000000000000
+      internalID: -7104904650767090720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_91
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 34
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3f5fbf18c8f22a0800000000000000
+      internalID: -6760030025753955338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_92
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 31
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b14484851d69250800000000000000
+      internalID: 5951174134716439354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_93
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 33
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906180f17c1cf1d40800000000000000
+      internalID: 5557373526161757705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_94
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 21
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0053edb2df276e620800000000000000
+      internalID: 2803054249772987648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_95
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 23
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa50262abc9069d40800000000000000
+      internalID: 5590666757634393514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_96
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 27
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6525156aa0c445820800000000000000
+      internalID: 2906031268184543830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_97
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 0
+        width: 179
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2619d061f8cae8e10800000000000000
+      internalID: 2201886998381039970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_98
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 27
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 769b6a1f7381d97f0800000000000000
+      internalID: -604300146441275033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_99
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 19
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2638ce5f2f2ce5770800000000000000
+      internalID: 8601526687088018274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_100
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 15
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4d11c55ab3462a20800000000000000
+      internalID: 3037189466289675594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_101
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 141
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33cce145d1124d520800000000000000
+      internalID: 2725840084315065395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_moon_102
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 0
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a572e1c99bcd09040800000000000000
+      internalID: 4652461104820004698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      decoration_moon_0: 1074364300005036570
+      decoration_moon_1: -741470403923630925
+      decoration_moon_10: -1953146429828864174
+      decoration_moon_100: 3037189466289675594
+      decoration_moon_101: 2725840084315065395
+      decoration_moon_102: 4652461104820004698
+      decoration_moon_11: 6309684902833068411
+      decoration_moon_12: 1628186534226326298
+      decoration_moon_13: 7380810859433657422
+      decoration_moon_14: -51169922891116136
+      decoration_moon_15: 8926727505739331083
+      decoration_moon_16: 2648451827517365625
+      decoration_moon_17: 7971953696501643018
+      decoration_moon_18: 4545834447308981874
+      decoration_moon_19: -1298849788177714056
+      decoration_moon_2: -7077930709965386309
+      decoration_moon_20: 2900984661799097067
+      decoration_moon_21: -7500171549683749735
+      decoration_moon_22: 2719871387271404100
+      decoration_moon_23: 2662902443816638590
+      decoration_moon_24: -3832279424276704017
+      decoration_moon_25: -4573773272157545499
+      decoration_moon_26: -9160821605745815246
+      decoration_moon_27: 1529515999713976330
+      decoration_moon_28: -2434726935705345271
+      decoration_moon_29: 3050556261862996497
+      decoration_moon_3: 1602050650118291209
+      decoration_moon_30: -1506387753562643966
+      decoration_moon_31: 1669896362348223701
+      decoration_moon_32: 2806171932647926291
+      decoration_moon_33: 2128460251468510018
+      decoration_moon_34: 4606418018524268249
+      decoration_moon_35: 7956660625562197626
+      decoration_moon_36: -2659769551997937019
+      decoration_moon_37: 4170396712449285326
+      decoration_moon_38: 8428669591439731658
+      decoration_moon_39: -6856332643726729374
+      decoration_moon_4: 6365838374598557375
+      decoration_moon_40: 4681232548093094171
+      decoration_moon_41: -8119044920205916026
+      decoration_moon_42: 7638325526664097007
+      decoration_moon_43: 9122925998732618314
+      decoration_moon_44: 8086222472401479175
+      decoration_moon_45: 2519864394761926357
+      decoration_moon_46: 5427049087076944973
+      decoration_moon_47: -4271893171622862260
+      decoration_moon_48: 5986079874319815818
+      decoration_moon_49: 4208576191300940678
+      decoration_moon_5: 1101226941879048582
+      decoration_moon_50: 4488358877988723032
+      decoration_moon_51: 3448411945868125505
+      decoration_moon_52: -9038053288049037949
+      decoration_moon_53: 2930277512724691841
+      decoration_moon_54: 2987713443697481033
+      decoration_moon_55: 1416847840403787049
+      decoration_moon_56: 1791903903751949208
+      decoration_moon_57: -2276397950850030788
+      decoration_moon_58: 4615747774583219252
+      decoration_moon_59: 989761818319262876
+      decoration_moon_6: 2019115129629077217
+      decoration_moon_60: 7956529524534569663
+      decoration_moon_61: -168312386325640034
+      decoration_moon_62: 2246756624567841824
+      decoration_moon_63: 2056904872611506946
+      decoration_moon_64: -4004648415724471137
+      decoration_moon_65: 798619954671774896
+      decoration_moon_66: 2955830699085473076
+      decoration_moon_67: -5849570741075429469
+      decoration_moon_68: -768307710583114570
+      decoration_moon_69: -7293492168332401473
+      decoration_moon_7: 3919139581705804672
+      decoration_moon_70: 6693122534686633269
+      decoration_moon_71: -7904925491372347100
+      decoration_moon_72: -9060502209730240765
+      decoration_moon_73: 2843824245500317093
+      decoration_moon_74: -5058845226038764037
+      decoration_moon_75: -2384162425309591241
+      decoration_moon_76: 8259422391574089975
+      decoration_moon_77: 2072877548462833955
+      decoration_moon_78: -3110031282613655279
+      decoration_moon_79: -8007938966572028778
+      decoration_moon_8: 7003416561901094728
+      decoration_moon_80: -4452066328250512080
+      decoration_moon_81: -6001030243562373170
+      decoration_moon_82: -3299446934073149240
+      decoration_moon_83: -8883791797517989475
+      decoration_moon_84: 5873451628408875951
+      decoration_moon_85: 7543643390069127668
+      decoration_moon_86: -4576526484947506134
+      decoration_moon_87: 3153960548911906595
+      decoration_moon_88: 1060480254227818801
+      decoration_moon_89: 551571644863644215
+      decoration_moon_9: 5671984726635032486
+      decoration_moon_90: -7104904650767090720
+      decoration_moon_91: -6760030025753955338
+      decoration_moon_92: 5951174134716439354
+      decoration_moon_93: 5557373526161757705
+      decoration_moon_94: 2803054249772987648
+      decoration_moon_95: 5590666757634393514
+      decoration_moon_96: 2906031268184543830
+      decoration_moon_97: 2201886998381039970
+      decoration_moon_98: -604300146441275033
+      decoration_moon_99: 8601526687088018274
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

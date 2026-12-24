@@ -1,0 +1,4927 @@
+fileFormatVersion: 2
+guid: 0acf0f22f72ce554183c73f50610e371
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -384109763757139772
+    second: decoration_castle_0
+  - first:
+      213: -1455294983276718901
+    second: decoration_castle_1
+  - first:
+      213: 658686241176087130
+    second: decoration_castle_2
+  - first:
+      213: 4388439339173882347
+    second: decoration_castle_3
+  - first:
+      213: -4432046980419953852
+    second: decoration_castle_4
+  - first:
+      213: -291899943384587094
+    second: decoration_castle_5
+  - first:
+      213: -7371486751724470516
+    second: decoration_castle_6
+  - first:
+      213: -117241984956952994
+    second: decoration_castle_7
+  - first:
+      213: -4616532411990076726
+    second: decoration_castle_8
+  - first:
+      213: -1753015905640444793
+    second: decoration_castle_9
+  - first:
+      213: 316405927999987440
+    second: decoration_castle_10
+  - first:
+      213: 6270285167380407499
+    second: decoration_castle_11
+  - first:
+      213: -4877684663851289983
+    second: decoration_castle_12
+  - first:
+      213: 3291915306372985536
+    second: decoration_castle_13
+  - first:
+      213: 1590069315050534025
+    second: decoration_castle_14
+  - first:
+      213: -8265708813503800892
+    second: decoration_castle_15
+  - first:
+      213: 7245214193173031026
+    second: decoration_castle_16
+  - first:
+      213: 6723401875008796764
+    second: decoration_castle_17
+  - first:
+      213: 2818072623023372623
+    second: decoration_castle_18
+  - first:
+      213: -7117520160044902996
+    second: decoration_castle_19
+  - first:
+      213: 9080361150787616306
+    second: decoration_castle_20
+  - first:
+      213: -4298916672406987669
+    second: decoration_castle_21
+  - first:
+      213: -2642902834080587246
+    second: decoration_castle_22
+  - first:
+      213: -8324236811970639496
+    second: decoration_castle_23
+  - first:
+      213: -1375803332093750617
+    second: decoration_castle_24
+  - first:
+      213: -1653722603724193202
+    second: decoration_castle_25
+  - first:
+      213: 5280290916754247160
+    second: decoration_castle_26
+  - first:
+      213: 2726496879733731871
+    second: decoration_castle_27
+  - first:
+      213: -4476593771528457178
+    second: decoration_castle_28
+  - first:
+      213: 4563761337118479646
+    second: decoration_castle_29
+  - first:
+      213: -2938084696612424486
+    second: decoration_castle_30
+  - first:
+      213: -1090269303230508000
+    second: decoration_castle_31
+  - first:
+      213: -4197723483893794283
+    second: decoration_castle_32
+  - first:
+      213: 2790518328470835200
+    second: decoration_castle_33
+  - first:
+      213: -6038632247199951025
+    second: decoration_castle_34
+  - first:
+      213: 7163604351153623158
+    second: decoration_castle_35
+  - first:
+      213: -8288730831974256640
+    second: decoration_castle_36
+  - first:
+      213: 1804682729215888972
+    second: decoration_castle_37
+  - first:
+      213: -4781714282551814849
+    second: decoration_castle_38
+  - first:
+      213: 3729041464915825156
+    second: decoration_castle_39
+  - first:
+      213: -7544951619778384420
+    second: decoration_castle_40
+  - first:
+      213: -6258207888671609384
+    second: decoration_castle_41
+  - first:
+      213: -7395826454310940162
+    second: decoration_castle_42
+  - first:
+      213: 8227763079535225679
+    second: decoration_castle_43
+  - first:
+      213: -4915331492068431471
+    second: decoration_castle_44
+  - first:
+      213: 8082937883059851161
+    second: decoration_castle_45
+  - first:
+      213: 2145883770704860015
+    second: decoration_castle_46
+  - first:
+      213: 3516490968266413774
+    second: decoration_castle_47
+  - first:
+      213: 8508854589206758460
+    second: decoration_castle_48
+  - first:
+      213: 7655580097718489411
+    second: decoration_castle_49
+  - first:
+      213: -7811252804695352175
+    second: decoration_castle_50
+  - first:
+      213: 3902979799699765896
+    second: decoration_castle_51
+  - first:
+      213: -7455482385525771673
+    second: decoration_castle_52
+  - first:
+      213: 9162480797652020707
+    second: decoration_castle_53
+  - first:
+      213: 8807653136405426316
+    second: decoration_castle_54
+  - first:
+      213: -7009376482904074325
+    second: decoration_castle_55
+  - first:
+      213: -1512395735500742039
+    second: decoration_castle_56
+  - first:
+      213: -2704317282149337829
+    second: decoration_castle_57
+  - first:
+      213: 7921274734853034375
+    second: decoration_castle_58
+  - first:
+      213: -7914854685472965064
+    second: decoration_castle_59
+  - first:
+      213: -4724913465295730508
+    second: decoration_castle_60
+  - first:
+      213: 5300692220439835565
+    second: decoration_castle_61
+  - first:
+      213: -5367313590014041721
+    second: decoration_castle_62
+  - first:
+      213: -1468291086184470648
+    second: decoration_castle_63
+  - first:
+      213: 6546079476302883804
+    second: decoration_castle_64
+  - first:
+      213: 3779541769900905398
+    second: decoration_castle_65
+  - first:
+      213: 8539884288756466911
+    second: decoration_castle_66
+  - first:
+      213: 8454114645447604959
+    second: decoration_castle_67
+  - first:
+      213: -7858044139899221879
+    second: decoration_castle_68
+  - first:
+      213: 7826993716970111641
+    second: decoration_castle_69
+  - first:
+      213: -108381231474861242
+    second: decoration_castle_70
+  - first:
+      213: -5324624161235557278
+    second: decoration_castle_71
+  - first:
+      213: -6536301065081874640
+    second: decoration_castle_72
+  - first:
+      213: 612722400805035029
+    second: decoration_castle_73
+  - first:
+      213: -8496298926813746409
+    second: decoration_castle_74
+  - first:
+      213: 2255590305038270496
+    second: decoration_castle_75
+  - first:
+      213: -7011422464597051701
+    second: decoration_castle_76
+  - first:
+      213: 2698736123242410448
+    second: decoration_castle_77
+  - first:
+      213: -1079799271894492981
+    second: decoration_castle_78
+  - first:
+      213: -8602001489125553822
+    second: decoration_castle_79
+  - first:
+      213: 5417743750903466449
+    second: decoration_castle_80
+  - first:
+      213: 4608752441225427197
+    second: decoration_castle_81
+  - first:
+      213: -157958447476892841
+    second: decoration_castle_82
+  - first:
+      213: 2623226619693209548
+    second: decoration_castle_83
+  - first:
+      213: 2951591913881860216
+    second: decoration_castle_84
+  - first:
+      213: -486596089435135945
+    second: decoration_castle_85
+  - first:
+      213: 4138190914768939539
+    second: decoration_castle_86
+  - first:
+      213: -911279919005846331
+    second: decoration_castle_87
+  - first:
+      213: -5683359220167514676
+    second: decoration_castle_88
+  - first:
+      213: -8283048595139521479
+    second: decoration_castle_89
+  - first:
+      213: 4620070682893284568
+    second: decoration_castle_90
+  - first:
+      213: 1423688327150674186
+    second: decoration_castle_91
+  - first:
+      213: -2855580591482821957
+    second: decoration_castle_92
+  - first:
+      213: -2981517043247912935
+    second: decoration_castle_93
+  - first:
+      213: -1789286483507599409
+    second: decoration_castle_94
+  - first:
+      213: -6108464661425015913
+    second: decoration_castle_95
+  - first:
+      213: 4211946006895323241
+    second: decoration_castle_96
+  - first:
+      213: 5144408652164678632
+    second: decoration_castle_97
+  - first:
+      213: -6468747563674824445
+    second: decoration_castle_98
+  - first:
+      213: -6579798703404270189
+    second: decoration_castle_99
+  - first:
+      213: 1190439878675080762
+    second: decoration_castle_100
+  - first:
+      213: -161854286625757308
+    second: decoration_castle_101
+  - first:
+      213: 3897367812220569573
+    second: decoration_castle_102
+  - first:
+      213: 1651951196934057613
+    second: decoration_castle_103
+  - first:
+      213: 6780823212429468737
+    second: decoration_castle_104
+  - first:
+      213: -3717548221846949030
+    second: decoration_castle_105
+  - first:
+      213: 861297715732934626
+    second: decoration_castle_106
+  - first:
+      213: -1209467367349235547
+    second: decoration_castle_107
+  - first:
+      213: 6152532522371091184
+    second: decoration_castle_108
+  - first:
+      213: 6355778257982488877
+    second: decoration_castle_109
+  - first:
+      213: -7253536559413197846
+    second: decoration_castle_110
+  - first:
+      213: -1056396370937562485
+    second: decoration_castle_111
+  - first:
+      213: 4975605976416254105
+    second: decoration_castle_112
+  - first:
+      213: 4539419144887831020
+    second: decoration_castle_113
+  - first:
+      213: 1405216045474965634
+    second: decoration_castle_114
+  - first:
+      213: 8044929202795241653
+    second: decoration_castle_115
+  - first:
+      213: 1505038622223501611
+    second: decoration_castle_116
+  - first:
+      213: -695055985075952872
+    second: decoration_castle_117
+  - first:
+      213: -3065997882096871255
+    second: decoration_castle_118
+  - first:
+      213: -6710640164395906713
+    second: decoration_castle_119
+  - first:
+      213: 6545874364882743599
+    second: decoration_castle_120
+  - first:
+      213: -1532582992347236220
+    second: decoration_castle_121
+  - first:
+      213: 5146985960831234045
+    second: decoration_castle_122
+  - first:
+      213: -576030401599305674
+    second: decoration_castle_123
+  - first:
+      213: 1898739086267258885
+    second: decoration_castle_124
+  - first:
+      213: 2019240427473571251
+    second: decoration_castle_125
+  - first:
+      213: 941953563482912229
+    second: decoration_castle_126
+  - first:
+      213: -8838134104874009086
+    second: decoration_castle_127
+  - first:
+      213: -1819027762897620367
+    second: decoration_castle_128
+  - first:
+      213: -1239278545660023058
+    second: decoration_castle_129
+  - first:
+      213: 2715903073056289792
+    second: decoration_castle_130
+  - first:
+      213: 1900911023005216265
+    second: decoration_castle_131
+  - first:
+      213: 5708534968231595466
+    second: decoration_castle_132
+  - first:
+      213: 7181481539117458299
+    second: decoration_castle_133
+  - first:
+      213: 8832475648152206365
+    second: decoration_castle_134
+  - first:
+      213: 709571176547439842
+    second: decoration_castle_135
+  - first:
+      213: 1500879306446082605
+    second: decoration_castle_136
+  - first:
+      213: 8957533396636023495
+    second: decoration_castle_137
+  - first:
+      213: 8330286149140879458
+    second: decoration_castle_138
+  - first:
+      213: -7795610542872652626
+    second: decoration_castle_139
+  - first:
+      213: 4873030817906436016
+    second: decoration_castle_140
+  - first:
+      213: 1661811318105892284
+    second: decoration_castle_141
+  - first:
+      213: -7352235327811728982
+    second: decoration_castle_142
+  - first:
+      213: -4107941743690557511
+    second: decoration_castle_143
+  - first:
+      213: -3113406969930591072
+    second: decoration_castle_144
+  - first:
+      213: -6103110125718322439
+    second: decoration_castle_145
+  - first:
+      213: 2315366369389958667
+    second: decoration_castle_146
+  - first:
+      213: -4879854363334658750
+    second: decoration_castle_147
+  - first:
+      213: 1826540523610355408
+    second: decoration_castle_148
+  - first:
+      213: -1936739195841851017
+    second: decoration_castle_149
+  - first:
+      213: -7519522421993581294
+    second: decoration_castle_150
+  - first:
+      213: 1653671859296866089
+    second: decoration_castle_151
+  - first:
+      213: 2620855286411698481
+    second: decoration_castle_152
+  - first:
+      213: -2679001087408735487
+    second: decoration_castle_153
+  - first:
+      213: -2345954771827045523
+    second: decoration_castle_154
+  - first:
+      213: 4157944993439999895
+    second: decoration_castle_155
+  - first:
+      213: 1826023270066262021
+    second: decoration_castle_156
+  - first:
+      213: 5184625394451626857
+    second: decoration_castle_157
+  - first:
+      213: 1575629346524966376
+    second: decoration_castle_158
+  - first:
+      213: -7812411412180607201
+    second: decoration_castle_159
+  - first:
+      213: 4436196452515840887
+    second: decoration_castle_160
+  - first:
+      213: 4137060576060408437
+    second: decoration_castle_161
+  - first:
+      213: -7190226560517851339
+    second: decoration_castle_162
+  - first:
+      213: -6724923933876127754
+    second: decoration_castle_163
+  - first:
+      213: 7168059994156497528
+    second: decoration_castle_164
+  - first:
+      213: 3428913783111036151
+    second: decoration_castle_165
+  - first:
+      213: 7124997034154481942
+    second: decoration_castle_166
+  - first:
+      213: -2310360767791132153
+    second: decoration_castle_167
+  - first:
+      213: 4347996614752288238
+    second: decoration_castle_168
+  - first:
+      213: 179256000490469062
+    second: decoration_castle_169
+  - first:
+      213: 328466481364407177
+    second: decoration_castle_170
+  - first:
+      213: -4890557995568099680
+    second: decoration_castle_171
+  - first:
+      213: -1282814755868654582
+    second: decoration_castle_172
+  - first:
+      213: -3336003160473042208
+    second: decoration_castle_173
+  - first:
+      213: 2406557748081304151
+    second: decoration_castle_174
+  - first:
+      213: -4334410898122982962
+    second: decoration_castle_175
+  - first:
+      213: -8337301226238250030
+    second: decoration_castle_176
+  - first:
+      213: -7881409074179629185
+    second: decoration_castle_177
+  - first:
+      213: 5486739155549965405
+    second: decoration_castle_178
+  - first:
+      213: 7418651585053316461
+    second: decoration_castle_179
+  - first:
+      213: 6841760622433147258
+    second: decoration_castle_180
+  - first:
+      213: -4834081571473566082
+    second: decoration_castle_181
+  - first:
+      213: 773772628851194225
+    second: decoration_castle_182
+  - first:
+      213: 4920383899851593755
+    second: decoration_castle_183
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: decoration_castle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 369
+        width: 42
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c81f78743e5baaf0800000000000000
+      internalID: -384109763757139772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 405
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc412665ce0cdcbe0800000000000000
+      internalID: -1455294983276718901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_2
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 404
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5aecbf75af142900800000000000000
+      internalID: 658686241176087130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_3
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 5
+        width: 316
+        height: 411
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be92fc9f35ed6ec30800000000000000
+      internalID: 4388439339173882347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_4
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 389
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44bd938d0c43e72c0800000000000000
+      internalID: -4432046980419953852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_5
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 409
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa4ea9c4c86f2fbf0800000000000000
+      internalID: -291899943384587094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_6
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 365
+        width: 22
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ff6f8ead733b990800000000000000
+      internalID: -7371486751724470516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_7
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 297
+        width: 69
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e01ed29097f5ef0800000000000000
+      internalID: -117241984956952994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_8
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 392
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac211411b38ceefb0800000000000000
+      internalID: -4616532411990076726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_9
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 405
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c01ba52590ca7e0800000000000000
+      internalID: -1753015905640444793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_10
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 336
+        width: 47
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe544fd389146400800000000000000
+      internalID: 316405927999987440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 393
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc42c1a6327840750800000000000000
+      internalID: 6270285167380407499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_12
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 361
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182f5cc24abfe4cb0800000000000000
+      internalID: -4877684663851289983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_13
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 331
+        width: 47
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c27803a78b3fad20800000000000000
+      internalID: 3291915306372985536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 395
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 984f5d31e9f011610800000000000000
+      internalID: 1590069315050534025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_15
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 399
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c95a42b0ad4a4d80800000000000000
+      internalID: -8265708813503800892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_16
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 399
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27862b10ceb2c8460800000000000000
+      internalID: 7245214193173031026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_17
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 393
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c58381a12625e4d50800000000000000
+      internalID: 6723401875008796764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_18
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 399
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49bf8eae1ecb1720800000000000000
+      internalID: 2818072623023372623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_19
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 373
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca597daef1d793d90800000000000000
+      internalID: -7117520160044902996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_20
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 361
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ef3f85b5ce30e70800000000000000
+      internalID: 9080361150787616306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_21
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 378
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c5d26201e2754c0800000000000000
+      internalID: -4298916672406987669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 358
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212e0c600e5825bd0800000000000000
+      internalID: -2642902834080587246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_23
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 365
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879824429be5a7c80800000000000000
+      internalID: -8324236811970639496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_24
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 350
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2d0c5a82a28ece0800000000000000
+      internalID: -1375803332093750617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_25
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 358
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e424cffbd0ccc09e0800000000000000
+      internalID: -1653722603724193202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 307
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fdcbd3dc9c574940800000000000000
+      internalID: 5280290916754247160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_27
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 343
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f127dbd677676d520800000000000000
+      internalID: 2726496879733731871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_28
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 345
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 624f15ccea1ffd1c0800000000000000
+      internalID: -4476593771528457178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_29
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 349
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e15db9a91ccb55f30800000000000000
+      internalID: 4563761337118479646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_30
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 351
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad4b76af883d937d0800000000000000
+      internalID: -2938084696612424486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_31
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 330
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024de6f58d59ed0f0800000000000000
+      internalID: -1090269303230508000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_32
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 336
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51af13d5bb0beb5c0800000000000000
+      internalID: -4197723483893794283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_33
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 353
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00098bb82a9e9b620800000000000000
+      internalID: 2790518328470835200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_34
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 340
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f479d6817f7723ca0800000000000000
+      internalID: -6038632247199951025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_35
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 351
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67054f5f33c3a6360800000000000000
+      internalID: 7163604351153623158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_36
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 322
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 000b851593388fc80800000000000000
+      internalID: -8288730831974256640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_37
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 247
+        width: 35
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4e023f61658b0910800000000000000
+      internalID: 1804682729215888972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_38
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 338
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f355613d130f3adb0800000000000000
+      internalID: -4781714282551814849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_39
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 333
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402920d747730c330800000000000000
+      internalID: 3729041464915825156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_40
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 319
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdde9970a72fa4790800000000000000
+      internalID: -7544951619778384420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_41
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 321
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd6e2925116629a0800000000000000
+      internalID: -6258207888671609384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_42
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 306
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef11c5a460fbc5990800000000000000
+      internalID: -7395826454310940162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_43
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 326
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b65c3ade2ee2270800000000000000
+      internalID: 8227763079535225679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_44
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 303
+        width: 27
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19968fdec0c39cbb0800000000000000
+      internalID: -4915331492068431471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_45
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 329
+        width: 5
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f845ded2d5c2070800000000000000
+      internalID: 8082937883059851161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_46
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 304
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f63932a8be5b7cd10800000000000000
+      internalID: 2145883770704860015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_47
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 301
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6936b87e51dc030800000000000000
+      internalID: 3516490968266413774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_48
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 301
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c340f13ca26851670800000000000000
+      internalID: 8508854589206758460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_49
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 315
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3419f02b9851e3a60800000000000000
+      internalID: 7655580097718489411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 289
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c1c5db5fad89390800000000000000
+      internalID: -7811252804695352175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_51
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 305
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a31aee27b2a2630800000000000000
+      internalID: 3902979799699765896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_52
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 300
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762fd8d654ec88890800000000000000
+      internalID: -7455482385525771673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_53
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 294
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ede2659dbba72f70800000000000000
+      internalID: 9162480797652020707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_54
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 297
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c80fc44dcd11b3a70800000000000000
+      internalID: 8807653136405426316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_55
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 299
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7968fd931b9be90800000000000000
+      internalID: -7009376482904074325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_56
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 261
+        width: 30
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962a9a17714e20be0800000000000000
+      internalID: -1512395735500742039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_57
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 295
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15f98d82c5587ad0800000000000000
+      internalID: -2704317282149337829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_58
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 293
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781113317650eed60800000000000000
+      internalID: 7921274734853034375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_59
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 278
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e3c872999c82290800000000000000
+      internalID: -7914854685472965064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_60
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 280
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8869aac3cbd6eb0800000000000000
+      internalID: -4724913465295730508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_61
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 180
+        width: 86
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da33efe7d77df8940800000000000000
+      internalID: 5300692220439835565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_62
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 279
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78126152ab87385b0800000000000000
+      internalID: -5367313590014041721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_63
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 289
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8872a1559059f9be0800000000000000
+      internalID: -1468291086184470648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 283
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb2280e99858da50800000000000000
+      internalID: 6546079476302883804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 271
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3d1b00731a37430800000000000000
+      internalID: 3779541769900905398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_66
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 279
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4c44ea383c38670800000000000000
+      internalID: 8539884288756466911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_67
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 275
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdaf45c6a7c035570800000000000000
+      internalID: 8454114645447604959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_68
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 278
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98887fb0d7e92f290800000000000000
+      internalID: -7858044139899221879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_69
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 215
+        width: 44
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992c73ff0511f9c60800000000000000
+      internalID: 7826993716970111641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_70
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 224
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b1f9d18d3fe7ef0800000000000000
+      internalID: -108381231474861242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_71
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 248
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264a71359822b16b0800000000000000
+      internalID: -5324624161235557278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_72
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 226
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03799c6efc46a45a0800000000000000
+      internalID: -6536301065081874640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_73
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 227
+        width: 24
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c98e5f6c3d08800800000000000000
+      internalID: 612722400805035029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_74
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 231
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71bebb13425171a80800000000000000
+      internalID: -8496298926813746409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_75
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 217
+        width: 45
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0200f9a8e677d4f10800000000000000
+      internalID: 2255590305038270496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_76
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 225
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc6bf73aa6c62be90800000000000000
+      internalID: -7011422464597051701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_77
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 14
+        width: 45
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1f060a436d37520800000000000000
+      internalID: 2698736123242410448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_78
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 258
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8d0028848c301f0800000000000000
+      internalID: -1079799271894492981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_79
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 246
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2694a43983d8f9880800000000000000
+      internalID: -8602001489125553822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 203
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d981bcac31bf2b40800000000000000
+      internalID: 5417743750903466449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_81
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 193
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8b4f45de395ff30800000000000000
+      internalID: 4608752441225427197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_82
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 207
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b1ed001a1decdf0800000000000000
+      internalID: -157958447476892841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_83
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 210
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7992056b2976420800000000000000
+      internalID: 2623226619693209548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 187
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 878f7dc153926f820800000000000000
+      internalID: 2951591913881860216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_85
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 184
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 730ef1c4f634f39f0800000000000000
+      internalID: -486596089435135945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_86
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 134
+        width: 21
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a2d8f36becd6930800000000000000
+      internalID: 4138190914768939539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_87
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 168
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4b5b8edbb7a53f0800000000000000
+      internalID: -911279919005846331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_88
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 176
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc569f6a6e6a021b0800000000000000
+      internalID: -5683359220167514676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_89
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 92
+        width: 34
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 934196d2033bc0d80800000000000000
+      internalID: -8283048595139521479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_90
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 186
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4fc03dec9cd1040800000000000000
+      internalID: 4620070682893284568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_91
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 186
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01afa29df4f1c310800000000000000
+      internalID: 1423688327150674186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_92
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 177
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2aa21e490fe58d0800000000000000
+      internalID: -2855580591482821957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_93
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 157
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9186f61cb068f96d0800000000000000
+      internalID: -2981517043247912935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_94
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 163
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc72f1d5c6d2b27e0800000000000000
+      internalID: -1789286483507599409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_95
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 167
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7933cb421cf5a3ba0800000000000000
+      internalID: -6108464661425015913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_96
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 155
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968ee12d396d37a30800000000000000
+      internalID: 4211946006895323241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_97
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 141
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3c8b3b96c946740800000000000000
+      internalID: 5144408652164678632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_98
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 142
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3011d7d1d546a36a0800000000000000
+      internalID: -6468747563674824445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_99
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 171
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d3306c0fbdfa4a0800000000000000
+      internalID: -6579798703404270189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_100
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 159
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3623ee23ca458010800000000000000
+      internalID: 1190439878675080762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_101
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 125
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4872c44426af0cdf0800000000000000
+      internalID: -161854286625757308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_102
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 146
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7c276406b361630800000000000000
+      internalID: 3897367812220569573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_103
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 122
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e29877cd8ece610800000000000000
+      internalID: 1651951196934057613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_104
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144e49d09c25a1e50800000000000000
+      internalID: 6780823212429468737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_105
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 134
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a537d61b69d986cc0800000000000000
+      internalID: -3717548221846949030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_106
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 125
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2efed1885b1f3fb00800000000000000
+      internalID: 861297715732934626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_107
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 74
+        width: 20
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0d8b166db173fe0800000000000000
+      internalID: -1209467367349235547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_108
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 109
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fa87f84bbf226550800000000000000
+      internalID: 6152532522371091184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_109
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 121
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21823ab6a2443850800000000000000
+      internalID: 6355778257982488877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_110
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 115
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae30eda1ee2465b90800000000000000
+      internalID: -7253536559413197846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_111
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 122
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a3140091de651f0800000000000000
+      internalID: -1056396370937562485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_112
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 110
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998f99e0647ec0540800000000000000
+      internalID: 4975605976416254105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_113
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 106
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce985a159a14ffe30800000000000000
+      internalID: 4539419144887831020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_114
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 114
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288e6375c84508310800000000000000
+      internalID: 1405216045474965634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_115
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 107
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0e6cf6c7455af60800000000000000
+      internalID: 8044929202795241653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_116
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 120
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2900e227a8f2e410800000000000000
+      internalID: 1505038622223501611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_117
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 115
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813e98e934aaa56f0800000000000000
+      internalID: -695055985075952872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_118
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 112
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8148bab236375d0800000000000000
+      internalID: -3065997882096871255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_119
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 109
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76986b133540fd2a0800000000000000
+      internalID: -6710640164395906713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_120
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 111
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f21fb27ad0e97da50800000000000000
+      internalID: 6545874364882743599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_121
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 108
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488765073eb2bbae0800000000000000
+      internalID: -1532582992347236220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_122
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 94
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dffa4432674cd6740800000000000000
+      internalID: 5146985960831234045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_123
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 100
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63809d4d6678108f0800000000000000
+      internalID: -576030401599305674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_124
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 105
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5081c16932da95a10800000000000000
+      internalID: 1898739086267258885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_125
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 96
+        width: 21
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd8bab6878c50c10800000000000000
+      internalID: 2019240427473571251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_126
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 101
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5ff4a76cd721d00800000000000000
+      internalID: 941953563482912229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_127
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 52
+        width: 35
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e38b9abd3a85580800000000000000
+      internalID: -8838134104874009086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_128
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 93
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172f9e323e381c6e0800000000000000
+      internalID: -1819027762897620367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_129
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 93
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeeeb2c8ab23dcee0800000000000000
+      internalID: -1239278545660023058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_130
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 91
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00479e99473d0b520800000000000000
+      internalID: 2715903073056289792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_131
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 86
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ea9d30184616a10800000000000000
+      internalID: 1900911023005216265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_132
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 87
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd0759fe4ac83f40800000000000000
+      internalID: 5708534968231595466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_133
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 62
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b732f14296fb9a360800000000000000
+      internalID: 7181481539117458299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_134
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 71
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c76673ec1439a70800000000000000
+      internalID: 8832475648152206365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_135
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 56
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e457f0c937e8d900800000000000000
+      internalID: 709571176547439842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_136
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 67
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d221477f6c134d410800000000000000
+      internalID: 1500879306446082605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_137
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 73
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca303a4a2d8f4c70800000000000000
+      internalID: 8957533396636023495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_138
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 71
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26816eced1f1b9370800000000000000
+      internalID: 8330286149140879458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_139
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 54
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea419c0a38d60d390800000000000000
+      internalID: -7795610542872652626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_140
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 71
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b728d0e5bb70a340800000000000000
+      internalID: 4873030817906436016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_141
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 75
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5ec63d690ff0710800000000000000
+      internalID: 1661811318105892284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_142
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 20
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa944b45cec97f990800000000000000
+      internalID: -7352235327811728982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_143
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 58
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b75359bfb8adf6c0800000000000000
+      internalID: -4107941743690557511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_144
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 52
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4df0c3bd4fac4d0800000000000000
+      internalID: -3113406969930591072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_145
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 61
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f248732da56d4ba0800000000000000
+      internalID: -6103110125718322439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_146
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 14
+        width: 34
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06df541275d12020800000000000000
+      internalID: 2315366369389958667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_147
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 48
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2453cc5af46474cb0800000000000000
+      internalID: -4879854363334658750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_148
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 57
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d6b6a5cdec295910800000000000000
+      internalID: 1826540523610355408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_149
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 55
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771554176f15f15e0800000000000000
+      internalID: -1936739195841851017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_150
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 6
+        width: 37
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215dc74823a45a790800000000000000
+      internalID: -7519522421993581294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_151
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 41
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f03746bc503f610800000000000000
+      internalID: 1653671859296866089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_152
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13126424ff52f5420800000000000000
+      internalID: 2620855286411698481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_153
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 21
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10bfd1874b642dad0800000000000000
+      internalID: -2679001087408735487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_154
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 31
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6bcd1e709e717fd0800000000000000
+      internalID: -2345954771827045523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_155
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 43
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797ea9911fcf3b930800000000000000
+      internalID: 4157944993439999895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_156
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 45
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50095eb4d76575910800000000000000
+      internalID: 1826023270066262021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_157
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 45
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b32c1b35d73f740800000000000000
+      internalID: 5184625394451626857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_158
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 30
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed2d49ea82cdd510800000000000000
+      internalID: 1575629346524966376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_159
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 29
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f54c9663db49390800000000000000
+      internalID: -7812411412180607201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_160
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 47
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7730e0a6b29809d30800000000000000
+      internalID: 4436196452515840887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_161
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 14
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5728a52ccaac96930800000000000000
+      internalID: 4137060576060408437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_162
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 41
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53731c5e90f273c90800000000000000
+      internalID: -7190226560517851339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_163
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 45
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f77ac3ff454ca2a0800000000000000
+      internalID: -6724923933876127754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_164
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 33
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87af26036901a7360800000000000000
+      internalID: 7168059994156497528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_165
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 45
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fc26c72be2f59f20800000000000000
+      internalID: 3428913783111036151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_166
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 31
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6195d7e7d0311e260800000000000000
+      internalID: 7124997034154481942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_167
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 14
+        width: 28
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7029fcc5f13ffefd0800000000000000
+      internalID: -2310360767791132153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_168
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 29
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed39ea62ef275c30800000000000000
+      internalID: 4347996614752288238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_169
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 40
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c67719f168dc7200800000000000000
+      internalID: 179256000490469062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_170
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 25
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98319564682fe8400800000000000000
+      internalID: 328466481364407177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_171
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 140
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae87b01a6f312cb0800000000000000
+      internalID: -4890557995568099680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_172
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 12
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04c1d3b6c6823ee0800000000000000
+      internalID: -1282814755868654582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_173
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 15
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e28c6aecc224b1d0800000000000000
+      internalID: -3336003160473042208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_174
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 0
+        width: 168
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 752a9d9758fc56120800000000000000
+      internalID: 2406557748081304151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_175
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 14
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec93ccab04419d3c0800000000000000
+      internalID: -4334410898122982962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_176
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 7
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3f3a825b4fb4c80800000000000000
+      internalID: -8337301226238250030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_177
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 7
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f9bfb543c9f9290800000000000000
+      internalID: -7881409074179629185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_178
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 13
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c48c52130d42c40800000000000000
+      internalID: 5486739155549965405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_179
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 0
+        width: 14
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65dd779f4854f660800000000000000
+      internalID: 7418651585053316461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_180
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 0
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7912627901d2fe50800000000000000
+      internalID: 6841760622433147258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_181
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 0
+        width: 57
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e765e0d3c64e9ecb0800000000000000
+      internalID: -4834081571473566082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_182
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 0
+        width: 38
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17978973b1efcba00800000000000000
+      internalID: 773772628851194225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_castle_183
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 0
+        width: 5
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18943d6617b84440800000000000000
+      internalID: 4920383899851593755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      decoration_castle_0: -384109763757139772
+      decoration_castle_1: -1455294983276718901
+      decoration_castle_10: 316405927999987440
+      decoration_castle_100: 1190439878675080762
+      decoration_castle_101: -161854286625757308
+      decoration_castle_102: 3897367812220569573
+      decoration_castle_103: 1651951196934057613
+      decoration_castle_104: 6780823212429468737
+      decoration_castle_105: -3717548221846949030
+      decoration_castle_106: 861297715732934626
+      decoration_castle_107: -1209467367349235547
+      decoration_castle_108: 6152532522371091184
+      decoration_castle_109: 6355778257982488877
+      decoration_castle_11: 6270285167380407499
+      decoration_castle_110: -7253536559413197846
+      decoration_castle_111: -1056396370937562485
+      decoration_castle_112: 4975605976416254105
+      decoration_castle_113: 4539419144887831020
+      decoration_castle_114: 1405216045474965634
+      decoration_castle_115: 8044929202795241653
+      decoration_castle_116: 1505038622223501611
+      decoration_castle_117: -695055985075952872
+      decoration_castle_118: -3065997882096871255
+      decoration_castle_119: -6710640164395906713
+      decoration_castle_12: -4877684663851289983
+      decoration_castle_120: 6545874364882743599
+      decoration_castle_121: -1532582992347236220
+      decoration_castle_122: 5146985960831234045
+      decoration_castle_123: -576030401599305674
+      decoration_castle_124: 1898739086267258885
+      decoration_castle_125: 2019240427473571251
+      decoration_castle_126: 941953563482912229
+      decoration_castle_127: -8838134104874009086
+      decoration_castle_128: -1819027762897620367
+      decoration_castle_129: -1239278545660023058
+      decoration_castle_13: 3291915306372985536
+      decoration_castle_130: 2715903073056289792
+      decoration_castle_131: 1900911023005216265
+      decoration_castle_132: 5708534968231595466
+      decoration_castle_133: 7181481539117458299
+      decoration_castle_134: 8832475648152206365
+      decoration_castle_135: 709571176547439842
+      decoration_castle_136: 1500879306446082605
+      decoration_castle_137: 8957533396636023495
+      decoration_castle_138: 8330286149140879458
+      decoration_castle_139: -7795610542872652626
+      decoration_castle_14: 1590069315050534025
+      decoration_castle_140: 4873030817906436016
+      decoration_castle_141: 1661811318105892284
+      decoration_castle_142: -7352235327811728982
+      decoration_castle_143: -4107941743690557511
+      decoration_castle_144: -3113406969930591072
+      decoration_castle_145: -6103110125718322439
+      decoration_castle_146: 2315366369389958667
+      decoration_castle_147: -4879854363334658750
+      decoration_castle_148: 1826540523610355408
+      decoration_castle_149: -1936739195841851017
+      decoration_castle_15: -8265708813503800892
+      decoration_castle_150: -7519522421993581294
+      decoration_castle_151: 1653671859296866089
+      decoration_castle_152: 2620855286411698481
+      decoration_castle_153: -2679001087408735487
+      decoration_castle_154: -2345954771827045523
+      decoration_castle_155: 4157944993439999895
+      decoration_castle_156: 1826023270066262021
+      decoration_castle_157: 5184625394451626857
+      decoration_castle_158: 1575629346524966376
+      decoration_castle_159: -7812411412180607201
+      decoration_castle_16: 7245214193173031026
+      decoration_castle_160: 4436196452515840887
+      decoration_castle_161: 4137060576060408437
+      decoration_castle_162: -7190226560517851339
+      decoration_castle_163: -6724923933876127754
+      decoration_castle_164: 7168059994156497528
+      decoration_castle_165: 3428913783111036151
+      decoration_castle_166: 7124997034154481942
+      decoration_castle_167: -2310360767791132153
+      decoration_castle_168: 4347996614752288238
+      decoration_castle_169: 179256000490469062
+      decoration_castle_17: 6723401875008796764
+      decoration_castle_170: 328466481364407177
+      decoration_castle_171: -4890557995568099680
+      decoration_castle_172: -1282814755868654582
+      decoration_castle_173: -3336003160473042208
+      decoration_castle_174: 2406557748081304151
+      decoration_castle_175: -4334410898122982962
+      decoration_castle_176: -8337301226238250030
+      decoration_castle_177: -7881409074179629185
+      decoration_castle_178: 5486739155549965405
+      decoration_castle_179: 7418651585053316461
+      decoration_castle_18: 2818072623023372623
+      decoration_castle_180: 6841760622433147258
+      decoration_castle_181: -4834081571473566082
+      decoration_castle_182: 773772628851194225
+      decoration_castle_183: 4920383899851593755
+      decoration_castle_19: -7117520160044902996
+      decoration_castle_2: 658686241176087130
+      decoration_castle_20: 9080361150787616306
+      decoration_castle_21: -4298916672406987669
+      decoration_castle_22: -2642902834080587246
+      decoration_castle_23: -8324236811970639496
+      decoration_castle_24: -1375803332093750617
+      decoration_castle_25: -1653722603724193202
+      decoration_castle_26: 5280290916754247160
+      decoration_castle_27: 2726496879733731871
+      decoration_castle_28: -4476593771528457178
+      decoration_castle_29: 4563761337118479646
+      decoration_castle_3: 4388439339173882347
+      decoration_castle_30: -2938084696612424486
+      decoration_castle_31: -1090269303230508000
+      decoration_castle_32: -4197723483893794283
+      decoration_castle_33: 2790518328470835200
+      decoration_castle_34: -6038632247199951025
+      decoration_castle_35: 7163604351153623158
+      decoration_castle_36: -8288730831974256640
+      decoration_castle_37: 1804682729215888972
+      decoration_castle_38: -4781714282551814849
+      decoration_castle_39: 3729041464915825156
+      decoration_castle_4: -4432046980419953852
+      decoration_castle_40: -7544951619778384420
+      decoration_castle_41: -6258207888671609384
+      decoration_castle_42: -7395826454310940162
+      decoration_castle_43: 8227763079535225679
+      decoration_castle_44: -4915331492068431471
+      decoration_castle_45: 8082937883059851161
+      decoration_castle_46: 2145883770704860015
+      decoration_castle_47: 3516490968266413774
+      decoration_castle_48: 8508854589206758460
+      decoration_castle_49: 7655580097718489411
+      decoration_castle_5: -291899943384587094
+      decoration_castle_50: -7811252804695352175
+      decoration_castle_51: 3902979799699765896
+      decoration_castle_52: -7455482385525771673
+      decoration_castle_53: 9162480797652020707
+      decoration_castle_54: 8807653136405426316
+      decoration_castle_55: -7009376482904074325
+      decoration_castle_56: -1512395735500742039
+      decoration_castle_57: -2704317282149337829
+      decoration_castle_58: 7921274734853034375
+      decoration_castle_59: -7914854685472965064
+      decoration_castle_6: -7371486751724470516
+      decoration_castle_60: -4724913465295730508
+      decoration_castle_61: 5300692220439835565
+      decoration_castle_62: -5367313590014041721
+      decoration_castle_63: -1468291086184470648
+      decoration_castle_64: 6546079476302883804
+      decoration_castle_65: 3779541769900905398
+      decoration_castle_66: 8539884288756466911
+      decoration_castle_67: 8454114645447604959
+      decoration_castle_68: -7858044139899221879
+      decoration_castle_69: 7826993716970111641
+      decoration_castle_7: -117241984956952994
+      decoration_castle_70: -108381231474861242
+      decoration_castle_71: -5324624161235557278
+      decoration_castle_72: -6536301065081874640
+      decoration_castle_73: 612722400805035029
+      decoration_castle_74: -8496298926813746409
+      decoration_castle_75: 2255590305038270496
+      decoration_castle_76: -7011422464597051701
+      decoration_castle_77: 2698736123242410448
+      decoration_castle_78: -1079799271894492981
+      decoration_castle_79: -8602001489125553822
+      decoration_castle_8: -4616532411990076726
+      decoration_castle_80: 5417743750903466449
+      decoration_castle_81: 4608752441225427197
+      decoration_castle_82: -157958447476892841
+      decoration_castle_83: 2623226619693209548
+      decoration_castle_84: 2951591913881860216
+      decoration_castle_85: -486596089435135945
+      decoration_castle_86: 4138190914768939539
+      decoration_castle_87: -911279919005846331
+      decoration_castle_88: -5683359220167514676
+      decoration_castle_89: -8283048595139521479
+      decoration_castle_9: -1753015905640444793
+      decoration_castle_90: 4620070682893284568
+      decoration_castle_91: 1423688327150674186
+      decoration_castle_92: -2855580591482821957
+      decoration_castle_93: -2981517043247912935
+      decoration_castle_94: -1789286483507599409
+      decoration_castle_95: -6108464661425015913
+      decoration_castle_96: 4211946006895323241
+      decoration_castle_97: 5144408652164678632
+      decoration_castle_98: -6468747563674824445
+      decoration_castle_99: -6579798703404270189
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

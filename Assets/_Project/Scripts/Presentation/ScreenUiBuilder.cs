@@ -12,13 +12,20 @@ namespace StudyRPG.Presentation
     {
         private readonly RectTransform _safeArea;
         private readonly TMP_FontAsset _font;
+        private readonly Image _canvasBackground;
 
-        private ScreenUiBuilder(RectTransform safeArea, TMP_FontAsset font)
+        /// <summary>安全領域、フォント、Canvas背景を保持します。</summary>
+        private ScreenUiBuilder(
+            RectTransform safeArea,
+            TMP_FontAsset font,
+            Image canvasBackground)
         {
             _safeArea = safeArea;
             _font = font;
+            _canvasBackground = canvasBackground;
         }
 
+        /// <summary>Safe Area対応のCanvasと画面UI生成機能を作成します。</summary>
         public static ScreenUiBuilder Create(string canvasName, TMP_FontAsset font)
         {
             GameObject canvasObject = new GameObject(
@@ -47,9 +54,99 @@ namespace StudyRPG.Presentation
             safeArea.gameObject.AddComponent<SafeAreaFitter>();
 
             EnsureEventSystem();
-            return new ScreenUiBuilder(safeArea, font);
+            return new ScreenUiBuilder(safeArea, font, background);
         }
 
+        /// <summary>Safe Areaの背面に縦横比を維持した背景スプライトを表示します。</summary>
+        public void SetBackgroundSprite(Sprite sprite, Color fillColor)
+        {
+            if (sprite == null)
+            {
+                throw new ArgumentNullException(nameof(sprite));
+            }
+
+            _canvasBackground.color = fillColor;
+            GameObject backgroundObject = new GameObject(
+                "IllustratedBackground",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image));
+            backgroundObject.transform.SetParent(_safeArea.parent, false);
+
+            RectTransform rectTransform = backgroundObject.GetComponent<RectTransform>();
+            rectTransform.anchorMin = Vector2.zero;
+            rectTransform.anchorMax = Vector2.one;
+            rectTransform.offsetMin = Vector2.zero;
+            rectTransform.offsetMax = Vector2.zero;
+
+            Image image = backgroundObject.GetComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            backgroundObject.transform.SetAsFirstSibling();
+            _safeArea.SetAsLastSibling();
+        }
+
+        /// <summary>Safe Area上に読みやすさを支える不透明カードを配置します。</summary>
+        public void AddPanel(
+            string name,
+            float anchorY,
+            float width,
+            float height,
+            Color color)
+        {
+            GameObject panelObject = new GameObject(
+                name,
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image));
+            panelObject.transform.SetParent(_safeArea, false);
+
+            RectTransform rectTransform = panelObject.GetComponent<RectTransform>();
+            rectTransform.anchorMin = new Vector2(0.5f, anchorY);
+            rectTransform.anchorMax = new Vector2(0.5f, anchorY);
+            rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            rectTransform.sizeDelta = new Vector2(width, height);
+
+            Image image = panelObject.GetComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+        }
+
+        /// <summary>指定位置とサイズに縦横比を保つスプライトを表示します。</summary>
+        public Image AddImage(
+            string name,
+            Sprite sprite,
+            float anchorX,
+            float anchorY,
+            Vector2 size)
+        {
+            if (sprite == null)
+            {
+                throw new ArgumentNullException(nameof(sprite));
+            }
+
+            GameObject imageObject = new GameObject(
+                name,
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image));
+            imageObject.transform.SetParent(_safeArea, false);
+
+            RectTransform rectTransform = imageObject.GetComponent<RectTransform>();
+            rectTransform.anchorMin = new Vector2(anchorX, anchorY);
+            rectTransform.anchorMax = new Vector2(anchorX, anchorY);
+            rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            rectTransform.sizeDelta = size;
+
+            Image image = imageObject.GetComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        /// <summary>Safe Area上の指定位置に中央揃えのテキストを生成します。</summary>
         public TextMeshProUGUI AddLabel(
             string text,
             float anchorY,
@@ -83,6 +180,7 @@ namespace StudyRPG.Presentation
             return label;
         }
 
+        /// <summary>指定位置に操作用ボタンを作り、クリック処理を登録します。</summary>
         public Button AddButton(string label, float anchorY, float height, Action onClick)
         {
             Button button = CreateButton("Button", _safeArea, label, onClick);
@@ -169,6 +267,7 @@ namespace StudyRPG.Presentation
             return label;
         }
 
+        /// <summary>縦スクロールに対応するレイアウト一覧を生成します。</summary>
         public Transform CreateVerticalList(float topAnchor, float bottomAnchor)
         {
             GameObject listObject = new GameObject(
@@ -229,6 +328,7 @@ namespace StudyRPG.Presentation
             return contentObject.transform;
         }
 
+        /// <summary>一覧用ボタンを行高132の操作領域で生成します。</summary>
         public Button AddListButton(Transform parent, string label, Action onClick)
         {
             Button button = CreateButton("ListItem", parent, label, onClick);
@@ -238,6 +338,50 @@ namespace StudyRPG.Presentation
             return button;
         }
 
+        /// <summary>科目アイコン付きの高コントラストな一覧ボタンを生成します。</summary>
+        public Button AddListButton(
+            Transform parent,
+            string label,
+            Sprite icon,
+            Action onClick)
+        {
+            if (icon == null)
+            {
+                throw new ArgumentNullException(nameof(icon));
+            }
+
+            Button button = AddListButton(parent, label, onClick);
+            button.GetComponent<Image>().color = new Color(0.98f, 0.99f, 1f, 1f);
+
+            TextMeshProUGUI buttonLabel = button.GetComponentInChildren<TextMeshProUGUI>();
+            RectTransform labelRect = buttonLabel.GetComponent<RectTransform>();
+            labelRect.offsetMin = new Vector2(142f, 8f);
+            labelRect.offsetMax = new Vector2(-24f, -8f);
+            buttonLabel.alignment = TextAlignmentOptions.MidlineLeft;
+            buttonLabel.color = new Color(0.14f, 0.2f, 0.32f, 1f);
+
+            GameObject iconObject = new GameObject(
+                "Icon",
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image));
+            iconObject.transform.SetParent(button.transform, false);
+
+            RectTransform iconRect = iconObject.GetComponent<RectTransform>();
+            iconRect.anchorMin = new Vector2(0f, 0.5f);
+            iconRect.anchorMax = new Vector2(0f, 0.5f);
+            iconRect.pivot = new Vector2(0f, 0.5f);
+            iconRect.anchoredPosition = new Vector2(20f, 0f);
+            iconRect.sizeDelta = new Vector2(100f, 100f);
+
+            Image iconImage = iconObject.GetComponent<Image>();
+            iconImage.sprite = icon;
+            iconImage.preserveAspect = true;
+            iconImage.raycastTarget = false;
+            return button;
+        }
+
+        /// <summary>ボタンの外観とラベル、クリック時の処理を設定します。</summary>
         private Button CreateButton(
             string objectName,
             Transform parent,
@@ -270,6 +414,7 @@ namespace StudyRPG.Presentation
             return button;
         }
 
+        /// <summary>ボタン内に親領域へ追従するテキストを作成します。</summary>
         private TextMeshProUGUI AddChildLabel(Transform parent, string text)
         {
             GameObject labelObject = new GameObject(
@@ -298,6 +443,7 @@ namespace StudyRPG.Presentation
             return label;
         }
 
+        /// <summary>親Transformの子としてRectTransformを作成します。</summary>
         private static RectTransform CreateRectTransform(string objectName, Transform parent)
         {
             GameObject rectObject = new GameObject(objectName, typeof(RectTransform));
@@ -305,6 +451,7 @@ namespace StudyRPG.Presentation
             return rectObject.GetComponent<RectTransform>();
         }
 
+        /// <summary>UI操作に必要なEventSystemがない場合だけ生成します。</summary>
         private static void EnsureEventSystem()
         {
             if (EventSystem.current != null)

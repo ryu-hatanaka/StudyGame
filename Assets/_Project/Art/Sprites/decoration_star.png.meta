@@ -1,0 +1,1885 @@
+fileFormatVersion: 2
+guid: 3d373b62047725a48a68493a8da0938c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 538647102840133189
+    second: decoration_star_0
+  - first:
+      213: 4060691925343825144
+    second: decoration_star_1
+  - first:
+      213: 3383727191008148472
+    second: decoration_star_2
+  - first:
+      213: -6138503209788050787
+    second: decoration_star_3
+  - first:
+      213: -2079637384046807255
+    second: decoration_star_4
+  - first:
+      213: 7831739341502568554
+    second: decoration_star_5
+  - first:
+      213: 940041395074762674
+    second: decoration_star_6
+  - first:
+      213: -717314500173918890
+    second: decoration_star_7
+  - first:
+      213: 4104843013577604814
+    second: decoration_star_8
+  - first:
+      213: 8822557585772002369
+    second: decoration_star_9
+  - first:
+      213: -2094242234591468362
+    second: decoration_star_10
+  - first:
+      213: -4738611366123363716
+    second: decoration_star_11
+  - first:
+      213: 8089957798792655812
+    second: decoration_star_12
+  - first:
+      213: -7954722985330675765
+    second: decoration_star_13
+  - first:
+      213: 5900009160471618444
+    second: decoration_star_14
+  - first:
+      213: -6294341782212997106
+    second: decoration_star_15
+  - first:
+      213: 8088411072071194011
+    second: decoration_star_16
+  - first:
+      213: 2045883694843088000
+    second: decoration_star_17
+  - first:
+      213: -6154480547694953906
+    second: decoration_star_18
+  - first:
+      213: -3026849031133711376
+    second: decoration_star_19
+  - first:
+      213: -6100113354894160442
+    second: decoration_star_20
+  - first:
+      213: -1554749204942457492
+    second: decoration_star_21
+  - first:
+      213: 3153727772782507771
+    second: decoration_star_22
+  - first:
+      213: -7452502284979790170
+    second: decoration_star_23
+  - first:
+      213: -8066032744475762311
+    second: decoration_star_24
+  - first:
+      213: 7132829719645747460
+    second: decoration_star_25
+  - first:
+      213: 2566093642129745134
+    second: decoration_star_26
+  - first:
+      213: 6261771180885718125
+    second: decoration_star_27
+  - first:
+      213: -1551688661316216084
+    second: decoration_star_28
+  - first:
+      213: -3912458602559740503
+    second: decoration_star_29
+  - first:
+      213: 2444704258927352233
+    second: decoration_star_30
+  - first:
+      213: 3623444081982439322
+    second: decoration_star_31
+  - first:
+      213: -7259196318903871161
+    second: decoration_star_32
+  - first:
+      213: -8275673520687418918
+    second: decoration_star_33
+  - first:
+      213: 674191217490861581
+    second: decoration_star_34
+  - first:
+      213: 5861599725507586027
+    second: decoration_star_35
+  - first:
+      213: 6771546905142746749
+    second: decoration_star_36
+  - first:
+      213: -6431815875572587310
+    second: decoration_star_37
+  - first:
+      213: 5764212192528768581
+    second: decoration_star_38
+  - first:
+      213: 9108215892819631291
+    second: decoration_star_39
+  - first:
+      213: 1953555770108854093
+    second: decoration_star_40
+  - first:
+      213: 8338858381683156855
+    second: decoration_star_41
+  - first:
+      213: 7651410903141339257
+    second: decoration_star_42
+  - first:
+      213: -4517290020020027860
+    second: decoration_star_43
+  - first:
+      213: -7499835068572326535
+    second: decoration_star_44
+  - first:
+      213: -308378542488180874
+    second: decoration_star_45
+  - first:
+      213: -2776291693191434427
+    second: decoration_star_46
+  - first:
+      213: -4185878258199640086
+    second: decoration_star_47
+  - first:
+      213: 3127893416142958267
+    second: decoration_star_48
+  - first:
+      213: -6393529155843114292
+    second: decoration_star_49
+  - first:
+      213: 7722932094804809590
+    second: decoration_star_50
+  - first:
+      213: -2713372116776600447
+    second: decoration_star_51
+  - first:
+      213: 1186705310990994064
+    second: decoration_star_52
+  - first:
+      213: 7743319937022449414
+    second: decoration_star_53
+  - first:
+      213: 7828511825617013932
+    second: decoration_star_54
+  - first:
+      213: -3290392141210629556
+    second: decoration_star_55
+  - first:
+      213: 3238764016899401127
+    second: decoration_star_56
+  - first:
+      213: 4261686558094836958
+    second: decoration_star_57
+  - first:
+      213: 291668533999263439
+    second: decoration_star_58
+  - first:
+      213: 6415327189348599819
+    second: decoration_star_59
+  - first:
+      213: 1322261583681254637
+    second: decoration_star_60
+  - first:
+      213: -5775788906717045139
+    second: decoration_star_61
+  - first:
+      213: -124591934882198046
+    second: decoration_star_62
+  - first:
+      213: -1956246387478273831
+    second: decoration_star_63
+  - first:
+      213: 3730174624885458139
+    second: decoration_star_64
+  - first:
+      213: -1610559229276853461
+    second: decoration_star_65
+  - first:
+      213: 3735342600892709686
+    second: decoration_star_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: decoration_star_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 416
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5465418afa8a97700800000000000000
+      internalID: 538647102840133189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_1
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 285
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fc6a68aac97a5830800000000000000
+      internalID: 4060691925343825144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_2
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 235
+        width: 24
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fbfed4d3f965fe20800000000000000
+      internalID: 3383727191008148472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_3
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 257
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92fcf79ad7afcaa0800000000000000
+      internalID: -6138503209788050787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_4
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 252
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927744e41d4a323e0800000000000000
+      internalID: -2079637384046807255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_5
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 231
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6856bfcf6defac60800000000000000
+      internalID: 7831739341502568554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_6
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 315
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b708931ba2bb0d00800000000000000
+      internalID: 940041395074762674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_7
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 273
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d85e833469b06f0800000000000000
+      internalID: -717314500173918890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_8
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 367
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece7903f8f457f830800000000000000
+      internalID: 4104843013577604814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_9
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 279
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c3e5e5165007a70800000000000000
+      internalID: 8822557585772002369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_10
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 258
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b42e8d88c1cfe2e0800000000000000
+      internalID: -2094242234591468362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_11
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 265
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72a69991121d3eb0800000000000000
+      internalID: -4738611366123363716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_12
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 271
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c3ffec61cd454070800000000000000
+      internalID: 8089957798792655812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_13
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 255
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcfeabc37952b9190800000000000000
+      internalID: -7954722985330675765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_14
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 305
+        width: 92
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c832675621b01e150800000000000000
+      internalID: 5900009160471618444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_15
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 230
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e009b487f7106a8a0800000000000000
+      internalID: -6294341782212997106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_16
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 0
+        width: 325
+        height: 304
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95d32c040fcf3070800000000000000
+      internalID: 8088411072071194011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_17
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 292
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08cc2e28160746c10800000000000000
+      internalID: 2045883694843088000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_18
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 287
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a3799bc84e69aa0800000000000000
+      internalID: -6154480547694953906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_19
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 279
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f33a86d7d87ef5d0800000000000000
+      internalID: -3026849031133711376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_20
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 349
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cdcae7393b085ba0800000000000000
+      internalID: -6100113354894160442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_21
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 311
+        width: 51
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c657594e5db6c6ae0800000000000000
+      internalID: -1554749204942457492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_22
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 331
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf63cfe33ba44cb20800000000000000
+      internalID: 3153727772782507771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_23
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 330
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae1ef728a4639890800000000000000
+      internalID: -7452502284979790170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_24
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 351
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9716ade54f1bf0090800000000000000
+      internalID: -8066032744475762311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_25
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 355
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40975d2b6d6ecf260800000000000000
+      internalID: 7132829719645747460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_26
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 301
+        width: 111
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee4288f52989c9320800000000000000
+      internalID: 2566093642129745134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_27
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 299
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64b87576b746e650800000000000000
+      internalID: 6261771180885718125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_28
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 333
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceade3c326b477ae0800000000000000
+      internalID: -1551688661316216084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_29
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 338
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5610c41a724b9c0800000000000000
+      internalID: -3912458602559740503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_30
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 333
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9df3622955de120800000000000000
+      internalID: 2444704258927352233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_31
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 350
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ffd0ad13f094230800000000000000
+      internalID: 3623444081982439322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_32
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 313
+        width: 45
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74959e8a867224b90800000000000000
+      internalID: -7259196318903871161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_33
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 343
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1f15287c6e62d80800000000000000
+      internalID: -8275673520687418918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_34
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 397
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e1b3d17553b5900800000000000000
+      internalID: 674191217490861581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_35
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 235
+        width: 36
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be7286ee4e5985150800000000000000
+      internalID: 5861599725507586027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 171
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7edde4780e59fd50800000000000000
+      internalID: 6771546905142746749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_37
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 141
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d427c3d9899db6a0800000000000000
+      internalID: -6431815875572587310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_38
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 105
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e17a1f2789eff40800000000000000
+      internalID: 5764212192528768581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_39
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 99
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbcd41dd812e66e70800000000000000
+      internalID: 9108215892819631291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_40
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 62
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4fb04e5f9c6c1b10800000000000000
+      internalID: 1953555770108854093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_41
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 55
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7776388548399b370800000000000000
+      internalID: 8338858381683156855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_42
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 49
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9705a407da54f2a60800000000000000
+      internalID: 7651410903141339257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_43
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 51
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ef94119ac5f41c0800000000000000
+      internalID: -4517290020020027860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_44
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 55
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 975aabfadbb3be790800000000000000
+      internalID: -7499835068572326535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_45
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 42
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 677a3a6795b68bbf0800000000000000
+      internalID: -308378542488180874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_46
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 31
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54fe47a1a61a879d0800000000000000
+      internalID: -2776291693191434427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_47
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 37
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7caf2e6e5c8e5c0800000000000000
+      internalID: -4185878258199640086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_48
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 47
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbeeb7c5d72886b20800000000000000
+      internalID: 3127893416142958267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_49
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 37
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca3edc6b1f9547a0800000000000000
+      internalID: -6393529155843114292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_50
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 31
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 677dd4782dd5d2b60800000000000000
+      internalID: 7722932094804809590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_51
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 25
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18cb4149f6a285ad0800000000000000
+      internalID: -2713372116776600447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_52
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 32
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a00b26136087010800000000000000
+      internalID: 1186705310990994064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_53
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 30
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6075c64f47cc57b60800000000000000
+      internalID: 7743319937022449414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_54
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 17
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cacc8d5370674ac60800000000000000
+      internalID: 7828511825617013932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_55
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 29
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a4763e7cd2652d0800000000000000
+      internalID: -3290392141210629556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_56
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 0
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a52b92b6b662fc20800000000000000
+      internalID: 3238764016899401127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_57
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 0
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4cc4f585d842b30800000000000000
+      internalID: 4261686558094836958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_58
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 0
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fce5f218cf63c0400800000000000000
+      internalID: 291668533999263439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_59
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 6
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08470fb612d70950800000000000000
+      internalID: 6415327189348599819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_60
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 8
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4777b97ed995210800000000000000
+      internalID: 1322261583681254637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_61
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 0
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e1d7d379648dfa0800000000000000
+      internalID: -5775788906717045139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_62
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 0
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2edc77b9b4c554ef0800000000000000
+      internalID: -124591934882198046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_63
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 0
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d0673576440ad4e0800000000000000
+      internalID: -1956246387478273831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_64
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd4497ade0e34c330800000000000000
+      internalID: 3730174624885458139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_65
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 0
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2be9310ae426a9e0800000000000000
+      internalID: -1610559229276853461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_star_66
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 0
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63bf7980e4a96d330800000000000000
+      internalID: 3735342600892709686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      decoration_star_0: 538647102840133189
+      decoration_star_1: 4060691925343825144
+      decoration_star_10: -2094242234591468362
+      decoration_star_11: -4738611366123363716
+      decoration_star_12: 8089957798792655812
+      decoration_star_13: -7954722985330675765
+      decoration_star_14: 5900009160471618444
+      decoration_star_15: -6294341782212997106
+      decoration_star_16: 8088411072071194011
+      decoration_star_17: 2045883694843088000
+      decoration_star_18: -6154480547694953906
+      decoration_star_19: -3026849031133711376
+      decoration_star_2: 3383727191008148472
+      decoration_star_20: -6100113354894160442
+      decoration_star_21: -1554749204942457492
+      decoration_star_22: 3153727772782507771
+      decoration_star_23: -7452502284979790170
+      decoration_star_24: -8066032744475762311
+      decoration_star_25: 7132829719645747460
+      decoration_star_26: 2566093642129745134
+      decoration_star_27: 6261771180885718125
+      decoration_star_28: -1551688661316216084
+      decoration_star_29: -3912458602559740503
+      decoration_star_3: -6138503209788050787
+      decoration_star_30: 2444704258927352233
+      decoration_star_31: 3623444081982439322
+      decoration_star_32: -7259196318903871161
+      decoration_star_33: -8275673520687418918
+      decoration_star_34: 674191217490861581
+      decoration_star_35: 5861599725507586027
+      decoration_star_36: 6771546905142746749
+      decoration_star_37: -6431815875572587310
+      decoration_star_38: 5764212192528768581
+      decoration_star_39: 9108215892819631291
+      decoration_star_4: -2079637384046807255
+      decoration_star_40: 1953555770108854093
+      decoration_star_41: 8338858381683156855
+      decoration_star_42: 7651410903141339257
+      decoration_star_43: -4517290020020027860
+      decoration_star_44: -7499835068572326535
+      decoration_star_45: -308378542488180874
+      decoration_star_46: -2776291693191434427
+      decoration_star_47: -4185878258199640086
+      decoration_star_48: 3127893416142958267
+      decoration_star_49: -6393529155843114292
+      decoration_star_5: 7831739341502568554
+      decoration_star_50: 7722932094804809590
+      decoration_star_51: -2713372116776600447
+      decoration_star_52: 1186705310990994064
+      decoration_star_53: 7743319937022449414
+      decoration_star_54: 7828511825617013932
+      decoration_star_55: -3290392141210629556
+      decoration_star_56: 3238764016899401127
+      decoration_star_57: 4261686558094836958
+      decoration_star_58: 291668533999263439
+      decoration_star_59: 6415327189348599819
+      decoration_star_6: 940041395074762674
+      decoration_star_60: 1322261583681254637
+      decoration_star_61: -5775788906717045139
+      decoration_star_62: -124591934882198046
+      decoration_star_63: -1956246387478273831
+      decoration_star_64: 3730174624885458139
+      decoration_star_65: -1610559229276853461
+      decoration_star_66: 3735342600892709686
+      decoration_star_7: -717314500173918890
+      decoration_star_8: 4104843013577604814
+      decoration_star_9: 8822557585772002369
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

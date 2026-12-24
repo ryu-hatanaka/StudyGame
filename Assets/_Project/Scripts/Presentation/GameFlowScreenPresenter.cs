@@ -23,6 +23,11 @@ namespace StudyRPG.Presentation
         }
 
         [SerializeField] private ScreenKind _screenKind;
+        [SerializeField] private Sprite _homeBackground;
+        [SerializeField] private Sprite _subjectSelectBackground;
+        [SerializeField] private Sprite _homeHero;
+        [SerializeField] private Sprite _homeMascot;
+        [SerializeField] private Sprite[] _subjectIcons;
 
         private TextMeshProUGUI _messageText;
 
@@ -58,38 +63,74 @@ namespace StudyRPG.Presentation
         /// <summary>レベル、ストリーク、復習対象の有無をホームに表示します。</summary>
         private void BuildHome(ScreenUiBuilder ui)
         {
+            ui.SetBackgroundSprite(
+                RequireSprite(_homeBackground, "ホーム背景"),
+                new Color(0.82f, 0.9f, 0.96f, 1f));
+
             SaveData saveData = GameFlowRuntime.SaveData;
             IReadOnlyList<QuestionData> reviewQuestions = GetReviewQuestions();
-            ui.AddLabel("ホーム", 0.92f, 90f, 58);
-            ui.AddLabel(
+            ui.AddPanel("HomeTitleCard", 0.94f, 850f, 110f, Color.white);
+            TextMeshProUGUI title = ui.AddLabel("ホーム", 0.94f, 90f, 58);
+            title.color = new Color(0.16f, 0.21f, 0.33f, 1f);
+            ui.AddImage(
+                "HomeHero",
+                RequireSprite(_homeHero, "ホームの主役イラスト"),
+                0.5f,
+                0.78f,
+                new Vector2(340f, 340f));
+            ui.AddImage(
+                "HomeMascot",
+                RequireSprite(_homeMascot, "ホームのマスコット"),
+                0.84f,
+                0.94f,
+                new Vector2(76f, 100f));
+
+            ui.AddPanel("ProgressCard", 0.59f, 920f, 176f, Color.white);
+            TextMeshProUGUI levelLabel = ui.AddLabel(
                 "レベル " + saveData.player.level + "　EXP " + saveData.player.exp,
-                0.79f,
-                90f,
+                0.62f,
+                64f,
                 42);
-            ui.AddLabel(
+            levelLabel.color = new Color(0.16f, 0.21f, 0.33f, 1f);
+            TextMeshProUGUI streakLabel = ui.AddLabel(
                 "連続学習 " + saveData.dailyProgress.streakDays + " 日",
-                0.68f,
-                80f,
+                0.56f,
+                60f,
                 38);
-            ui.AddButton("科目を選ぶ", 0.48f, 140f, OpenSubjectSelect);
-            ui.AddButton("復習戦", 0.32f, 140f, StartReviewBattle).interactable =
+            streakLabel.color = new Color(0.16f, 0.21f, 0.33f, 1f);
+            ui.AddButton("科目を選ぶ", 0.39f, 140f, OpenSubjectSelect);
+            ui.AddButton("復習戦", 0.24f, 140f, StartReviewBattle).interactable =
                 reviewQuestions.Count > 0;
+            ui.AddPanel("HomeMessageCard", 0.11f, 920f, 120f, Color.white);
             _messageText = ui.AddLabel(
                 reviewQuestions.Count == 0
                     ? "復習対象はありません。復習戦を開始できません。"
                     : "",
-                0.19f,
-                120f,
+                0.11f,
+                100f,
                 30);
+            _messageText.color = new Color(0.16f, 0.21f, 0.33f, 1f);
         }
 
         /// <summary>科目別習熟度を添えて選択可能な科目を表示します。</summary>
         private void BuildSubjectSelect(ScreenUiBuilder ui)
         {
-            ui.AddLabel("科目を選択", 0.92f, 90f, 54);
-            Transform list = ui.CreateVerticalList(0.81f, 0.13f);
-            HashSet<string> availableSubjectIds = GetAvailableSubjectIds();
+            ui.SetBackgroundSprite(
+                RequireSprite(_subjectSelectBackground, "科目選択背景"),
+                new Color(0.82f, 0.9f, 0.96f, 1f));
+
             SubjectDefinition[] subjects = SubjectDefinition.GetAll();
+            if (_subjectIcons == null || _subjectIcons.Length != subjects.Length)
+            {
+                throw new InvalidOperationException(
+                    "科目選択画面に9つの科目アイコンを設定してください。");
+            }
+
+            ui.AddPanel("SubjectTitleCard", 0.93f, 920f, 110f, Color.white);
+            TextMeshProUGUI title = ui.AddLabel("科目を選択", 0.93f, 90f, 54);
+            title.color = new Color(0.16f, 0.21f, 0.33f, 1f);
+            Transform list = ui.CreateVerticalList(0.8f, 0.14f);
+            HashSet<string> availableSubjectIds = GetAvailableSubjectIds();
 
             for (int index = 0; index < subjects.Length; index++)
             {
@@ -103,9 +144,13 @@ namespace StudyRPG.Presentation
                 int mastery = new ProgressService().GetSubjectMasteryPercentage(
                     GameFlowRuntime.SaveData,
                     subjectId);
+                Sprite subjectIcon = RequireSprite(
+                    _subjectIcons[index],
+                    subject.DisplayName + "のアイコン");
                 ui.AddListButton(
                     list,
                     subject.DisplayName + "\n習熟度 " + mastery + "%",
+                    subjectIcon,
                     delegate
                     {
                         GameFlowRuntime.Flow.SelectSubject(subjectId);
@@ -114,6 +159,18 @@ namespace StudyRPG.Presentation
             }
 
             ui.AddButton("ホームへ戻る", 0.06f, 132f, OpenHome);
+        }
+
+        /// <summary>Inspectorで設定した必須スプライトを検証して取得します。</summary>
+        private static Sprite RequireSprite(Sprite sprite, string assetName)
+        {
+            if (sprite == null)
+            {
+                throw new InvalidOperationException(
+                    assetName + "のSprite参照が設定されていません。");
+            }
+
+            return sprite;
         }
 
         /// <summary>単元マスタの表示名・順序と問題数を単元選択画面に表示します。</summary>

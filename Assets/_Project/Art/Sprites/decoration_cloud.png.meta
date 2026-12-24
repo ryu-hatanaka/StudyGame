@@ -1,0 +1,1703 @@
+fileFormatVersion: 2
+guid: e94455a104c3a0741887bcdd4e3921b2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7105251307507753545
+    second: decoration_cloud_0
+  - first:
+      213: -8004860176995323041
+    second: decoration_cloud_1
+  - first:
+      213: -6853611315174638640
+    second: decoration_cloud_2
+  - first:
+      213: -5065961063596909410
+    second: decoration_cloud_3
+  - first:
+      213: -7326963500748707587
+    second: decoration_cloud_4
+  - first:
+      213: -5051391866746003907
+    second: decoration_cloud_5
+  - first:
+      213: -338318956745761408
+    second: decoration_cloud_6
+  - first:
+      213: -1668702413695398532
+    second: decoration_cloud_7
+  - first:
+      213: -2767976295903408000
+    second: decoration_cloud_8
+  - first:
+      213: 2235906017023778424
+    second: decoration_cloud_9
+  - first:
+      213: 7872917936820134964
+    second: decoration_cloud_10
+  - first:
+      213: -8126271166644168558
+    second: decoration_cloud_11
+  - first:
+      213: -3842474388299988120
+    second: decoration_cloud_12
+  - first:
+      213: -953723386619418762
+    second: decoration_cloud_13
+  - first:
+      213: 3879378980317923501
+    second: decoration_cloud_14
+  - first:
+      213: -855047850693914699
+    second: decoration_cloud_15
+  - first:
+      213: -7128524335159148699
+    second: decoration_cloud_16
+  - first:
+      213: -1921759215729883829
+    second: decoration_cloud_17
+  - first:
+      213: -992674663663512647
+    second: decoration_cloud_18
+  - first:
+      213: 4395687679943196612
+    second: decoration_cloud_19
+  - first:
+      213: 7762708801318830337
+    second: decoration_cloud_20
+  - first:
+      213: 4771347694325079987
+    second: decoration_cloud_21
+  - first:
+      213: -3743034890414413431
+    second: decoration_cloud_22
+  - first:
+      213: -2507206427772660716
+    second: decoration_cloud_23
+  - first:
+      213: 8580715595596539278
+    second: decoration_cloud_24
+  - first:
+      213: -3986250189713654304
+    second: decoration_cloud_25
+  - first:
+      213: 5419639482465794814
+    second: decoration_cloud_26
+  - first:
+      213: 1732447921866025185
+    second: decoration_cloud_27
+  - first:
+      213: 1466898528652431216
+    second: decoration_cloud_28
+  - first:
+      213: 2258205195130170351
+    second: decoration_cloud_29
+  - first:
+      213: -7812706906475550585
+    second: decoration_cloud_30
+  - first:
+      213: 3633800906535231669
+    second: decoration_cloud_31
+  - first:
+      213: -1738944947804824614
+    second: decoration_cloud_32
+  - first:
+      213: -3742421236264063022
+    second: decoration_cloud_33
+  - first:
+      213: 9030503404408185438
+    second: decoration_cloud_34
+  - first:
+      213: -9145910719088702549
+    second: decoration_cloud_35
+  - first:
+      213: 5908610036144859843
+    second: decoration_cloud_36
+  - first:
+      213: 9114129714049672482
+    second: decoration_cloud_37
+  - first:
+      213: 5552029960857972785
+    second: decoration_cloud_38
+  - first:
+      213: 396122713932296859
+    second: decoration_cloud_39
+  - first:
+      213: 7769577164894782718
+    second: decoration_cloud_40
+  - first:
+      213: 6844881550862472664
+    second: decoration_cloud_41
+  - first:
+      213: 3427648081899793853
+    second: decoration_cloud_42
+  - first:
+      213: 5403559829906862087
+    second: decoration_cloud_43
+  - first:
+      213: 1614460005918192225
+    second: decoration_cloud_44
+  - first:
+      213: 7121176430882525349
+    second: decoration_cloud_45
+  - first:
+      213: 5056602544839617733
+    second: decoration_cloud_46
+  - first:
+      213: -8308473420778613481
+    second: decoration_cloud_47
+  - first:
+      213: -7813340181967944784
+    second: decoration_cloud_48
+  - first:
+      213: -6110697250421913469
+    second: decoration_cloud_49
+  - first:
+      213: -7634451713658406936
+    second: decoration_cloud_50
+  - first:
+      213: -8985144450519219403
+    second: decoration_cloud_51
+  - first:
+      213: -5387049622250754116
+    second: decoration_cloud_52
+  - first:
+      213: 4329705934962765980
+    second: decoration_cloud_53
+  - first:
+      213: -8913782661294622123
+    second: decoration_cloud_54
+  - first:
+      213: 372634240710009276
+    second: decoration_cloud_55
+  - first:
+      213: 5161369599042498129
+    second: decoration_cloud_56
+  - first:
+      213: 5779370726213722575
+    second: decoration_cloud_57
+  - first:
+      213: -1760087462275581458
+    second: decoration_cloud_58
+  - first:
+      213: 4811400681305393584
+    second: decoration_cloud_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: decoration_cloud_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 155
+        height: 416
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bdde10c493156d90800000000000000
+      internalID: -7105251307507753545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_1
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 294
+        width: 115
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53f581a41609e090800000000000000
+      internalID: -8004860176995323041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_2
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 346
+        width: 64
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dbfa6222d413e0a0800000000000000
+      internalID: -6853611315174638640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_3
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 397
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c9856d04712b9b0800000000000000
+      internalID: -5065961063596909410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_4
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 287
+        width: 82
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8ee971485615a90800000000000000
+      internalID: -7326963500748707587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_5
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 404
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3e9e415cd9d5e9b0800000000000000
+      internalID: -5051391866746003907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_6
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 357
+        width: 45
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d536a83bc0e4bf0800000000000000
+      internalID: -338318956745761408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_7
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 389
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d49d3fef397d8e0800000000000000
+      internalID: -1668702413695398532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_8
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 373
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080d9f7693c2699d0800000000000000
+      internalID: -2767976295903408000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_9
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 332
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e5cd71da8870f10800000000000000
+      internalID: 2235906017023778424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 345
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43427f9a629324d60800000000000000
+      internalID: 7872917936820134964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_11
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 335
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298dca3cd6fa93f80800000000000000
+      internalID: -8126271166644168558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_12
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 339
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863c7d2f6e9ccaac0800000000000000
+      internalID: -3842474388299988120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_13
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 345
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 677219602a1b3c2f0800000000000000
+      internalID: -953723386619418762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_14
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 348
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da887f6f0a256d530800000000000000
+      internalID: 3879378980317923501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_15
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 329
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf8d6192824224f0800000000000000
+      internalID: -855047850693914699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_16
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 337
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f7c1eb2e4621d90800000000000000
+      internalID: -7128524335159148699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_17
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 346
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45469adc2a8455e0800000000000000
+      internalID: -1921759215729883829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_18
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 344
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b35ece17af4932f0800000000000000
+      internalID: -992674663663512647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 323
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf3392d7ae900d30800000000000000
+      internalID: 4395687679943196612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_20
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 327
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1014865b68eaabb60800000000000000
+      internalID: 7762708801318830337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_21
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 336
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf1024c27b373240800000000000000
+      internalID: 4771347694325079987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_22
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 311
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989a4fe39911e0cc0800000000000000
+      internalID: -3743034890414413431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_23
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 303
+        width: 33
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 414d806a90d943dd0800000000000000
+      internalID: -2507206427772660716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_24
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 325
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85af222f53d41770800000000000000
+      internalID: 8580715595596539278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_25
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 327
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0edb840929efda8c0800000000000000
+      internalID: -3986250189713654304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_26
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 327
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa3e03156d663b40800000000000000
+      internalID: 5419639482465794814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_27
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 329
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e820beb434ea0810800000000000000
+      internalID: 1732447921866025185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_28
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 303
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f0fd990787b5410800000000000000
+      internalID: 1466898528652431216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_29
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 303
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febeca519a1c65f10800000000000000
+      internalID: 2258205195130170351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_30
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 283
+        width: 53
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 788a8494670b39390800000000000000
+      internalID: -7812706906475550585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_31
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 316
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0668afbaadd6230800000000000000
+      internalID: 3633800906535231669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_32
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 0
+        width: 350
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb122688c60ed7e0800000000000000
+      internalID: -1738944947804824614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_33
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 8
+        width: 53
+        height: 299
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df2a9cb6bf301cc0800000000000000
+      internalID: -3742421236264063022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_34
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 285
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52a4ba200bc25d70800000000000000
+      internalID: 9030503404408185438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_35
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 245
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babc74978a2331180800000000000000
+      internalID: -9145910719088702549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_36
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 135
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cae8b0d5899ff150800000000000000
+      internalID: 5908610036144859843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_37
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 134
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22563caafa4eb7e70800000000000000
+      internalID: 9114129714049672482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_38
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 115
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130f34f55d5cc0d40800000000000000
+      internalID: 5552029960857972785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_39
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 39
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92f563728f4f7500800000000000000
+      internalID: 396122713932296859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_40
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 44
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef44a88344513db60800000000000000
+      internalID: 7769577164894782718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_41
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 40
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d558c83187edfe50800000000000000
+      internalID: 6844881550862472664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_42
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 47
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbdafa025c3719f20800000000000000
+      internalID: 3427648081899793853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_43
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 29
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7003b28390d4dfa40800000000000000
+      internalID: 5403559829906862087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_44
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 33
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16234d452d6b76610800000000000000
+      internalID: 1614460005918192225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_45
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 31
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a013a9fb3083d260800000000000000
+      internalID: 7121176430882525349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_46
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 24
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc60873939ac2640800000000000000
+      internalID: 5056602544839617733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_47
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 7
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71557b8a17f52bc80800000000000000
+      internalID: -8308473420778613481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_48
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 18
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3c3885080719390800000000000000
+      internalID: -7813340181967944784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_49
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 13
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38845a20a31723ba0800000000000000
+      internalID: -6110697250421913469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_50
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 0
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7b4809d9afc0690800000000000000
+      internalID: -7634451713658406936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_51
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 4
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533ca334aba5e4380800000000000000
+      internalID: -8985144450519219403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_52
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 0
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf675e09ea5d35b0800000000000000
+      internalID: -5387049622250754116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_53
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 0
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c903b5bab94361c30800000000000000
+      internalID: 4329705934962765980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_54
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 0
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a7f7495e1eb4480800000000000000
+      internalID: -8913782661294622123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_55
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 3
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1eaac1edcdb2500800000000000000
+      internalID: 372634240710009276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_56
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 8
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ead61ed4ed0a740800000000000000
+      internalID: 5161369599042498129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_57
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 0
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc1a2491e03743050800000000000000
+      internalID: 5779370726213722575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_58
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 0
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee9f17547c9e297e0800000000000000
+      internalID: -1760087462275581458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decoration_cloud_59
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 0
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9c7418d6785c240800000000000000
+      internalID: 4811400681305393584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      decoration_cloud_0: -7105251307507753545
+      decoration_cloud_1: -8004860176995323041
+      decoration_cloud_10: 7872917936820134964
+      decoration_cloud_11: -8126271166644168558
+      decoration_cloud_12: -3842474388299988120
+      decoration_cloud_13: -953723386619418762
+      decoration_cloud_14: 3879378980317923501
+      decoration_cloud_15: -855047850693914699
+      decoration_cloud_16: -7128524335159148699
+      decoration_cloud_17: -1921759215729883829
+      decoration_cloud_18: -992674663663512647
+      decoration_cloud_19: 4395687679943196612
+      decoration_cloud_2: -6853611315174638640
+      decoration_cloud_20: 7762708801318830337
+      decoration_cloud_21: 4771347694325079987
+      decoration_cloud_22: -3743034890414413431
+      decoration_cloud_23: -2507206427772660716
+      decoration_cloud_24: 8580715595596539278
+      decoration_cloud_25: -3986250189713654304
+      decoration_cloud_26: 5419639482465794814
+      decoration_cloud_27: 1732447921866025185
+      decoration_cloud_28: 1466898528652431216
+      decoration_cloud_29: 2258205195130170351
+      decoration_cloud_3: -5065961063596909410
+      decoration_cloud_30: -7812706906475550585
+      decoration_cloud_31: 3633800906535231669
+      decoration_cloud_32: -1738944947804824614
+      decoration_cloud_33: -3742421236264063022
+      decoration_cloud_34: 9030503404408185438
+      decoration_cloud_35: -9145910719088702549
+      decoration_cloud_36: 5908610036144859843
+      decoration_cloud_37: 9114129714049672482
+      decoration_cloud_38: 5552029960857972785
+      decoration_cloud_39: 396122713932296859
+      decoration_cloud_4: -7326963500748707587
+      decoration_cloud_40: 7769577164894782718
+      decoration_cloud_41: 6844881550862472664
+      decoration_cloud_42: 3427648081899793853
+      decoration_cloud_43: 5403559829906862087
+      decoration_cloud_44: 1614460005918192225
+      decoration_cloud_45: 7121176430882525349
+      decoration_cloud_46: 5056602544839617733
+      decoration_cloud_47: -8308473420778613481
+      decoration_cloud_48: -7813340181967944784
+      decoration_cloud_49: -6110697250421913469
+      decoration_cloud_5: -5051391866746003907
+      decoration_cloud_50: -7634451713658406936
+      decoration_cloud_51: -8985144450519219403
+      decoration_cloud_52: -5387049622250754116
+      decoration_cloud_53: 4329705934962765980
+      decoration_cloud_54: -8913782661294622123
+      decoration_cloud_55: 372634240710009276
+      decoration_cloud_56: 5161369599042498129
+      decoration_cloud_57: 5779370726213722575
+      decoration_cloud_58: -1760087462275581458
+      decoration_cloud_59: 4811400681305393584
+      decoration_cloud_6: -338318956745761408
+      decoration_cloud_7: -1668702413695398532
+      decoration_cloud_8: -2767976295903408000
+      decoration_cloud_9: 2235906017023778424
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
