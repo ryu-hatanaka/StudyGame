@@ -249,7 +249,8 @@ namespace StudyRPG.Tests.EditMode
                 "やさしい: 約" + config.GetRivalCorrectPercentage(RivalStrength.Easy, 2) + "%",
                 "ふつう: 約" + config.GetRivalCorrectPercentage(RivalStrength.Normal, 2) + "%",
                 "つよい: 約" + config.GetRivalCorrectPercentage(RivalStrength.Hard, 2) + "%",
-                "全部で26個");
+                "全部で26個",
+                "「対戦する」「ランダム出題」「復習戦」のすべてに効きます");
         }
 
         /// <summary>案内の枚数と、1枚が3文以内であることを確認します。</summary>

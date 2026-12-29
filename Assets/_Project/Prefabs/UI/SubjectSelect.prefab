@@ -1485,7 +1485,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: -33, y: 23}
-  m_SizeDelta: {x: 926, y: 174}
+  m_SizeDelta: {x: 926, y: 198}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8602043241086374640
 CanvasRenderer:
@@ -3340,8 +3340,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 110, y: -40}
-  m_SizeDelta: {x: 860, y: 108}
+  m_AnchoredPosition: {x: 110, y: -18}
+  m_SizeDelta: {x: 860, y: 132}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6056498438079670505
 CanvasRenderer:
@@ -3416,7 +3416,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 860, y: 108}
+  m_SizeDelta: {x: 860, y: 132}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &7840993935649397809
 CanvasRenderer:
@@ -4984,8 +4984,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 130, y: -40}
-  m_SizeDelta: {x: 820, y: 108}
+  m_AnchoredPosition: {x: 130, y: -18}
+  m_SizeDelta: {x: 820, y: 132}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4577496056963951915
 CanvasRenderer:
@@ -6623,7 +6623,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StudyRPG.Presentation.ScreenUiPrefab
   _configurationVersion: 1
-  _readabilityRevision: 9
+  _readabilityRevision: 10
   _safeArea: {fileID: 5337712276842912391}
   _illustratedBackground: {fileID: 1033438207974107059}
   _unitListItemPrefab: {fileID: 1684728490668367394, guid: aa472d1315be4544eb7d0692b9853d0e, type: 3}

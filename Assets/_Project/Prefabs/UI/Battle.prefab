@@ -9218,7 +9218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StudyRPG.Presentation.ScreenUiPrefab
   _configurationVersion: 1
-  _readabilityRevision: 9
+  _readabilityRevision: 10
   _safeArea: {fileID: 8584695789488557387}
   _illustratedBackground: {fileID: 7863229895890054516}
   _unitListItemPrefab: {fileID: 1684728490668367394, guid: aa472d1315be4544eb7d0692b9853d0e, type: 3}

@@ -207,7 +207,9 @@ namespace StudyRPG.Presentation
             ui.AddLabel(
                 "SubjectTitle",
                 isRandom
-                    ? "ランダム出題の科目を選択"
+                    ? "ランダム出題の科目を選択\n<size=32>ライバルの強さ：" +
+                      UiStrengthSelector.GetDisplayName(GameFlowRuntime.CurrentRivalStrength) +
+                      "</size>"
                     : isPractice ? "練習する科目を選択" : "科目を選択");
             PracticeCountOverlay countOverlay = new PracticeCountOverlay(ui);
             Transform list = ui.CreateVerticalList("SubjectList");

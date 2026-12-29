@@ -171,12 +171,14 @@ namespace StudyRPG.Tests.EditMode
             Assert.That(statuses, Has.Count.EqualTo(26));
         }
 
-        /// <summary>戦闘サービスが、選んだライバルの強さを結果へ残すことを確認します。</summary>
-        [Test]
-        public void BattleResult_KeepsRivalStrength()
+        /// <summary>3つの対戦すべてで、選んだライバルの強さが結果へ残ることを確認します。</summary>
+        [TestCase(BattleMode.Normal)]
+        [TestCase(BattleMode.Random)]
+        [TestCase(BattleMode.Review)]
+        public void BattleResult_KeepsRivalStrength(BattleMode mode)
         {
             BattleSession session = new BattleService().CreateSession(
-                CreateQuestions(1), BattleMode.Normal, RivalStrength.Hard);
+                CreateQuestions(1), mode, RivalStrength.Hard);
             session.SubmitAnswer(session.CurrentQuestion.correctIndex);
 
             Assert.That(session.Result.rivalStrength, Is.EqualTo(RivalStrength.Hard));

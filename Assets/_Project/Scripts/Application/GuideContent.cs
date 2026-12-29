@@ -27,13 +27,13 @@ namespace StudyRPG.Application
                 new GuidePage(
                     "対戦する",
                     "単元を選び、ライバルと同じ問題に答えて競います。" +
-                    "相手のHPを0にするか、最後に残りHPが多いほうが勝ちです。" +
-                    "勝つと、その単元がクリアになります。"),
+                    "相手のHPを0にするか、最後に残りHPが多いと勝ちで、その単元がクリアになります。" +
+                    "ライバルの強さは、すべての対戦に共通です。"),
                 new GuidePage(
                     "ほかの遊び方",
-                    "「練習する」は、対戦せずに問題だけを解きます。" +
                     "「ランダム出題」は、いろいろな単元の問題で対戦します。" +
-                    "「復習戦」は、前に間違えた問題で対戦します。"),
+                    "「復習戦」は、前に間違えた問題で対戦します。" +
+                    "「練習する」は、ライバルなしで問題だけを解きます。"),
                 new GuidePage(
                     "記録とバッジ",
                     "問題を解くとEXPがたまり、レベルが上がります。" +
@@ -181,7 +181,9 @@ namespace StudyRPG.Application
                 new HelpTopic(
                     BATTLE_SECTION,
                     "ライバルの強さ",
-                    "ふつうの難しさの問題に、正解する割合です。\n" +
+                    "「対戦する」「ランダム出題」「復習戦」のすべてに効きます。" +
+                    "練習には、ライバルは出ません。\n" +
+                    "ふつうの難しさの問題に、正解する割合は次のとおりです。\n" +
                     "・やさしい: 約" + GetRivalPercentage(config, RivalStrength.Easy) + "%\n" +
                     "・ふつう: 約" + GetRivalPercentage(config, RivalStrength.Normal) + "%\n" +
                     "・つよい: 約" + GetRivalPercentage(config, RivalStrength.Hard) + "%\n" +
