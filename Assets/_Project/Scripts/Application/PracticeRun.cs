@@ -38,15 +38,25 @@ namespace StudyRPG.Application
             get { return _newBadges; }
         }
 
-        /// <summary>今の問題へ回答し、履歴、習熟度、EXP、連続学習、バッジへ反映します。受け付けなければfalseを返します。</summary>
+        /// <summary>選択肢を1つだけ選んで回答します。</summary>
         public bool TryAnswer(
             int choiceIndex,
             DateTime utcNow,
             DateTime localNow,
             out bool isCorrect)
         {
+            return TryAnswer(ChoiceSet.Of(choiceIndex), utcNow, localNow, out isCorrect);
+        }
+
+        /// <summary>今の問題へ回答し、履歴、習熟度、EXP、連続学習、バッジへ反映します。受け付けなければfalseを返します。</summary>
+        public bool TryAnswer(
+            ChoiceSet selectedChoices,
+            DateTime utcNow,
+            DateTime localNow,
+            out bool isCorrect)
+        {
             QuestionData question = Session.CurrentQuestion;
-            if (!Session.TryAnswer(choiceIndex, out isCorrect))
+            if (!Session.TryAnswer(selectedChoices, out isCorrect))
             {
                 return false;
             }

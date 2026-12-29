@@ -43,6 +43,35 @@ namespace StudyRPG.Application
             {
                 throw new ArgumentException("選択肢または正解番号が不正な問題が含まれています。", "availableQuestions");
             }
+
+            if (question.format == QuestionFormat.PickTwo && !question.CanAnswer(question.GetCorrectChoices()))
+            {
+                throw new ArgumentException("「2つ選ぶ」問題の正解番号が不正です。", "availableQuestions");
+            }
+
+            if (question.format == QuestionFormat.TrueFalse && !HasMarkForEachStatement(question))
+            {
+                throw new ArgumentException("「○×の組み合わせ」問題の記述と選択肢の数が合いません。", "availableQuestions");
+            }
+        }
+
+        /// <summary>記述があり、どの選択肢にも記述と同じ数の○×があるかを返します。</summary>
+        private static bool HasMarkForEachStatement(QuestionData question)
+        {
+            if (question.statements == null || question.statements.Length == 0)
+            {
+                return false;
+            }
+
+            foreach (string choice in question.choices)
+            {
+                if (choice == null || choice.Length != question.statements.Length)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         /// <summary>出題順を乱数でシャッフルし、不正な乱数範囲を検出します。</summary>

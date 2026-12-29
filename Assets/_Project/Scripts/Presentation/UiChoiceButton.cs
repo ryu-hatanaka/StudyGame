@@ -8,6 +8,8 @@ namespace StudyRPG.Presentation
     public sealed class UiChoiceButton : MonoBehaviour
     {
         private const string CORRECT_MARK = "○ 正解";
+        private const string SELECTED_CORRECT_MARK = "○ あなたの答え";
+        private const string SELECTED_MARK = "✓ 選択中";
         private const string WRONG_MARK = "× あなたの答え";
         private const float LABEL_RIGHT_MARGIN = 24f;
         private const float MARKED_LABEL_RIGHT_MARGIN = 316f;
@@ -59,15 +61,27 @@ namespace StudyRPG.Presentation
             Apply(UiPalette.SubEdge, Color.white, UiPalette.ChoiceBadge, UiPalette.Ink, "");
         }
 
+        /// <summary>まだ回答を確定していない、選んだ選択肢として表示します。</summary>
+        public void ShowSelected()
+        {
+            Apply(
+                UiPalette.MainEdge,
+                UiPalette.SelectedFace,
+                UiPalette.MainBottom,
+                UiPalette.Ink,
+                SELECTED_MARK);
+        }
+
         /// <summary>正解の選択肢として表示します。</summary>
-        public void ShowCorrect()
+        /// <param name="showsOwnAnswer">正解が2つあり、自分もこの選択肢を選んだことを示すならtrueです。</param>
+        public void ShowCorrect(bool showsOwnAnswer = false)
         {
             Apply(
                 UiPalette.CorrectEdge,
                 UiPalette.CorrectFace,
                 UiPalette.CorrectEdge,
                 UiPalette.CorrectText,
-                CORRECT_MARK);
+                showsOwnAnswer ? SELECTED_CORRECT_MARK : CORRECT_MARK);
         }
 
         /// <summary>選んだが誤りだった選択肢として表示します。</summary>

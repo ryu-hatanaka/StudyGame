@@ -38,20 +38,18 @@ namespace StudyRPG.Presentation
         private readonly TextMeshProUGUI _progressText;
         private readonly TextMeshProUGUI _scoreText;
         private readonly UiGauge _progressGauge;
-        private readonly TextMeshProUGUI _questionText;
+        private readonly QuestionPanel _questionPanel;
         private readonly TextMeshProUGUI _feedbackText;
         private readonly TextMeshProUGUI _expText;
         private readonly TextMeshProUGUI _explanationText;
         private readonly Button _nextButton;
-        private readonly Button[] _choiceButtons = new Button[QuestionCsvSchema.CHOICE_COUNT];
-        private readonly UiChoiceButton[] _choiceViews =
-            new UiChoiceButton[QuestionCsvSchema.CHOICE_COUNT];
 
         /// <summary>練習で使う部品だけを表示し、操作を結び付けます。</summary>
         public PracticeView(
             Sprite background,
             ScreenUiPrefab screenPrefab,
             Action<int> onChoiceSelected,
+            Action onAnswerConfirmed,
             Action onNext,
             Action onEnd,
             Action onEndConfirmed,
@@ -71,27 +69,45 @@ namespace StudyRPG.Presentation
             _progressGauge = _ui.Get<UiGauge>("PracticeProgressGauge");
             _progressGauge.gameObject.SetActive(true);
             _progressGauge.SetValue(0d, 1d);
-            _questionText = _ui.AddScrollableLabel("Problem", "");
             _feedbackText = _ui.AddLabel("BattleFeedback", "");
             _expText = _ui.AddLabel("BattleDamageDetail", "");
             _explanationText = _ui.AddScrollableLabel("Explanation", "");
-            for (int index = 0; index < _choiceButtons.Length; index++)
-            {
-                int choiceIndex = index;
-                string name = "BattleChoice" + index;
-                _choiceButtons[index] =
-                    _ui.AddButton(name, "", delegate { onChoiceSelected(choiceIndex); });
-                _choiceViews[index] = _ui.Get<UiChoiceButton>(name);
-            }
-
             _nextButton = _ui.AddButton("PracticeNextButton", "次の問題へ", onNext);
             _ui.AddButton("PracticeEndButton", "終える", onEnd).gameObject.SetActive(true);
+            _questionPanel = new QuestionPanel(
+                _ui,
+                onChoiceSelected,
+                onAnswerConfirmed);
             _ui.AddPanel("AbortConfirmationCard").raycastTarget = true;
             _ui.AddLabel("BattleAbortTitle", "ここで練習を終えますか？");
             _ui.AddLabel("BattleAbortDescription", "");
             _ui.AddButton("BattleAbortYesButton", "", onEndConfirmed);
             _ui.AddButton("BattleAbortNoButton", "練習を続ける", onEndCancelled);
             SetActive(ConfirmationElements, false);
+        }
+
+        /// <summary>形式の案内を同じ画面へ結び付けるための、案内の部品を取得します。</summary>
+        public UiGuideOverlay Guide
+        {
+            get { return _ui.Get<UiGuideOverlay>("GuideOverlay"); }
+        }
+
+        /// <summary>「2つ選ぶ」問題で、今選んでいる選択肢を取得します。</summary>
+        public ChoiceSet SelectedChoices
+        {
+            get { return _questionPanel.SelectedChoices; }
+        }
+
+        /// <summary>回答した直後で、まだ次へ進めない間だけtrueです。</summary>
+        public bool IsNextGuarded
+        {
+            get { return _questionPanel.IsNextGuarded; }
+        }
+
+        /// <summary>「2つ選ぶ」問題の選択を切り替えます。</summary>
+        public void ToggleChoice(int choiceIndex)
+        {
+            _questionPanel.ToggleChoice(choiceIndex);
         }
 
         /// <summary>今の問題と選択肢、ここまでの正解数を表示します。</summary>
@@ -106,37 +122,14 @@ namespace StudyRPG.Presentation
                 (session.CurrentQuestionIndex + 1) + " / " + session.Questions.Count;
             ShowScore(session);
             SetFeedbackVisible(false);
-            _questionText.text = question.questionText;
-            for (int index = 0; index < _choiceButtons.Length; index++)
-            {
-                bool hasChoice = index < question.choices.Length;
-                _choiceViews[index].ShowChoice(hasChoice ? question.choices[index] : "");
-                _choiceButtons[index].gameObject.SetActive(hasChoice);
-                _choiceButtons[index].interactable = true;
-            }
+            _questionPanel.Show(question);
         }
 
         /// <summary>選んだ答えの正誤、正解の選択肢、解説を表示します。</summary>
-        public void ShowAnswer(PracticeSession session, int selectedIndex, bool isCorrect)
+        public void ShowAnswer(PracticeSession session, ChoiceSet selectedChoices, bool isCorrect)
         {
             QuestionData question = session.CurrentQuestion;
-            for (int index = 0; index < _choiceButtons.Length; index++)
-            {
-                _choiceButtons[index].interactable = false;
-                if (index == question.correctIndex)
-                {
-                    _choiceViews[index].ShowCorrect();
-                }
-                else if (index == selectedIndex)
-                {
-                    _choiceViews[index].ShowWrong();
-                }
-                else
-                {
-                    _choiceViews[index].ShowDimmed();
-                }
-            }
-
+            _questionPanel.ShowResult(selectedChoices);
             ShowScore(session);
             SetFeedbackVisible(true);
             _ui.AddPanel("FeedbackCardFace").color =
@@ -149,8 +142,7 @@ namespace StudyRPG.Presentation
             _explanationText.text =
                 (isCorrect
                     ? ""
-                    : "正解: " + (question.correctIndex + 1) + ". " +
-                        question.choices[question.correctIndex] + "\n") +
+                    : QuestionText.GetCorrectAnswer(question) + "\n") +
                 "解説: " + question.explanation;
             _nextButton.GetComponentInChildren<TextMeshProUGUI>(true).text =
                 session.IsFinished ? "結果を見る" : "次の問題へ";

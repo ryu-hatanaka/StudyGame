@@ -18,8 +18,8 @@ namespace StudyRPG.Domain
         public int PlayerHp { get; private set; }
         public int EnemyHp { get; private set; }
 
-        /// <summary>ライバルが選んだ選択肢の番号です。回答を受け付けなかった場合は-1です。</summary>
-        public int RivalChoiceIndex { get; private set; }
+        /// <summary>ライバルが選んだ選択肢です。回答を受け付けなかった場合は空です。</summary>
+        public ChoiceSet RivalChoices { get; private set; }
         public bool IsRivalCorrect { get; private set; }
         public int DamageToRival { get; private set; }
         public int DamageToPlayer { get; private set; }
@@ -42,7 +42,7 @@ namespace StudyRPG.Domain
             BattleAnswerStatus status,
             int playerHp,
             int enemyHp,
-            int rivalChoiceIndex,
+            ChoiceSet rivalChoices,
             bool isRivalCorrect,
             int damageToRival,
             int damageToPlayer,
@@ -57,7 +57,7 @@ namespace StudyRPG.Domain
             IsCorrect = status == BattleAnswerStatus.Correct;
             PlayerHp = playerHp;
             EnemyHp = enemyHp;
-            RivalChoiceIndex = rivalChoiceIndex;
+            RivalChoices = rivalChoices;
             IsRivalCorrect = isRivalCorrect;
             DamageToRival = damageToRival;
             DamageToPlayer = damageToPlayer;

@@ -246,7 +246,7 @@ namespace StudyRPG.Tests.EditMode
             BattleAnswerResult answer = session.SubmitAnswer(isPlayerCorrect ? 0 : 1);
 
             Assert.That(answer.IsRivalCorrect, Is.EqualTo(isRivalCorrect));
-            Assert.That(answer.RivalChoiceIndex == 0, Is.EqualTo(isRivalCorrect));
+            Assert.That(answer.RivalChoices.First == 0, Is.EqualTo(isRivalCorrect));
             Assert.That(answer.DamageToRival, Is.EqualTo(expectedDamageToRival));
             Assert.That(answer.DamageToPlayer, Is.EqualTo(expectedDamageToPlayer));
             Assert.That(session.EnemyHp, Is.EqualTo(100 - expectedDamageToRival));
@@ -326,7 +326,7 @@ namespace StudyRPG.Tests.EditMode
                     new List<QuestionData> { CreateQuestion("question", correctIndex) },
                     BattleMode.Review,
                     RivalStrength.Hard);
-                choices.Add(session.SubmitAnswer(correctIndex).RivalChoiceIndex);
+                choices.Add(session.SubmitAnswer(correctIndex).RivalChoices.First);
             }
 
             Assert.That(choices.Count, Is.EqualTo(4));
@@ -677,7 +677,7 @@ namespace StudyRPG.Tests.EditMode
             List<int> choices = new List<int>();
             for (int i = 0; i < 8 && !session.IsFinished; i++)
             {
-                choices.Add(session.SubmitAnswer(playerChoiceIndex).RivalChoiceIndex);
+                choices.Add(session.SubmitAnswer(playerChoiceIndex).RivalChoices.First);
                 session.AdvanceToNextQuestion();
             }
 

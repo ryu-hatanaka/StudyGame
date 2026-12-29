@@ -37,6 +37,8 @@ namespace StudyRPG.Presentation.Editor
         private const int GUIDE_REVISION = 9;
         // 版10はホームを対戦と練習に分け、強さが効く範囲を示す。
         private const int STRENGTH_SCOPE_REVISION = 10;
+        // 「2つ選ぶ」問題の答え方の札と「回答する」を加えた版。
+        private const int FORMAT_REVISION = 11;
         private const float DESIGN_HEIGHT = 1920f;
 
         // 1080x1920で各ボタンが高さ132を保ち、互いに重ならない縦アンカー。
@@ -406,7 +408,7 @@ namespace StudyRPG.Presentation.Editor
                 bool isHome = string.Equals(root.name, "Home", StringComparison.Ordinal);
                 bool isBootstrap = string.Equals(root.name, "Bootstrap", StringComparison.Ordinal);
                 bool hasRivalElements = !isBootstrap;
-                int requiredRevision = hasRivalElements ? STRENGTH_SCOPE_REVISION : POLISH_REVISION;
+                int requiredRevision = hasRivalElements ? FORMAT_REVISION : POLISH_REVISION;
                 if (screenPrefab.ReadabilityRevision >= requiredRevision)
                 {
                     return;
@@ -470,9 +472,14 @@ namespace StudyRPG.Presentation.Editor
                     ScreenUiPolisher.AddGuideElements(root, font);
                 }
 
-                if (hasRivalElements)
+                if (hasRivalElements && screenPrefab.ReadabilityRevision < STRENGTH_SCOPE_REVISION)
                 {
                     ScreenUiPolisher.AddStrengthScope(root, font);
+                }
+
+                if (hasRivalElements)
+                {
+                    ScreenUiPolisher.AddFormatElements(root, font);
                 }
 
                 screenPrefab.SetReadabilityRevision(requiredRevision);

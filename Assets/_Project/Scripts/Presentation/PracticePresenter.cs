@@ -12,6 +12,7 @@ namespace StudyRPG.Presentation
     {
         private PracticeRun _practiceRun;
         private PracticeView _view;
+        private UiGuideOverlay _guide;
         private bool _isConfirming;
         private bool _isLeaving;
 
@@ -37,14 +38,23 @@ namespace StudyRPG.Presentation
                 background,
                 screenPrefab,
                 OnChoiceSelected,
+                OnAnswerConfirmed,
                 ShowNext,
                 ShowConfirmation,
                 EndPractice,
                 HideConfirmation);
-            _view.ShowQuestion(session);
+            _guide = _view.Guide;
+            ShowCurrentQuestion();
         }
 
-        /// <summary>戻る操作で、終える確認を開閉します。</summary>
+        /// <summary>今の問題を表示し、形式が初めてなら答え方の案内を出します。</summary>
+        private void ShowCurrentQuestion()
+        {
+            _view.ShowQuestion(_practiceRun.Session);
+            GuideLauncher.ShowFormatOnce(_guide, _practiceRun.Session.CurrentQuestion.format);
+        }
+
+        /// <summary>戻る操作で、案内を閉じるか、終える確認を開閉します。</summary>
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
@@ -53,7 +63,11 @@ namespace StudyRPG.Presentation
                 return;
             }
 
-            if (_isConfirming)
+            if (_guide.IsOpen)
+            {
+                _guide.MoveBack();
+            }
+            else if (_isConfirming)
             {
                 HideConfirmation();
             }
@@ -63,18 +77,39 @@ namespace StudyRPG.Presentation
             }
         }
 
-        /// <summary>回答を進捗へ反映してすぐに保存し、正解と解説を表示します。</summary>
+        /// <summary>1つ選ぶ問題ではすぐに回答し、「2つ選ぶ」問題では選択だけを切り替えます。</summary>
         public void OnChoiceSelected(int choiceIndex)
+        {
+            PracticeSession session = _practiceRun.Session;
+            if (session.CurrentQuestion.RequiredChoiceCount == 1)
+            {
+                SubmitAnswer(ChoiceSet.Of(choiceIndex));
+            }
+            else if (!_isConfirming && !_guide.IsOpen && !session.IsCurrentAnswered)
+            {
+                _view.ToggleChoice(choiceIndex);
+            }
+        }
+
+        /// <summary>「回答する」が押されたら、必要な数を選んでいる場合だけ回答します。</summary>
+        public void OnAnswerConfirmed()
+        {
+            SubmitAnswer(_view.SelectedChoices);
+        }
+
+        /// <summary>回答を進捗へ反映してすぐに保存し、正解と解説を表示します。</summary>
+        private void SubmitAnswer(ChoiceSet selectedChoices)
         {
             bool isCorrect;
             if (_isConfirming ||
                 _isLeaving ||
-                !_practiceRun.TryAnswer(choiceIndex, DateTime.UtcNow, DateTime.Now, out isCorrect))
+                _guide.IsOpen ||
+                !_practiceRun.TryAnswer(selectedChoices, DateTime.UtcNow, DateTime.Now, out isCorrect))
             {
                 return;
             }
 
-            _view.ShowAnswer(_practiceRun.Session, choiceIndex, isCorrect);
+            _view.ShowAnswer(_practiceRun.Session, selectedChoices, isCorrect);
             try
             {
                 // 途中でアプリを終えても答えた分が残るよう、1問ごとに保存する。
@@ -90,14 +125,14 @@ namespace StudyRPG.Presentation
         /// <summary>次の問題を表示し、最後まで答えていれば結果を開きます。</summary>
         private void ShowNext()
         {
-            if (_isConfirming)
+            if (_isConfirming || _view.IsNextGuarded)
             {
                 return;
             }
 
             if (_practiceRun.Session.AdvanceToNextQuestion())
             {
-                _view.ShowQuestion(_practiceRun.Session);
+                ShowCurrentQuestion();
             }
             else if (_practiceRun.Session.IsFinished)
             {
@@ -108,6 +143,11 @@ namespace StudyRPG.Presentation
         /// <summary>練習を終える確認を表示します。</summary>
         private void ShowConfirmation()
         {
+            if (_guide.IsOpen)
+            {
+                return;
+            }
+
             _isConfirming = true;
             _view.ShowConfirmation(_practiceRun.Session.AnsweredCount);
         }

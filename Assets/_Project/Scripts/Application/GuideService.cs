@@ -12,6 +12,8 @@ namespace StudyRPG.Application
         public const string PRACTICE_ID = "practice";
         public const string RANDOM_ID = "random";
         public const string BADGES_ID = "badges";
+        public const string PICK_TWO_ID = "pick_two";
+        public const string TRUE_FALSE_ID = "true_false";
 
         /// <summary>指定した案内をまだ見終えていなければtrueを返します。</summary>
         public bool ShouldShow(SaveData saveData, string guideId)

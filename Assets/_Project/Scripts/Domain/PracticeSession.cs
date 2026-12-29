@@ -62,17 +62,17 @@ namespace StudyRPG.Domain
             get { return AnsweredCount == 0 ? 0 : CorrectCount * 100 / AnsweredCount; }
         }
 
-        /// <summary>今の問題へ1回だけ回答します。回答済みか選択肢の範囲外なら受け付けません。</summary>
-        internal bool TryAnswer(int choiceIndex, out bool isCorrect)
+        /// <summary>今の問題へ1回だけ回答します。回答済みか、選んだ数や番号が合わなければ受け付けません。</summary>
+        internal bool TryAnswer(ChoiceSet selectedChoices, out bool isCorrect)
         {
             isCorrect = false;
             QuestionData question = CurrentQuestion;
-            if (IsCurrentAnswered || choiceIndex < 0 || choiceIndex >= question.choices.Length)
+            if (IsCurrentAnswered || !question.CanAnswer(selectedChoices))
             {
                 return false;
             }
 
-            isCorrect = choiceIndex == question.correctIndex;
+            isCorrect = selectedChoices.Equals(question.GetCorrectChoices());
             AnsweredCount++;
             if (isCorrect)
             {

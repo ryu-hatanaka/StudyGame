@@ -7,7 +7,7 @@ namespace StudyRPG.Domain
     public sealed class BattleSession
     {
         private readonly IReadOnlyList<QuestionData> _questions;
-        private readonly IReadOnlyList<int> _rivalChoiceIndexes;
+        private readonly IReadOnlyList<ChoiceSet> _rivalChoices;
         private readonly BattleBalanceConfig _balanceConfig;
         private readonly BattleMode _battleMode;
         private readonly RivalStrength _rivalStrength;
@@ -92,7 +92,7 @@ namespace StudyRPG.Domain
         /// <summary>問題、開始前に決めたライバルの回答、バランス、モード、ライバルの強さから、初期HPのバトルセッションを作成します。</summary>
         internal BattleSession(
             IReadOnlyList<QuestionData> questions,
-            IReadOnlyList<int> rivalChoiceIndexes,
+            IReadOnlyList<ChoiceSet> rivalChoices,
             BattleBalanceConfig balanceConfig,
             BattleMode battleMode,
             RivalStrength rivalStrength)
@@ -107,20 +107,20 @@ namespace StudyRPG.Domain
                 throw new ArgumentNullException("balanceConfig");
             }
 
-            if (rivalChoiceIndexes == null)
+            if (rivalChoices == null)
             {
-                throw new ArgumentNullException("rivalChoiceIndexes");
+                throw new ArgumentNullException("rivalChoices");
             }
 
-            if (rivalChoiceIndexes.Count != questions.Count)
+            if (rivalChoices.Count != questions.Count)
             {
                 throw new ArgumentException(
                     "ライバルの回答は問題と同じ数だけ必要です。",
-                    "rivalChoiceIndexes");
+                    "rivalChoices");
             }
 
             _questions = questions;
-            _rivalChoiceIndexes = rivalChoiceIndexes;
+            _rivalChoices = rivalChoices;
             _balanceConfig = balanceConfig;
             _battleMode = battleMode;
             _rivalStrength = rivalStrength;
@@ -163,8 +163,14 @@ namespace StudyRPG.Domain
             return true;
         }
 
-        /// <summary>回答を一度だけ確定し、ライバルの答えと比べて正誤集計・HP更新・終了判定を行います。</summary>
+        /// <summary>選択肢を1つだけ選んで回答します。</summary>
         public BattleAnswerResult SubmitAnswer(int choiceIndex)
+        {
+            return SubmitAnswer(ChoiceSet.Of(choiceIndex));
+        }
+
+        /// <summary>回答を一度だけ確定し、ライバルの答えと比べて正誤集計・HP更新・終了判定を行います。「2つ選ぶ」問題は、両方が合ったときだけ正解です。</summary>
+        public BattleAnswerResult SubmitAnswer(ChoiceSet selectedChoices)
         {
             if (IsFinished)
             {
@@ -177,14 +183,15 @@ namespace StudyRPG.Domain
             }
 
             QuestionData question = CurrentQuestion;
-            if (choiceIndex < 0 || choiceIndex >= question.choices.Length)
+            if (!question.CanAnswer(selectedChoices))
             {
                 return CreateRejectedAnswer(BattleAnswerStatus.InvalidChoice);
             }
 
-            bool isCorrect = choiceIndex == question.correctIndex;
-            int rivalChoiceIndex = _rivalChoiceIndexes[_currentQuestionIndex];
-            bool isRivalCorrect = rivalChoiceIndex == question.correctIndex;
+            ChoiceSet correctChoices = question.GetCorrectChoices();
+            bool isCorrect = selectedChoices.Equals(correctChoices);
+            ChoiceSet rivalChoices = _rivalChoices[_currentQuestionIndex];
+            bool isRivalCorrect = rivalChoices.Equals(correctChoices);
             BattleTactic tactic = Tactic;
             bool isRivalSpecialUsed = IsRivalSpecialComing;
             ComboCount = isCorrect ? ComboCount + 1 : 0;
@@ -227,7 +234,7 @@ namespace StudyRPG.Domain
                 isCorrect ? BattleAnswerStatus.Correct : BattleAnswerStatus.Incorrect,
                 PlayerHp,
                 EnemyHp,
-                rivalChoiceIndex,
+                rivalChoices,
                 isRivalCorrect,
                 damageToRival,
                 damageToPlayer,
@@ -384,7 +391,7 @@ namespace StudyRPG.Domain
         /// <summary>二重回答や終了後回答などの拒否結果を現在の状態で作成します。</summary>
         private BattleAnswerResult CreateRejectedAnswer(BattleAnswerStatus status)
         {
-            return new BattleAnswerResult(status, PlayerHp, EnemyHp, -1, false, 0, 0, BattleTactic.None, false, 0, 0, _result);
+            return new BattleAnswerResult(status, PlayerHp, EnemyHp, default(ChoiceSet), false, 0, 0, BattleTactic.None, false, 0, 0, _result);
         }
 
         /// <summary>戦闘結果IDと回答集計を生成し、進捗反映用データを確定します。</summary>

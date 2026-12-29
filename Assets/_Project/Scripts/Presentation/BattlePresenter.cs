@@ -88,6 +88,7 @@ namespace StudyRPG.Presentation
                 AdvanceToNextQuestion,
                 ShowBattleFinish,
                 OnChoiceSelected,
+                OnAnswerConfirmed,
                 OnTacticSelected,
                 battleMode == BattleMode.Normal
                     ? "中断して単元選択へ"
@@ -110,7 +111,14 @@ namespace StudyRPG.Presentation
                 _guide,
                 GuideService.BATTLE_ID,
                 GuideContent.CreateBattlePages(_battleSession.BalanceConfig),
-                _battleView.GetGuideTargets);
+                _battleView.GetGuideTargets,
+                ShowFormatGuide);
+        }
+
+        /// <summary>今の問題の形式が初めてなら、答え方の案内を出します。</summary>
+        private void ShowFormatGuide()
+        {
+            GuideLauncher.ShowFormatOnce(_guide, _battleSession.CurrentQuestion.format);
         }
 
         /// <summary>案内か「あそび方」を読んでいる間はtrueです。その間は対戦を進めません。</summary>
@@ -190,8 +198,7 @@ namespace StudyRPG.Presentation
 
             _isAnswerLocked = false;
             _battleView.ShowQuestion(
-                question.questionText,
-                question.choices,
+                question,
                 _battleSession.CurrentQuestionIndex,
                 _battleSession.Questions.Count,
                 _battleSession.PlayerHp,
@@ -203,6 +210,12 @@ namespace StudyRPG.Presentation
                 SubjectDefinition.TryGetById(question.subjectId, out subject))
             {
                 _battleView.ShowTitle("ランダム：" + subject.DisplayName);
+            }
+
+            // 最初の問題では、対戦の案内を閉じた後に出す。
+            if (_guide != null)
+            {
+                ShowFormatGuide();
             }
         }
 
@@ -219,7 +232,7 @@ namespace StudyRPG.Presentation
             _battleView.ShowTactics(_battleSession);
         }
 
-        /// <summary>選択肢をBattleServiceへ渡し、二重回答を画面とセッションの両方で防止します。</summary>
+        /// <summary>1つ選ぶ問題ではすぐに回答し、「2つ選ぶ」問題では選択だけを切り替えます。</summary>
         public void OnChoiceSelected(int choiceIndex)
         {
             if (_isAnswerLocked || _isAbortConfirmationVisible || IsReadingGuide)
@@ -227,8 +240,29 @@ namespace StudyRPG.Presentation
                 return;
             }
 
+            if (_battleSession.CurrentQuestion.RequiredChoiceCount > 1)
+            {
+                _battleView.ToggleChoice(choiceIndex);
+                return;
+            }
+
+            SubmitAnswer(ChoiceSet.Of(choiceIndex));
+        }
+
+        /// <summary>「回答する」が押されたら、必要な数を選んでいる場合だけ回答します。</summary>
+        public void OnAnswerConfirmed()
+        {
+            if (!_isAnswerLocked && !_isAbortConfirmationVisible && !IsReadingGuide)
+            {
+                SubmitAnswer(_battleView.SelectedChoices);
+            }
+        }
+
+        /// <summary>選択肢をBattleServiceへ渡し、二重回答を画面とセッションの両方で防止します。</summary>
+        private void SubmitAnswer(ChoiceSet selectedChoices)
+        {
             _isAnswerLocked = true;
-            BattleAnswerResult answer = _battleService.Answer(_battleSession, choiceIndex);
+            BattleAnswerResult answer = _battleService.Answer(_battleSession, selectedChoices);
             if (!answer.IsAccepted)
             {
                 _isAnswerLocked = false;
@@ -239,10 +273,8 @@ namespace StudyRPG.Presentation
                 _battleSession.CurrentQuestionIndex];
             _battleView.ShowAnswerFeedback(
                 answer,
-                currentQuestion.choices,
-                currentQuestion.correctIndex,
-                choiceIndex,
-                currentQuestion.explanation);
+                currentQuestion,
+                selectedChoices);
 
             if (_battleSession.IsFinished)
             {
@@ -281,6 +313,7 @@ namespace StudyRPG.Presentation
         {
             if (_isAnswerLocked &&
                 !IsReadingGuide &&
+                !_battleView.IsNextGuarded &&
                 !_battleSession.IsFinished &&
                 _battleSession.AdvanceToNextQuestion())
             {
@@ -317,7 +350,7 @@ namespace StudyRPG.Presentation
         /// <summary>戦闘終了結果を保持し、重複遷移が起きないように一度だけ処理します。</summary>
         private void ShowBattleFinish()
         {
-            if (_isFinishHandled || IsReadingGuide)
+            if (_isFinishHandled || IsReadingGuide || _battleView.IsNextGuarded)
             {
                 return;
             }
