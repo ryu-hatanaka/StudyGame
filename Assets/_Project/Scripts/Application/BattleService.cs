@@ -102,29 +102,55 @@ namespace StudyRPG.Application
         }
 
         /// <summary>自分の回答に影響されないよう、全問分のライバルの回答を開始前に決めます。</summary>
-        private int[] DecideRivalChoices(List<QuestionData> questions, RivalStrength rivalStrength)
+        private ChoiceSet[] DecideRivalChoices(List<QuestionData> questions, RivalStrength rivalStrength)
         {
-            int[] choiceIndexes = new int[questions.Count];
+            ChoiceSet[] rivalChoices = new ChoiceSet[questions.Count];
             for (int i = 0; i < questions.Count; i++)
             {
                 QuestionData question = questions[i];
                 int correctPercentage = _balanceConfig.GetRivalCorrectPercentage(
                     rivalStrength,
                     question.difficulty);
-                choiceIndexes[i] =
-                    question.choices.Length == 1 || QuestionSelection.GetRandom(_randomSource, 100) < correctPercentage
-                        ? question.correctIndex
-                        : GetWrongChoice(question);
+                bool hasWrongAnswer = question.choices.Length > question.RequiredChoiceCount;
+                rivalChoices[i] =
+                    !hasWrongAnswer || QuestionSelection.GetRandom(_randomSource, 100) < correctPercentage
+                        ? question.GetCorrectChoices()
+                        : GetWrongChoices(question);
             }
 
-            return choiceIndexes;
+            return rivalChoices;
         }
 
-        /// <summary>正解を除いた選択肢から、同じ確率で1つ選びます。</summary>
-        private int GetWrongChoice(QuestionData question)
+        /// <summary>正解を除いた答えから、同じ確率で1つ選びます。「2つ選ぶ」問題では、選択肢の組が1つの答えです。</summary>
+        private ChoiceSet GetWrongChoices(QuestionData question)
         {
+            if (question.format == QuestionFormat.PickTwo)
+            {
+                return GetWrongPair(question);
+            }
+
             int choiceIndex = QuestionSelection.GetRandom(_randomSource, question.choices.Length - 1);
-            return choiceIndex >= question.correctIndex ? choiceIndex + 1 : choiceIndex;
+            return ChoiceSet.Of(choiceIndex >= question.correctIndex ? choiceIndex + 1 : choiceIndex);
+        }
+
+        /// <summary>正解の組を除いた2つの選択肢の組から、同じ確率で1つ選びます。</summary>
+        private ChoiceSet GetWrongPair(QuestionData question)
+        {
+            ChoiceSet correctChoices = question.GetCorrectChoices();
+            List<ChoiceSet> wrongPairs = new List<ChoiceSet>();
+            for (int first = 0; first < question.choices.Length; first++)
+            {
+                for (int second = first + 1; second < question.choices.Length; second++)
+                {
+                    ChoiceSet pair = ChoiceSet.Of(first, second);
+                    if (!pair.Equals(correctChoices))
+                    {
+                        wrongPairs.Add(pair);
+                    }
+                }
+            }
+
+            return wrongPairs[QuestionSelection.GetRandom(_randomSource, wrongPairs.Count)];
         }
 
         /// <summary>バランス設定で定めた最大出題数へ問題一覧を制限します。</summary>
@@ -136,15 +162,21 @@ namespace StudyRPG.Application
             }
         }
 
-        /// <summary>選択肢をセッションへ確定し、回答判定とHP更新結果を返します。</summary>
+        /// <summary>選択肢を1つだけ選んで回答します。</summary>
         public BattleAnswerResult Answer(BattleSession session, int choiceIndex)
+        {
+            return Answer(session, ChoiceSet.Of(choiceIndex));
+        }
+
+        /// <summary>選択肢をセッションへ確定し、回答判定とHP更新結果を返します。</summary>
+        public BattleAnswerResult Answer(BattleSession session, ChoiceSet selectedChoices)
         {
             if (session == null)
             {
                 throw new ArgumentNullException("session");
             }
 
-            return session.SubmitAnswer(choiceIndex);
+            return session.SubmitAnswer(selectedChoices);
         }
     }
 }

@@ -24,6 +24,7 @@ namespace StudyRPG.Presentation
 
         public static readonly Color BadgeGold = new Color32(255, 206, 84, 255);
         public static readonly Color ChoiceBadge = new Color32(128, 98, 200, 255);
+        public static readonly Color SelectedFace = new Color32(255, 236, 245, 255);
         public static readonly Color CorrectEdge = new Color32(62, 150, 92, 255);
         public static readonly Color CorrectFace = new Color32(227, 248, 232, 255);
         public static readonly Color CorrectText = new Color32(31, 107, 58, 255);

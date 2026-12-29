@@ -18,6 +18,7 @@ namespace StudyRPG.Presentation
         public const string GAME_TITLE = "Study RPG";
 
         private const float RANDOM_BACK_BUTTON_LEFT = 40f;
+        private const float PRACTICE_UNIT_LIST_HEIGHT = 1200f;
 
         private enum ScreenKind
         {
@@ -304,6 +305,9 @@ namespace StudyRPG.Presentation
             string selectedUnitId = isPractice ? "" : GameFlowRuntime.Flow.SelectedUnitId;
             if (isPractice)
             {
+                // ライバルの強さを出さない分だけ一覧を伸ばし、「全単元」を加えた行を1画面に収める。
+                RectTransform listArea = ui.Get<RectTransform>("UnitList");
+                listArea.sizeDelta = new Vector2(listArea.sizeDelta.x, PRACTICE_UNIT_LIST_HEIGHT);
                 rows[""] = ui.AddUnitRow(
                     list,
                     "この科目の全単元",

@@ -328,12 +328,7 @@ namespace StudyRPG.Presentation
                 }
                 else
                 {
-                    lines.Add(
-                        "・" + question.questionText +
-                        "\n正解: " + (question.correctIndex + 1) + ". " +
-                        question.choices[question.correctIndex] +
-                        "\n解説: " +
-                        question.explanation);
+                    lines.Add(QuestionText.GetReview(question));
                 }
             }
 

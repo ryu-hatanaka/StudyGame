@@ -54,7 +54,7 @@ namespace StudyRPG.Editor
         }
     }
 
-    public static class QuestionCsvParser
+    public static partial class QuestionCsvParser
     {
         public static QuestionCsvValidationResult Validate(string csvContent)
         {
@@ -79,7 +79,7 @@ namespace StudyRPG.Editor
             }
             catch (CsvParseException exception)
             {
-                string[] columns = QuestionCsvSchema.GetColumns();
+                string[] columns = QuestionCsvSchema.GetColumnsWithFormat();
                 string columnName = exception.ColumnIndex >= 0 && exception.ColumnIndex < columns.Length
                     ? columns[exception.ColumnIndex]
                     : "column " + (exception.ColumnIndex + 1).ToString(CultureInfo.InvariantCulture);
@@ -91,7 +91,13 @@ namespace StudyRPG.Editor
                 return new QuestionCsvValidationResult(questions, errors);
             }
 
-            string[] expectedColumns = QuestionCsvSchema.GetColumns();
+            // 12列だけの従来のCSVも読めるよう、列がそれより多いときだけ出題形式の列を求める。
+            int requiredColumnCount = QuestionCsvSchema.GetColumns().Length;
+            bool hasFormatColumns =
+                records.Count > 0 && records[0].Fields.Count > requiredColumnCount;
+            string[] expectedColumns = hasFormatColumns
+                ? QuestionCsvSchema.GetColumnsWithFormat()
+                : QuestionCsvSchema.GetColumns();
             int firstChoiceColumn = Array.IndexOf(expectedColumns, "choice1");
             int correctIndexColumn = Array.IndexOf(expectedColumns, "correctIndex");
             int explanationColumn = Array.IndexOf(expectedColumns, "explanation");
@@ -174,7 +180,8 @@ namespace StudyRPG.Editor
                     values[columnIndex] = columnIndex < record.Fields.Count
                         ? record.Fields[columnIndex]
                         : string.Empty;
-                    if (string.IsNullOrWhiteSpace(values[columnIndex]))
+                    if (columnIndex < requiredColumnCount &&
+                        string.IsNullOrWhiteSpace(values[columnIndex]))
                     {
                         errors.Add(new QuestionCsvValidationError(
                             record.LineNumber,
@@ -255,10 +262,21 @@ namespace StudyRPG.Editor
                         + " の整数で指定してください。"));
                 }
 
+                string[] choices = new string[QuestionCsvSchema.CHOICE_COUNT];
+                Array.Copy(values, firstChoiceColumn, choices, 0, choices.Length);
+                QuestionFormat format = QuestionFormat.Single;
+                int correctIndex2 = 0;
+                string[] statements = new string[0];
+                if (hasFormatColumns)
+                {
+                    FormatReader formatReader = new FormatReader(
+                        values, requiredColumnCount, record.LineNumber, questionId, errors);
+                    format = formatReader.Read(
+                        choices, correctIndex, out correctIndex2, out statements);
+                }
+
                 if (errors.Count == errorCountBeforeRecord)
                 {
-                    string[] choices = new string[QuestionCsvSchema.CHOICE_COUNT];
-                    Array.Copy(values, firstChoiceColumn, choices, 0, choices.Length);
                     questions.Add(new QuestionData
                     {
                         id = values[0],
@@ -268,7 +286,10 @@ namespace StudyRPG.Editor
                         choices = choices,
                         correctIndex = correctIndex,
                         explanation = values[explanationColumn],
-                        difficulty = difficulty
+                        difficulty = difficulty,
+                        format = format,
+                        correctIndex2 = correctIndex2,
+                        statements = statements
                     });
                 }
             }

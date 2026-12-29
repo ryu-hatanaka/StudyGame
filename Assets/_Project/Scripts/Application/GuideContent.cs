@@ -8,6 +8,7 @@ namespace StudyRPG.Application
     public static class GuideContent
     {
         public const string BATTLE_SECTION = "対戦";
+        public const string FORMAT_SECTION = "問題の形式";
         public const string OTHER_PLAY_SECTION = "ほかの遊び方";
         public const string RECORD_SECTION = "記録と設定";
 
@@ -125,7 +126,33 @@ namespace StudyRPG.Application
             };
         }
 
-        /// <summary>「あそび方」のうち、対戦の説明だけを作ります。</summary>
+        /// <summary>「2つ選ぶ」問題が初めて出たときの案内を作ります。</summary>
+        public static IReadOnlyList<GuidePage> CreatePickTwoPages()
+        {
+            return new[]
+            {
+                new GuidePage(
+                    "2つ選ぶ問題",
+                    "正しいものを2つ選び、「回答する」を押します。" +
+                    "選んだ答えをもう一度押すと、取り消せます。" +
+                    "2つとも合うと正解です。")
+            };
+        }
+
+        /// <summary>「○×の組み合わせ」問題が初めて出たときの案内を作ります。</summary>
+        public static IReadOnlyList<GuidePage> CreateTrueFalsePages()
+        {
+            return new[]
+            {
+                new GuidePage(
+                    "○×の組み合わせ",
+                    "AからDの文が正しければ○、間違いなら×です。" +
+                    "文が3つのときは、AからCです。" +
+                    "全部の○×が合う組み合わせを、1つ選びます。")
+            };
+        }
+
+        /// <summary>「あそび方」のうち、対戦と問題の形式の説明を作ります。</summary>
         public static IReadOnlyList<HelpTopic> CreateBattleTopics(BattleBalanceConfig config)
         {
             return new[]
@@ -187,7 +214,20 @@ namespace StudyRPG.Application
                     "・やさしい: 約" + GetRivalPercentage(config, RivalStrength.Easy) + "%\n" +
                     "・ふつう: 約" + GetRivalPercentage(config, RivalStrength.Normal) + "%\n" +
                     "・つよい: 約" + GetRivalPercentage(config, RivalStrength.Hard) + "%\n" +
-                    "難しい問題では、ライバルも間違えやすくなります。")
+                    "難しい問題では、ライバルも間違えやすくなります。"),
+                new HelpTopic(
+                    FORMAT_SECTION,
+                    "2つ選ぶ問題",
+                    "「2つ選ぶ」と出た問題では、正しいものを2つ選びます。" +
+                    "選んだ答えをもう一度押すと、取り消せます。" +
+                    "2つ選んで「回答する」を押すと決まります。\n" +
+                    "2つとも合うと正解です。1つだけ合っても、不正解になります。"),
+                new HelpTopic(
+                    FORMAT_SECTION,
+                    "○×の組み合わせ",
+                    "AからC、またはAからDの文が、それぞれ正しければ○、間違いなら×です。" +
+                    "全部の○×が合う組み合わせを、1つ選びます。\n" +
+                    "答えた後は、それぞれの文の横に、正しい○×が出ます。")
             };
         }
 

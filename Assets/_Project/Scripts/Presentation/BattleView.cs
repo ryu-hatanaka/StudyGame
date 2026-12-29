@@ -15,7 +15,7 @@ namespace StudyRPG.Presentation
         private readonly TextMeshProUGUI _progressText;
         private readonly TextMeshProUGUI _playerHpText;
         private readonly TextMeshProUGUI _enemyHpText;
-        private readonly TextMeshProUGUI _questionText;
+        private readonly QuestionPanel _questionPanel;
         private readonly TextMeshProUGUI _feedbackText;
         private readonly TextMeshProUGUI _explanationText;
         private readonly Button _backButton;
@@ -25,8 +25,6 @@ namespace StudyRPG.Presentation
         private readonly Button _abortNoButton;
         private readonly Image _abortPanel;
         private readonly TextMeshProUGUI[] _confirmLabels;
-        private readonly Button[] _choiceButtons;
-        private readonly UiChoiceButton[] _choiceViews;
         private readonly UiGauge _playerHpGauge;
         private readonly UiGauge _enemyHpGauge;
         private readonly int _playerMaxHp;
@@ -47,7 +45,7 @@ namespace StudyRPG.Presentation
             TextMeshProUGUI progressText,
             TextMeshProUGUI playerHpText,
             TextMeshProUGUI enemyHpText,
-            TextMeshProUGUI questionText,
+            QuestionPanel questionPanel,
             TextMeshProUGUI feedbackText,
             TextMeshProUGUI explanationText,
             Button backButton,
@@ -57,8 +55,6 @@ namespace StudyRPG.Presentation
             Button abortNoButton,
             Image abortPanel,
             TextMeshProUGUI[] confirmLabels,
-            Button[] choiceButtons,
-            UiChoiceButton[] choiceViews,
             UiGauge playerHpGauge,
             UiGauge enemyHpGauge,
             int playerMaxHp,
@@ -75,7 +71,7 @@ namespace StudyRPG.Presentation
             _progressText = progressText;
             _playerHpText = playerHpText;
             _enemyHpText = enemyHpText;
-            _questionText = questionText;
+            _questionPanel = questionPanel;
             _feedbackText = feedbackText;
             _explanationText = explanationText;
             _backButton = backButton;
@@ -85,8 +81,6 @@ namespace StudyRPG.Presentation
             _abortNoButton = abortNoButton;
             _abortPanel = abortPanel;
             _confirmLabels = confirmLabels;
-            _choiceButtons = choiceButtons;
-            _choiceViews = choiceViews;
             _playerHpGauge = playerHpGauge;
             _enemyHpGauge = enemyHpGauge;
             _playerMaxHp = playerMaxHp;
@@ -109,6 +103,7 @@ namespace StudyRPG.Presentation
             Action onNext,
             Action onFinish,
             Action<int> onChoiceSelected,
+            Action onAnswerConfirmed,
             Action<BattleTactic> onTacticSelected,
             string abortConfirmLabel,
             Action onAbortConfirmed,
@@ -128,7 +123,6 @@ namespace StudyRPG.Presentation
             TextMeshProUGUI playerHpText = ui.AddLabel("BattlePlayerHp", "あなた HP 100");
             TextMeshProUGUI enemyHpText = ui.AddLabel("BattleEnemyHp", "ライバル HP 100");
             ui.AddPanel("QuestionCard");
-            TextMeshProUGUI questionText = ui.AddScrollableLabel("Problem", "");
 
             GameObject stage = ui.Get<RectTransform>("BattleStage").gameObject;
             UiBattleTactics tactics = ui.Get<UiBattleTactics>("BattleStage");
@@ -138,24 +132,6 @@ namespace StudyRPG.Presentation
             TextMeshProUGUI feedbackText = ui.AddLabel("BattleFeedback", "");
             TextMeshProUGUI damageText = ui.AddLabel("BattleDamageDetail", "");
             TextMeshProUGUI explanationText = ui.AddScrollableLabel("Explanation", "");
-
-            Button[] choiceButtons = new Button[QuestionCsvSchema.CHOICE_COUNT];
-            UiChoiceButton[] choiceViews = new UiChoiceButton[choiceButtons.Length];
-            for (int index = 0; index < choiceButtons.Length; index++)
-            {
-                int choiceIndex = index;
-                choiceButtons[index] = ui.AddButton(
-                    "BattleChoice" + index,
-                    "",
-                    delegate
-                    {
-                        if (choiceButtons[choiceIndex].interactable)
-                        {
-                            onChoiceSelected(choiceIndex);
-                        }
-                    });
-                choiceViews[index] = ui.Get<UiChoiceButton>("BattleChoice" + index);
-            }
 
             Button nextButton = ui.AddButton("BattleNextButton", "次の問題へ", onNext);
             nextButton.gameObject.SetActive(false);
@@ -167,6 +143,10 @@ namespace StudyRPG.Presentation
             finishButton.gameObject.SetActive(false);
 
             Button backButton = ui.AddButton("BattleBackButton", "バトルを中断", onBack);
+            QuestionPanel questionPanel = new QuestionPanel(
+                ui,
+                onChoiceSelected,
+                onAnswerConfirmed);
 
             Image abortPanel = ui.AddPanel("AbortConfirmationCard");
             abortPanel.raycastTarget = true;
@@ -204,7 +184,7 @@ namespace StudyRPG.Presentation
                 progressText,
                 playerHpText,
                 enemyHpText,
-                questionText,
+                questionPanel,
                 feedbackText,
                 explanationText,
                 backButton,
@@ -214,8 +194,6 @@ namespace StudyRPG.Presentation
                 abortNoButton,
                 abortPanel,
                 confirmLabels,
-                choiceButtons,
-                choiceViews,
                 playerHpGauge,
                 enemyHpGauge,
                 playerMaxHp,
@@ -243,9 +221,7 @@ namespace StudyRPG.Presentation
             switch (target)
             {
                 case GuideTarget.Choices:
-                    return Array.ConvertAll(
-                        _choiceButtons,
-                        delegate(Button button) { return (RectTransform)button.transform; });
+                    return _questionPanel.GetChoiceTransforms();
                 case GuideTarget.Hp:
                     return new[] { _ui.Get<RectTransform>("BattleHeaderCard") };
                 case GuideTarget.PlayerState:
@@ -261,10 +237,27 @@ namespace StudyRPG.Presentation
             }
         }
 
+        /// <summary>「2つ選ぶ」問題で、今選んでいる選択肢を取得します。</summary>
+        public ChoiceSet SelectedChoices
+        {
+            get { return _questionPanel.SelectedChoices; }
+        }
+
+        /// <summary>回答した直後で、まだ次へ進めない間だけtrueです。</summary>
+        public bool IsNextGuarded
+        {
+            get { return _questionPanel.IsNextGuarded; }
+        }
+
+        /// <summary>「2つ選ぶ」問題の選択を切り替えます。</summary>
+        public void ToggleChoice(int choiceIndex)
+        {
+            _questionPanel.ToggleChoice(choiceIndex);
+        }
+
         /// <summary>現在の問題文、進行状況、選択肢を表示します。</summary>
         public void ShowQuestion(
-            string questionText,
-            string[] choices,
+            QuestionData question,
             int questionNumber,
             int questionCount,
             int playerHp,
@@ -274,20 +267,12 @@ namespace StudyRPG.Presentation
             ShowHp(playerHp, enemyHp);
             SetFeedbackVisible(false);
             _rivalThinking.Restart();
-            _questionText.text = questionText;
+            _questionPanel.Show(question);
             _feedbackText.text = "";
             _explanationText.text = "";
             _nextButton.gameObject.SetActive(false);
             _finishButton.gameObject.SetActive(false);
             _backButton.gameObject.SetActive(true);
-
-            for (int index = 0; index < _choiceButtons.Length; index++)
-            {
-                string choiceText = index < choices.Length ? choices[index] : "";
-                _choiceViews[index].ShowChoice(choiceText);
-                _choiceButtons[index].gameObject.SetActive(index < choices.Length);
-                _choiceButtons[index].interactable = true;
-            }
         }
 
         /// <summary>問題ごとに変わる見出しを表示します。</summary>
@@ -305,17 +290,14 @@ namespace StudyRPG.Presentation
         /// <summary>回答確定後は全選択肢を無効化し、ライバルの答え、ダメージの内訳、解説、誤答時は正解の選択肢も表示します。</summary>
         public void ShowAnswerFeedback(
             BattleAnswerResult answer,
-            string[] choices,
-            int correctIndex,
-            int selectedIndex,
-            string explanation)
+            QuestionData question,
+            ChoiceSet selectedChoices)
         {
             bool isCorrect = answer.IsCorrect;
-            SetChoicesInteractable(false);
             _backButton.gameObject.SetActive(false);
             ShowHp(answer.PlayerHp, answer.EnemyHp);
-            ShowChoiceResults(correctIndex, selectedIndex);
-            _choiceViews[answer.RivalChoiceIndex].ShowRivalAnswer();
+            _questionPanel.ShowResult(selectedChoices);
+            _questionPanel.ShowRivalChoices(answer.RivalChoices);
             SetFeedbackVisible(true);
             _feedbackFace.color = isCorrect ? UiPalette.CorrectFace : UiPalette.WrongFace;
             _feedbackText.text = GetFeedbackTitle(isCorrect, answer.IsRivalCorrect);
@@ -325,8 +307,8 @@ namespace StudyRPG.Presentation
                 : new Color(0.68f, 0.17f, 0.2f);
             string correctAnswer = isCorrect
                 ? ""
-                : "正解: " + (correctIndex + 1) + ". " + choices[correctIndex] + "\n";
-            _explanationText.text = correctAnswer + "解説: " + explanation;
+                : QuestionText.GetCorrectAnswer(question) + "\n";
+            _explanationText.text = correctAnswer + "解説: " + question.explanation;
             _nextButton.gameObject.SetActive(true);
         }
 
@@ -403,26 +385,6 @@ namespace StudyRPG.Presentation
             _enemyHpGauge.AnimateValue(enemyHp, _enemyMaxHp);
         }
 
-        /// <summary>正解、誤って選んだ答え、それ以外を選択肢ごとに見分けられるようにします。</summary>
-        private void ShowChoiceResults(int correctIndex, int selectedIndex)
-        {
-            for (int index = 0; index < _choiceViews.Length; index++)
-            {
-                if (index == correctIndex)
-                {
-                    _choiceViews[index].ShowCorrect();
-                }
-                else if (index == selectedIndex)
-                {
-                    _choiceViews[index].ShowWrong();
-                }
-                else
-                {
-                    _choiceViews[index].ShowDimmed();
-                }
-            }
-        }
-
         /// <summary>回答前はマスコット、回答後は解説カードを同じ場所に表示します。</summary>
         private void SetFeedbackVisible(bool isVisible)
         {
@@ -435,7 +397,7 @@ namespace StudyRPG.Presentation
         /// <summary>最後の回答では次問ボタンを隠して終了ボタンへ切り替え、勝敗とダメージの内訳を表示します。</summary>
         public void ShowBattleFinished(BattleResult result)
         {
-            SetChoicesInteractable(false);
+            _questionPanel.SetInteractable(false);
             _backButton.gameObject.SetActive(false);
             _nextButton.gameObject.SetActive(false);
             _finishButton.gameObject.SetActive(true);
@@ -458,7 +420,7 @@ namespace StudyRPG.Presentation
         {
             _nextButtonWasVisible = _nextButton.gameObject.activeSelf;
             _finishButtonWasVisible = _finishButton.gameObject.activeSelf;
-            SetChoicesInteractable(false);
+            _questionPanel.SetInteractable(false);
             _backButton.gameObject.SetActive(false);
             _nextButton.gameObject.SetActive(false);
             _finishButton.gameObject.SetActive(false);
@@ -484,18 +446,7 @@ namespace StudyRPG.Presentation
             _abortPanel.gameObject.SetActive(false);
             _nextButton.gameObject.SetActive(_nextButtonWasVisible);
             _finishButton.gameObject.SetActive(_finishButtonWasVisible);
-            SetChoicesInteractable(choicesShouldBeInteractable);
-        }
-
-        private void SetChoicesInteractable(bool isInteractable)
-        {
-            for (int index = 0; index < _choiceButtons.Length; index++)
-            {
-                if (_choiceButtons[index].gameObject.activeSelf)
-                {
-                    _choiceButtons[index].interactable = isInteractable;
-                }
-            }
+            _questionPanel.SetInteractable(choicesShouldBeInteractable);
         }
     }
 }
