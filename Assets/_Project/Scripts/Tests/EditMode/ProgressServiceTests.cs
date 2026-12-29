@@ -47,6 +47,26 @@ namespace StudyRPG.Tests.EditMode
             Assert.That(saveData.clearedUnits, Is.Empty);
         }
 
+        /// <summary>ランダム出題の勝利がEXP、履歴、科目別の習熟度へ反映され、単元クリアにはならないことを確認します。</summary>
+        [Test]
+        public void Apply_RandomVictory_UpdatesProgressWithoutClearingUnit()
+        {
+            SaveData saveData = SaveData.CreateForNewUser();
+            BattleResult result = CreateBattleResult(true);
+            result.battleMode = BattleMode.Random;
+
+            ProgressApplyResult applied = new ProgressService().Apply(
+                saveData,
+                result,
+                new DateTime(2026, 12, 29, 0, 0, 0, DateTimeKind.Utc));
+
+            Assert.That(applied.GainedExp, Is.EqualTo(50));
+            Assert.That(saveData.questionHistories.Length, Is.EqualTo(2));
+            Assert.That(saveData.questionHistories[1].incorrectCount, Is.EqualTo(1));
+            Assert.That(saveData.subjectProgress[0].answeredCount, Is.EqualTo(2));
+            Assert.That(saveData.clearedUnits, Is.Empty);
+        }
+
         /// <summary>通常戦の勝利だけクリア済み単元へ記録します。</summary>
         [Test]
         /// <summary>通常戦勝利だけクリアバッジが付き、復習戦では付かないことを検証します。</summary>

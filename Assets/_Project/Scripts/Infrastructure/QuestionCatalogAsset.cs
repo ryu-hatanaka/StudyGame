@@ -87,6 +87,23 @@ namespace StudyRPG.Infrastructure
                 });
         }
 
+        /// <summary>単元IDに対応する表示名を返します。単元マスタに無い場合は単元IDをそのまま返します。</summary>
+        public string GetUnitDisplayName(string unitId)
+        {
+            for (int i = 0; i < Units.Count; i++)
+            {
+                UnitDefinition unit = Units[i];
+                if (unit != null &&
+                    string.Equals(unit.id, unitId, StringComparison.Ordinal) &&
+                    !string.IsNullOrWhiteSpace(unit.displayName))
+                {
+                    return unit.displayName;
+                }
+            }
+
+            return unitId;
+        }
+
         /// <summary>指定科目に属する単元をマスタの並び順で返します。</summary>
         public IReadOnlyList<UnitDefinition> GetUnitsBySubject(string subjectId)
         {

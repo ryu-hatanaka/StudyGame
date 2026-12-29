@@ -12,6 +12,11 @@ public static class FontAssetBuilder
 {
     private const string SOURCE_FONT_PATH = "Assets/_Project/Fonts/NotoSansJP-VF.ttf";
     private const string FONT_ASSET_PATH = "Assets/_Project/Fonts/NotoSansJP TMP.asset";
+    private const string REGULAR_SOURCE_FONT_PATH = "Assets/_Project/Fonts/NotoSansJP-Regular.ttf";
+    private const string REGULAR_FONT_ASSET_PATH = "Assets/_Project/Fonts/NotoSansJP-Regular TMP.asset";
+    private const int REGULAR_SAMPLING_POINT_SIZE = 90;
+    private const int REGULAR_ATLAS_PADDING = 9;
+    private const int REGULAR_ATLAS_SIZE = 2048;
 
     [MenuItem("Tools/Fonts/Build Noto Sans JP Font Asset")]
     /// <summary>
@@ -65,6 +70,62 @@ public static class FontAssetBuilder
         AssetDatabase.Refresh();
 
         Debug.Log($"Built {FONT_ASSET_PATH}. Missing characters: {missingCharacters.Length}");
+    }
+
+    /// <summary>
+    /// 普通の太さ(Regular)の動的なTMP Font Assetを、文字を登録しない空の状態で生成する。
+    /// </summary>
+    /// <remarks>
+    /// 文字は実行時に必要な分だけ追加される。空のまま保存し、Clear Dynamic Data On Buildを
+    /// 有効にすることで、Editor終了時やビルド時の消去後も保存内容が変わらないようにする。
+    /// </remarks>
+    [MenuItem("Tools/Fonts/Build Noto Sans JP Regular Font Asset")]
+    public static void BuildRegular()
+    {
+        EnsureTMPSettings();
+
+        // 既存アセットを作り直すとBootstrapシーンの参照が切れるため、生成済みなら何もしない。
+        if (AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(REGULAR_FONT_ASSET_PATH) != null)
+        {
+            Debug.LogWarning($"{REGULAR_FONT_ASSET_PATH} already exists.");
+            return;
+        }
+
+        Font sourceFont = AssetDatabase.LoadAssetAtPath<Font>(REGULAR_SOURCE_FONT_PATH);
+        if (sourceFont == null)
+        {
+            Debug.LogError($"Noto Sans JP Regular source font was not found at {REGULAR_SOURCE_FONT_PATH}");
+            return;
+        }
+
+        TMP_FontAsset fontAsset = TMP_FontAsset.CreateFontAsset(
+            sourceFont,
+            REGULAR_SAMPLING_POINT_SIZE,
+            REGULAR_ATLAS_PADDING,
+            GlyphRenderMode.SDFAA,
+            REGULAR_ATLAS_SIZE,
+            REGULAR_ATLAS_SIZE,
+            AtlasPopulationMode.Dynamic,
+            true);
+        if (fontAsset == null)
+        {
+            Debug.LogError("Failed to create the Noto Sans JP Regular TMP Font Asset.");
+            return;
+        }
+
+        AssetDatabase.CreateAsset(fontAsset, REGULAR_FONT_ASSET_PATH);
+        fontAsset.atlasTextures[0].name = fontAsset.name + " Atlas";
+        fontAsset.material.name = fontAsset.name + " Material";
+        AssetDatabase.AddObjectToAsset(fontAsset.atlasTextures[0], fontAsset);
+        AssetDatabase.AddObjectToAsset(fontAsset.material, fontAsset);
+
+        SerializedObject serializedFontAsset = new SerializedObject(fontAsset);
+        serializedFontAsset.FindProperty("m_ClearDynamicDataOnBuild").boolValue = true;
+        serializedFontAsset.ApplyModifiedPropertiesWithoutUndo();
+
+        EditorUtility.SetDirty(fontAsset);
+        AssetDatabase.SaveAssets();
+        Debug.Log($"Built {REGULAR_FONT_ASSET_PATH}.");
     }
 
     /// <summary>

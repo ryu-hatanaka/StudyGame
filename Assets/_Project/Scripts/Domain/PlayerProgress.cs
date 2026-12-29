@@ -26,4 +26,12 @@ namespace StudyRPG.Domain
         public string unitId;
         public string clearedAtUtc;
     }
+
+    /// <summary>獲得したバッジと、その獲得時刻を保持します。</summary>
+    [Serializable]
+    public sealed class EarnedBadge
+    {
+        public string badgeId;
+        public string earnedAtUtc;
+    }
 }

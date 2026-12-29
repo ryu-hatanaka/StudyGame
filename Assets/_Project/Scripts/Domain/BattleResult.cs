@@ -8,10 +8,13 @@ namespace StudyRPG.Domain
     {
         public string resultId;
         public bool isVictory;
+        public bool isDraw;
         public int correctCount;
+        public int rivalCorrectCount;
         public string subjectId;
         public string unitId;
         public BattleMode battleMode;
+        public RivalStrength rivalStrength;
         public SubjectAnswerSummary[] subjectAnswerSummaries;
         public string[] answeredQuestionIds;
         public string[] correctQuestionIds;

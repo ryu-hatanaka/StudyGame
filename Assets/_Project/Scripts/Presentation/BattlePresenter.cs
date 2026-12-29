@@ -4,6 +4,7 @@ using StudyRPG.Application;
 using StudyRPG.Domain;
 using StudyRPG.Infrastructure;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace StudyRPG.Presentation
 {
@@ -14,6 +15,7 @@ namespace StudyRPG.Presentation
         public const string RESULT_SCENE_NAME = "Result";
 
         [SerializeField] private Sprite _battleBackground;
+        [SerializeField] private ScreenUiPrefab _screenPrefab;
 
         private BattleService _battleService;
         private BattleSession _battleSession;
@@ -32,6 +34,14 @@ namespace StudyRPG.Presentation
             }
 
             BattleMode battleMode = GameFlowRuntime.CurrentBattleMode;
+            if (battleMode == BattleMode.Practice)
+            {
+                enabled = false;
+                gameObject.AddComponent<PracticePresenter>()
+                    .Initialize(_battleBackground, _screenPrefab);
+                return;
+            }
+
             string unitId = GameFlowRuntime.Flow.SelectedUnitId;
             IReadOnlyList<QuestionData> questions;
             if (battleMode == BattleMode.Review)
@@ -40,6 +50,13 @@ namespace StudyRPG.Presentation
                     GameFlowRuntime.Catalog.Questions,
                     GameFlowRuntime.SaveData.questionHistories);
                 unitId = "復習戦";
+            }
+            else if (battleMode == BattleMode.Random)
+            {
+                string randomSubjectId = GameFlowRuntime.RandomSubjectId;
+                questions = randomSubjectId == null
+                    ? GameFlowRuntime.Catalog.Questions
+                    : GameFlowRuntime.Catalog.GetBySubject(randomSubjectId);
             }
             else
             {
@@ -50,34 +67,66 @@ namespace StudyRPG.Presentation
 
             if (questions.Count == 0)
             {
-                SceneNavigator.Load(
-                    battleMode == BattleMode.Review
-                        ? GameFlowScreenPresenter.HOME_SCENE_NAME
-                        : UNIT_SELECT_SCENE_NAME);
+                SceneNavigator.Load(GetReturnSceneName(battleMode));
                 return;
             }
 
             _battleService = new BattleService();
-            _battleSession = _battleService.CreateSession(questions, battleMode);
+            _battleSession = _battleService.CreateSession(
+                questions,
+                battleMode,
+                GameFlowRuntime.CurrentRivalStrength);
             GameFlowRuntime.SetBattle(_battleSession);
 
             _battleView = BattleView.Create(
-                battleMode == BattleMode.Review ? "復習戦" : unitId + " バトル",
+                GetBattleTitle(battleMode, unitId),
                 _battleBackground,
+                _screenPrefab,
                 ShowAbortConfirmation,
                 AdvanceToNextQuestion,
                 ShowBattleFinish,
                 OnChoiceSelected,
+                OnTacticSelected,
+                battleMode == BattleMode.Normal
+                    ? "中断して単元選択へ"
+                    : "中断してホームへ",
                 AbortBattle,
-                HideAbortConfirmation);
+                HideAbortConfirmation,
+                _battleSession.PlayerHp,
+                _battleSession.EnemyHp);
 
             ShowCurrentQuestion();
+        }
+
+        /// <summary>モードに合う見出しを返します。ランダム出題では問題ごとに科目名を付けて表示し直します。</summary>
+        private static string GetBattleTitle(BattleMode battleMode, string unitId)
+        {
+            switch (battleMode)
+            {
+                case BattleMode.Review:
+                    return "復習戦";
+                case BattleMode.Random:
+                    return "ランダム";
+                default:
+                    return GameFlowRuntime.Catalog.GetUnitDisplayName(unitId) + " バトル";
+            }
+        }
+
+        /// <summary>通常戦は単元選択、復習戦とランダム出題はホームを戻り先として返します。</summary>
+        private static string GetReturnSceneName(BattleMode battleMode)
+        {
+            return battleMode == BattleMode.Normal
+                ? UNIT_SELECT_SCENE_NAME
+                : GameFlowScreenPresenter.HOME_SCENE_NAME;
         }
 
         /// <summary>システムの戻る操作でも中断確認を表示します。</summary>
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) && !_isFinishHandled)
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null &&
+                keyboard.escapeKey.wasPressedThisFrame &&
+                !_isFinishHandled)
             {
                 if (_isAbortConfirmationVisible)
                 {
@@ -108,6 +157,27 @@ namespace StudyRPG.Presentation
                 _battleSession.Questions.Count,
                 _battleSession.PlayerHp,
                 _battleSession.EnemyHp);
+            _battleView.ShowTactics(_battleSession);
+
+            SubjectDefinition subject;
+            if (GameFlowRuntime.CurrentBattleMode == BattleMode.Random &&
+                SubjectDefinition.TryGetById(question.subjectId, out subject))
+            {
+                _battleView.ShowTitle("ランダム：" + subject.DisplayName);
+            }
+        }
+
+        /// <summary>回答前に作戦を選びます。選択中の作戦をもう一度押すと取り消します。</summary>
+        public void OnTacticSelected(BattleTactic tactic)
+        {
+            if (_isAnswerLocked || _isAbortConfirmationVisible)
+            {
+                return;
+            }
+
+            _battleSession.SelectTactic(
+                _battleSession.Tactic == tactic ? BattleTactic.None : tactic);
+            _battleView.ShowTactics(_battleSession);
         }
 
         /// <summary>選択肢をBattleServiceへ渡し、二重回答を画面とセッションの両方で防止します。</summary>
@@ -129,21 +199,17 @@ namespace StudyRPG.Presentation
             QuestionData currentQuestion = _battleSession.Questions[
                 _battleSession.CurrentQuestionIndex];
             _battleView.ShowAnswerFeedback(
-                answer.IsCorrect,
-                currentQuestion.explanation,
-                answer.PlayerHp,
-                answer.EnemyHp);
+                answer,
+                currentQuestion.choices,
+                currentQuestion.correctIndex,
+                choiceIndex,
+                currentQuestion.explanation);
 
             if (_battleSession.IsFinished)
             {
                 BattleResult result = _battleSession.Result;
-                if (result != null)
-                {
-                    GameFlowRuntime.SetPendingBattleResult(result);
-                }
-                _battleView.ShowBattleFinished(
-                    result != null && result.isVictory,
-                    result == null ? 0 : result.correctCount);
+                GameFlowRuntime.SetPendingBattleResult(result);
+                _battleView.ShowBattleFinished(result);
             }
 
             RecordAcceptedAnswerStudyDay();
@@ -202,10 +268,10 @@ namespace StudyRPG.Presentation
                 !_isAnswerLocked);
         }
 
-        /// <summary>中断を確定して単元選択へ戻します。</summary>
+        /// <summary>中断を確定し、モードに合う戻り先を開きます。</summary>
         private void AbortBattle()
         {
-            SceneNavigator.Load(UNIT_SELECT_SCENE_NAME);
+            SceneNavigator.Load(GetReturnSceneName(GameFlowRuntime.CurrentBattleMode));
         }
 
         /// <summary>戦闘終了結果を保持し、重複遷移が起きないように一度だけ処理します。</summary>

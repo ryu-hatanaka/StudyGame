@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ddf81b5b2f4475e9ae21c5a7d1b2c60, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  _screenPrefab: {fileID: 5903994701143166569, guid: 64bf6b0e384abc746a498acda2d88178, type: 3}
   _battleBackground: {fileID: -2700773983994791070, guid: 184139f409c59de4b9367aac88bac3a3, type: 3}
 --- !u!1 &200000
 GameObject:

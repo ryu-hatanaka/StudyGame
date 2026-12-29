@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41c8223d83b94a3298e3f40b5cc0b003, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  _screenPrefab: {fileID: 3910363897819731535, guid: 329c3c0d65d4f0c439c08d869c6497a8, type: 3}
   _screenKind: 2
   _homeBackground: {fileID: 0}
   _subjectSelectBackground: {fileID: 0}

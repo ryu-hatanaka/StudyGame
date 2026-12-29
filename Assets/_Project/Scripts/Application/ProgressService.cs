@@ -7,6 +7,8 @@ namespace StudyRPG.Application
     /// <summary>戦闘結果を進捗へ一度だけ反映し、科目別習熟度を集計します。</summary>
     public sealed class ProgressService
     {
+        public const int PRACTICE_CORRECT_EXP = 5;
+
         /// <summary>未適用の戦闘結果だけを保存データへ反映します。</summary>
         public ProgressApplyResult Apply(
             SaveData saveData,
@@ -70,6 +72,42 @@ namespace StudyRPG.Application
             return ProgressApplyResult.Applied(
                 levelResult,
                 gainedExp);
+        }
+
+        /// <summary>練習の1問分を、問題の履歴、科目の集計、EXPへ反映します。単元クリアにはしません。</summary>
+        public LevelProgressionResult ApplyPracticeAnswer(
+            SaveData saveData,
+            QuestionData question,
+            bool isCorrect,
+            DateTime utcNow)
+        {
+            if (saveData == null)
+            {
+                throw new ArgumentNullException(nameof(saveData));
+            }
+
+            if (question == null)
+            {
+                throw new ArgumentNullException(nameof(question));
+            }
+
+            string[] answeredIds = { question.id };
+            UpdateQuestionHistories(
+                saveData,
+                new BattleResult
+                {
+                    answeredQuestionIds = answeredIds,
+                    correctQuestionIds = isCorrect ? answeredIds : Array.Empty<string>()
+                },
+                utcNow);
+            if (!string.IsNullOrWhiteSpace(question.subjectId))
+            {
+                AddSubjectAnswerProgress(saveData, question.subjectId, 1, isCorrect ? 1 : 0);
+            }
+
+            return LevelProgression.Apply(
+                saveData.player,
+                isCorrect ? PRACTICE_CORRECT_EXP : 0);
         }
 
         /// <summary>科目別の累積回答数から正答率を整数パーセントで返します。</summary>

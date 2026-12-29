@@ -12,12 +12,19 @@ namespace StudyRPG.Presentation
     /// <summary>Catalogとセーブを初期化し、成功時にホームへ進みます。</summary>
     public sealed class AppBootstrapper : MonoBehaviour
     {
+        private const string LOADING_MESSAGE = "準備しています…";
+        private const string SAVE_LOAD_FAILURE_MESSAGE =
+            "セーブデータを読み込めませんでした。\n「再試行」を押して、\nもう一度お試しください。";
+        private const string STARTUP_FAILURE_MESSAGE =
+            "ゲームの準備ができませんでした。\n「再試行」を押して、\nもう一度お試しください。";
+
         [SerializeField] private QuestionCatalogAsset _questionCatalog;
         [SerializeField] private TMP_FontAsset _japaneseFont;
         [SerializeField] private Font _japaneseSourceFont;
         [SerializeField] private Sprite _bootstrapBackground;
         [SerializeField] private Sprite _bootstrapHero;
         [SerializeField] private Sprite _bootstrapRainbow;
+        [SerializeField] private ScreenUiPrefab _screenPrefab;
 
         private TextMeshProUGUI _statusText;
         private Button _retryButton;
@@ -28,43 +35,36 @@ namespace StudyRPG.Presentation
         private void Start()
         {
             _resolvedJapaneseFont = ResolveJapaneseFont();
-            ScreenUiBuilder ui = ScreenUiBuilder.Create("BootstrapCanvas", _resolvedJapaneseFont);
-            ui.SetBackgroundSprite(
-                RequireSprite(_bootstrapBackground, "起動画面背景"),
-                new Color(0.82f, 0.9f, 0.96f, 1f));
-            ui.AddPanel("BootstrapCard", 0.46f, 960f, 900f, Color.white);
+            ScreenUiBuilder ui = ScreenUiBuilder.Create(
+                "BootstrapCanvas",
+                _resolvedJapaneseFont,
+                _screenPrefab);
+            ui.SetBackgroundSprite("back_ground_b.png", _bootstrapBackground);
+            ui.AddPanel("BootstrapCard");
             ui.AddImage(
                 "BootstrapHero",
-                RequireSprite(_bootstrapHero, "起動画面の主役イラスト"),
-                0.5f,
-                0.86f,
-                new Vector2(180f, 180f));
+                "mascot_study.png",
+                _bootstrapHero);
             ui.AddImage(
                 "BootstrapRainbow",
-                RequireSprite(_bootstrapRainbow, "起動画面の虹"),
-                0.82f,
-                0.86f,
-                new Vector2(150f, 105f));
-            ui.AddLabel("Study RPG", 0.7f, 100f, 64);
-            _statusText = ui.AddLabel("初期化しています…", 0.52f, 220f, 40);
-            _retryButton = ui.AddButton("再試行", 0.34f, 132f, RetryInitialization);
-            _quitButton = ui.AddButton("終了", 0.23f, 132f, UnityEngine.Application.Quit);
+                "decoration_cloud.png",
+                _bootstrapRainbow);
+            ui.AddLabel("BootstrapTitle", GameFlowScreenPresenter.GAME_TITLE);
+            _statusText = ui.AddLabel(
+                "BootstrapStatus",
+                LOADING_MESSAGE);
+            _retryButton = ui.AddButton(
+                "BootstrapRetryButton",
+                "再試行",
+                RetryInitialization);
+            _quitButton = ui.AddButton(
+                "BootstrapQuitButton",
+                "終了",
+                UnityEngine.Application.Quit);
             _retryButton.gameObject.SetActive(false);
             _quitButton.gameObject.SetActive(false);
 
             TryInitialize();
-        }
-
-        /// <summary>Bootstrapシーンに割り当てた必須イラストを検証します。</summary>
-        private static Sprite RequireSprite(Sprite sprite, string assetName)
-        {
-            if (sprite == null)
-            {
-                throw new InvalidOperationException(
-                    assetName + "のSprite参照が設定されていません。");
-            }
-
-            return sprite;
         }
 
         /// <summary>初期化を再実行し、失敗時は原因と回復操作を表示します。</summary>
@@ -72,7 +72,7 @@ namespace StudyRPG.Presentation
         {
             _retryButton.gameObject.SetActive(false);
             _quitButton.gameObject.SetActive(false);
-            _statusText.text = "初期化しています…";
+            _statusText.text = LOADING_MESSAGE;
             TryInitialize();
         }
 
@@ -92,29 +92,56 @@ namespace StudyRPG.Presentation
                 }
 
                 SaveData saveData = new SaveRepository().Load();
+                int newBadgeCount = AwardBadgesFromProgress(saveData);
                 GameFlowRuntime.Initialize(_questionCatalog, saveData, _resolvedJapaneseFont);
+                if (newBadgeCount > 0)
+                {
+                    GameFlowRuntime.SetHomeNotice(
+                        "バッジを" + newBadgeCount + "個獲得しました。「バッジ」で見られます。");
+                }
+
                 SceneNavigator.Load(GameFlowScreenPresenter.HOME_SCENE_NAME);
             }
             catch (SaveException exception)
             {
-                string reason = exception.Message;
-                if (exception.InnerException != null)
-                {
-                    reason += "\n" + exception.InnerException.Message;
-                }
-
-                ShowInitializationFailure(reason);
+                ShowInitializationFailure(SAVE_LOAD_FAILURE_MESSAGE, exception);
             }
             catch (InvalidOperationException exception)
             {
-                ShowInitializationFailure(exception.Message);
+                ShowInitializationFailure(STARTUP_FAILURE_MESSAGE, exception);
             }
         }
 
-        /// <summary>初期化に失敗した理由と回復操作を表示します。</summary>
-        private void ShowInitializationFailure(string reason)
+        /// <summary>これまでの記録で条件を満たしているバッジを付与し、新しく付いた数を返します。</summary>
+        private int AwardBadgesFromProgress(SaveData saveData)
         {
-            _statusText.text = "初期化に失敗しました。\n" + reason;
+            int newBadgeCount = new BadgeService().AwardNewBadges(
+                saveData,
+                _questionCatalog.Questions,
+                _questionCatalog.Units,
+                null,
+                DateTime.UtcNow).Count;
+            if (newBadgeCount > 0)
+            {
+                try
+                {
+                    new SaveRepository().Save(saveData);
+                }
+                catch (SaveException exception)
+                {
+                    // 次の保存で一緒に残るため、バッジを保存できないだけで起動は止めない。
+                    Debug.LogException(exception);
+                }
+            }
+
+            return newBadgeCount;
+        }
+
+        /// <summary>利用者向けの説明と回復操作を表示し、詳しい原因はログへ残します。</summary>
+        private void ShowInitializationFailure(string message, Exception exception)
+        {
+            Debug.LogException(exception);
+            _statusText.text = message;
             _retryButton.gameObject.SetActive(true);
             _quitButton.gameObject.SetActive(true);
         }

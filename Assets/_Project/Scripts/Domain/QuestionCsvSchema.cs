@@ -15,14 +15,15 @@ namespace StudyRPG.Domain
             "choice2",
             "choice3",
             "choice4",
+            "choice5",
             "correctIndex",
             "explanation",
             "difficulty"
         };
 
-        public const int CHOICE_COUNT = 4;
+        public const int CHOICE_COUNT = 5;
         public const int MINIMUM_CORRECT_INDEX = 0;
-        public const int MAXIMUM_CORRECT_INDEX = 3;
+        public const int MAXIMUM_CORRECT_INDEX = 4;
         public const int MINIMUM_DIFFICULTY = 1;
         public const int MAXIMUM_DIFFICULTY = 5;
 

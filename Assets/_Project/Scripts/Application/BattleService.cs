@@ -10,7 +10,7 @@ namespace StudyRPG.Application
         int Next(int maxExclusive);
     }
 
-    /// <summary>問題の抽出・シャッフルと回答判定を調整します。</summary>
+    /// <summary>問題の抽出・シャッフル、ライバルの回答、回答判定を調整します。</summary>
     public sealed class BattleService
     {
         private readonly IBattleRandomSource _randomSource;
@@ -45,77 +45,86 @@ namespace StudyRPG.Application
             _balanceConfig = balanceConfig;
         }
 
-        /// <summary>通常バトルモードで出題セッションを作成します。</summary>
+        /// <summary>通常バトルモードと「ふつう」のライバルで出題セッションを作成します。</summary>
         public BattleSession CreateSession(IReadOnlyList<QuestionData> availableQuestions)
         {
             return CreateSession(availableQuestions, BattleMode.Normal);
         }
 
-        /// <summary>モードに応じた出題順で重複なしのバトルセッションを作成します。</summary>
+        /// <summary>指定したモードと「ふつう」のライバルでバトルセッションを作成します。</summary>
         public BattleSession CreateSession(IReadOnlyList<QuestionData> availableQuestions, BattleMode mode)
+        {
+            return CreateSession(availableQuestions, mode, RivalStrength.Normal);
+        }
+
+        /// <summary>モードに応じた出題順で重複なしのバトルセッションを作成し、ライバルの回答を開始前に確定します。</summary>
+        public BattleSession CreateSession(
+            IReadOnlyList<QuestionData> availableQuestions,
+            BattleMode mode,
+            RivalStrength rivalStrength)
         {
             if (availableQuestions == null)
             {
                 throw new ArgumentNullException("availableQuestions");
             }
 
-            if (mode != BattleMode.Normal && mode != BattleMode.Review)
+            if (mode != BattleMode.Normal &&
+                mode != BattleMode.Review &&
+                mode != BattleMode.Random)
             {
                 throw new ArgumentOutOfRangeException("mode");
             }
 
-            List<QuestionData> questions = CreateUniqueQuestionList(availableQuestions);
+            List<QuestionData> questions = QuestionSelection.CreateUniqueQuestionList(availableQuestions);
             if (questions.Count == 0)
             {
                 throw new ArgumentException("戦闘を開始するには1問以上必要です。", "availableQuestions");
             }
 
-            if (mode == BattleMode.Normal)
+            if (mode != BattleMode.Review)
             {
-                Shuffle(questions);
+                QuestionSelection.Shuffle(questions, _randomSource);
+            }
+
+            if (mode == BattleMode.Random)
+            {
+                questions = QuestionSelection.SpreadSubjects(questions);
             }
 
             TrimToMaximumQuestionCount(questions);
 
-            return new BattleSession(questions.AsReadOnly(), _balanceConfig, mode);
+            return new BattleSession(
+                questions.AsReadOnly(),
+                DecideRivalChoices(questions, rivalStrength),
+                _balanceConfig,
+                mode,
+                rivalStrength);
         }
 
-        /// <summary>問題IDを重複排除しながら有効な問題一覧を作成します。</summary>
-        private static List<QuestionData> CreateUniqueQuestionList(IReadOnlyList<QuestionData> availableQuestions)
+        /// <summary>自分の回答に影響されないよう、全問分のライバルの回答を開始前に決めます。</summary>
+        private int[] DecideRivalChoices(List<QuestionData> questions, RivalStrength rivalStrength)
         {
-            List<QuestionData> questions = new List<QuestionData>();
-            HashSet<string> questionIds = new HashSet<string>(StringComparer.Ordinal);
-            for (int i = 0; i < availableQuestions.Count; i++)
+            int[] choiceIndexes = new int[questions.Count];
+            for (int i = 0; i < questions.Count; i++)
             {
-                QuestionData question = availableQuestions[i];
-                ValidateQuestion(question);
-                if (questionIds.Add(question.id))
-                {
-                    questions.Add(question);
-                }
+                QuestionData question = questions[i];
+                int correctPercentage = _balanceConfig.GetRivalCorrectPercentage(
+                    rivalStrength,
+                    question.difficulty);
+                choiceIndexes[i] =
+                    question.choices.Length == 1 || QuestionSelection.GetRandom(_randomSource, 100) < correctPercentage
+                        ? question.correctIndex
+                        : GetWrongChoice(question);
             }
 
-            return questions;
+            return choiceIndexes;
         }
 
-        /// <summary>バトルに使用できる問題データの必須項目を検証します。</summary>
-        private static void ValidateQuestion(QuestionData question)
+        /// <summary>正解を除いた選択肢から、同じ確率で1つ選びます。</summary>
+        private int GetWrongChoice(QuestionData question)
         {
-            if (question == null)
-            {
-                throw new ArgumentException("問題一覧にnullが含まれています。", "availableQuestions");
-            }
-
-            if (string.IsNullOrEmpty(question.id))
-            {
-                throw new ArgumentException("問題IDが空の問題は使用できません。", "availableQuestions");
-            }
-
-            if (question.choices == null || question.choices.Length == 0
-                || question.correctIndex < 0 || question.correctIndex >= question.choices.Length)
-            {
-                throw new ArgumentException("選択肢または正解番号が不正な問題が含まれています。", "availableQuestions");
-            }
+            int choiceIndex = QuestionSelection.GetRandom(_randomSource, question.choices.Length - 1);
+            return choiceIndex >= question.correctIndex ? choiceIndex + 1 : choiceIndex;
         }
 
         /// <summary>バランス設定で定めた最大出題数へ問題一覧を制限します。</summary>
@@ -136,34 +145,6 @@ namespace StudyRPG.Application
             }
 
             return session.SubmitAnswer(choiceIndex);
-        }
-
-        /// <summary>通常バトルの出題順を乱数でシャッフルし、不正な乱数範囲を検出します。</summary>
-        private void Shuffle(List<QuestionData> questions)
-        {
-            for (int i = questions.Count - 1; i > 0; i--)
-            {
-                int swapIndex = _randomSource.Next(i + 1);
-                if (swapIndex < 0 || swapIndex > i)
-                {
-                    throw new InvalidOperationException("乱数源が範囲外の値を返しました。");
-                }
-
-                QuestionData question = questions[i];
-                questions[i] = questions[swapIndex];
-                questions[swapIndex] = question;
-            }
-        }
-
-        private sealed class SystemBattleRandomSource : IBattleRandomSource
-        {
-            private readonly Random _random = new Random();
-
-            /// <summary>標準乱数で指定上限未満の値を返します。</summary>
-            public int Next(int maxExclusive)
-            {
-                return _random.Next(maxExclusive);
-            }
         }
     }
 }

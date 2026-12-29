@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -13,7 +14,14 @@ namespace StudyRPG.Infrastructure
         private const string SAVE_FILE_NAME = "save.json";
         private const string TEMP_FILE_NAME = "save.json.tmp";
         private const string BACKUP_FILE_NAME = "save.json.bak";
+        private const string MIGRATION_BACKUP_FILE_FORMAT = "save.v{0}.json";
+        private const string RESET_BACKUP_PREFIX = "save.reset-";
+        private const string RESET_BACKUP_EXTENSION = ".json";
+        private const string RESET_BACKUP_TIME_FORMAT = "yyyyMMdd-HHmmss-fff";
+        private const string BEFORE_RESTORE_FILE_NAME = "save.before-restore.json";
+        private const int MAX_RESET_BACKUP_COUNT = 3;
 
+        private readonly string _directory;
         private readonly string _savePath;
         private readonly string _tempPath;
         private readonly string _backupPath;
@@ -33,6 +41,7 @@ namespace StudyRPG.Infrastructure
                 throw new ArgumentException("セーブディレクトリが指定されていません。", nameof(saveDirectory));
             }
 
+            _directory = saveDirectory;
             _savePath = Path.Combine(saveDirectory, SAVE_FILE_NAME);
             string saveParentDirectory = Path.GetDirectoryName(_savePath) ?? ".";
             _tempPath = Path.Combine(saveParentDirectory, TEMP_FILE_NAME);
@@ -56,7 +65,13 @@ namespace StudyRPG.Infrastructure
             try
             {
                 string json = File.ReadAllText(_savePath);
-                return ParseSaveData(json, "セーブJSON");
+                SaveData data = ParseSaveData(json, "セーブJSON", out int savedVersion);
+                if (savedVersion < SaveData.CURRENT_SCHEMA_VERSION)
+                {
+                    BackUpBeforeMigration(json, savedVersion);
+                }
+
+                return data;
             }
             catch (SaveException)
             {
@@ -143,7 +158,7 @@ namespace StudyRPG.Infrastructure
             try
             {
                 string json = File.ReadAllText(_backupPath);
-                SaveData restored = ParseSaveData(json, "バックアップJSON");
+                SaveData restored = ParseSaveData(json, "バックアップJSON", out _);
 
                 string restoreTempPath = _tempPath + ".restore";
                 File.WriteAllText(restoreTempPath, JsonUtility.ToJson(restored, true));
@@ -163,11 +178,187 @@ namespace StudyRPG.Infrastructure
             }
         }
 
+        /// <summary>今の進捗を日時付きの控えへ残してから、新しい進捗で保存し直します。控えを作れなければ何も変えません。</summary>
+        public SaveData ResetProgress(SaveData currentData, DateTime localNow)
+        {
+            WriteVerifiedCopy(GetNewResetBackupPath(localNow), currentData);
+            SaveData newData = SaveData.CreateForNewUser();
+            Save(newData);
+            DeleteOldResetBackups();
+            return newData;
+        }
+
+        /// <summary>直近のリセット前の控えがいつのものかを返します。控えがなければfalseです。</summary>
+        public bool TryGetLatestResetTime(out DateTime resetTime)
+        {
+            resetTime = default(DateTime);
+            string[] paths = GetResetBackupPaths();
+            return paths.Length > 0 && TryParseResetTime(paths[paths.Length - 1], out resetTime);
+        }
+
+        /// <summary>今の進捗を別のファイルへ残してから、直近のリセット前の進捗へ戻します。</summary>
+        public SaveData RestoreLatestReset(SaveData currentData)
+        {
+            string[] paths = GetResetBackupPaths();
+            if (paths.Length == 0)
+            {
+                throw new InvalidSaveDataException("リセット前の控えがありません。");
+            }
+
+            SaveData restoredData = ReadCopy(paths[paths.Length - 1]);
+            WriteVerifiedCopy(Path.Combine(_directory, BEFORE_RESTORE_FILE_NAME), currentData);
+            Save(restoredData);
+            return restoredData;
+        }
+
+        /// <summary>旧版のセーブを、版番号付きの控えとして一度だけ残します。残せなければ読み込みを中止します。</summary>
+        private void BackUpBeforeMigration(string json, int savedVersion)
+        {
+            string path = Path.Combine(
+                _directory,
+                string.Format(CultureInfo.InvariantCulture, MIGRATION_BACKUP_FILE_FORMAT, savedVersion));
+            if (File.Exists(path))
+            {
+                return;
+            }
+
+            try
+            {
+                File.WriteAllText(path, json);
+            }
+            catch (Exception exception)
+            {
+                throw new SaveIoException("移行前のセーブの控えを作成できませんでした。", exception);
+            }
+        }
+
+        /// <summary>進捗を指定の場所へ書き、読み戻して同じ内容であることを確かめます。</summary>
+        private void WriteVerifiedCopy(string path, SaveData data)
+        {
+            if (data == null)
+            {
+                throw new ArgumentNullException(nameof(data));
+            }
+
+            SaveMigration.ValidateCurrentSchema(data);
+            string json = JsonUtility.ToJson(data, true);
+            string tempPath = path + ".tmp";
+            try
+            {
+                Directory.CreateDirectory(_directory);
+                File.WriteAllText(tempPath, json);
+                if (!string.Equals(File.ReadAllText(tempPath), json, StringComparison.Ordinal))
+                {
+                    throw new IOException("控えを読み戻した内容が一致しません。");
+                }
+
+                ReplaceFileAtomically(tempPath, path);
+            }
+            catch (Exception exception)
+            {
+                SaveIoException saveException =
+                    new SaveIoException("進捗の控えを作成できませんでした。", exception);
+                Debug.LogException(saveException);
+                throw saveException;
+            }
+        }
+
+        /// <summary>控えを読み込み、必要なら現行の版へ移行します。</summary>
+        private SaveData ReadCopy(string path)
+        {
+            try
+            {
+                return ParseSaveData(File.ReadAllText(path), "リセット前の控え", out _);
+            }
+            catch (SaveException)
+            {
+                throw;
+            }
+            catch (Exception exception)
+            {
+                SaveIoException saveException =
+                    new SaveIoException("リセット前の控えを読み込めませんでした。", exception);
+                Debug.LogException(saveException);
+                throw saveException;
+            }
+        }
+
+        /// <summary>既存の控えより必ず後になる時刻で、新しい控えの保存先を決めます。</summary>
+        private string GetNewResetBackupPath(DateTime localNow)
+        {
+            DateTime latestTime;
+            if (TryGetLatestResetTime(out latestTime) && localNow <= latestTime)
+            {
+                // 端末の時計が戻っていても、直近の控えが最後に並ぶようにする。
+                localNow = latestTime.AddMilliseconds(1);
+            }
+
+            return Path.Combine(
+                _directory,
+                RESET_BACKUP_PREFIX +
+                    localNow.ToString(RESET_BACKUP_TIME_FORMAT, CultureInfo.InvariantCulture) +
+                    RESET_BACKUP_EXTENSION);
+        }
+
+        /// <summary>リセット前の控えを古い順に返します。</summary>
+        private string[] GetResetBackupPaths()
+        {
+            if (!Directory.Exists(_directory))
+            {
+                return Array.Empty<string>();
+            }
+
+            List<string> paths = new List<string>();
+            foreach (string path in Directory.GetFiles(
+                _directory,
+                RESET_BACKUP_PREFIX + "*" + RESET_BACKUP_EXTENSION))
+            {
+                DateTime resetTime;
+                if (TryParseResetTime(path, out resetTime))
+                {
+                    paths.Add(path);
+                }
+            }
+
+            paths.Sort(StringComparer.Ordinal);
+            return paths.ToArray();
+        }
+
+        /// <summary>控えのファイル名からリセットした日時を読み取ります。</summary>
+        private static bool TryParseResetTime(string path, out DateTime resetTime)
+        {
+            string name = Path.GetFileNameWithoutExtension(path);
+            return DateTime.TryParseExact(
+                name.Substring(RESET_BACKUP_PREFIX.Length),
+                RESET_BACKUP_TIME_FORMAT,
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out resetTime);
+        }
+
+        /// <summary>直近の決まった件数だけを残し、それより古いリセット前の控えを消します。</summary>
+        private void DeleteOldResetBackups()
+        {
+            string[] paths = GetResetBackupPaths();
+            for (int index = 0; index < paths.Length - MAX_RESET_BACKUP_COUNT; index++)
+            {
+                try
+                {
+                    File.Delete(paths[index]);
+                }
+                catch (Exception exception)
+                {
+                    // 古い控えが余分に残っても進捗には影響しないため、リセットは成功として扱う。
+                    Debug.LogWarning("古い控えを削除できませんでした: " + exception.Message);
+                }
+            }
+        }
+
         /// <summary>JSONのルート版番号を確認してから解析・移行・検証します。</summary>
-        private SaveData ParseSaveData(string json, string sourceName)
+        private SaveData ParseSaveData(string json, string sourceName, out int schemaVersion)
         {
             // JsonUtilityは欠落したintを0にするため、移行処理より先にJSON上のキーを確認する。
-            if (!TryReadRootSchemaVersion(json, out int schemaVersion))
+            if (!TryReadRootSchemaVersion(json, out schemaVersion))
             {
                 throw new InvalidSaveDataException(
                     sourceName + "にルートschemaVersionがありません、または整数値ではありません。");

@@ -40,12 +40,18 @@ namespace StudyRPG.Infrastructure
                 data.clearedUnits = data.clearedUnits ?? Array.Empty<ClearedUnitProgress>();
                 data.dailyProgress = data.dailyProgress ?? new DailyProgress();
             }
-            else if (fromVersion != SaveData.CURRENT_SCHEMA_VERSION)
+            else if (fromVersion < 1 || fromVersion > SaveData.CURRENT_SCHEMA_VERSION)
             {
                 throw new UnsupportedSaveSchemaException(fromVersion);
             }
 
             data.appliedResultIds = data.appliedResultIds ?? Array.Empty<string>();
+
+            if (fromVersion < 2)
+            {
+                // version 2で獲得バッジを追加した。付与は進捗と問題一覧がそろう起動時に行う。
+                data.earnedBadges = data.earnedBadges ?? Array.Empty<EarnedBadge>();
+            }
 
             data.schemaVersion = SaveData.CURRENT_SCHEMA_VERSION;
             ValidateCurrentSchema(data);
@@ -85,7 +91,8 @@ namespace StudyRPG.Infrastructure
                 data.subjectProgress == null ||
                 data.clearedUnits == null ||
                 data.appliedResultIds == null ||
-                data.dailyProgress == null)
+                data.dailyProgress == null ||
+                data.earnedBadges == null)
             {
                 throw new InvalidSaveDataException("セーブデータの配列または日次進捗が不足しています。");
             }
@@ -94,6 +101,7 @@ namespace StudyRPG.Infrastructure
             ValidateSubjectProgress(data.subjectProgress);
             ValidateClearedUnits(data.clearedUnits);
             ValidateAppliedResultIds(data.appliedResultIds);
+            ValidateEarnedBadges(data.earnedBadges);
 
             if (data.dailyProgress.streakDays < 0)
             {
@@ -154,6 +162,19 @@ namespace StudyRPG.Infrastructure
                     item.clearedAtUtc == null)
                 {
                     throw new InvalidSaveDataException("クリア済み単元の値が不正です。");
+                }
+            }
+        }
+
+        /// <summary>獲得バッジのIDと獲得時刻を検証します。</summary>
+        private static void ValidateEarnedBadges(EarnedBadge[] badges)
+        {
+            foreach (EarnedBadge badge in badges)
+            {
+                if (badge == null || string.IsNullOrWhiteSpace(badge.badgeId) ||
+                    badge.earnedAtUtc == null)
+                {
+                    throw new InvalidSaveDataException("獲得バッジの値が不正です。");
                 }
             }
         }

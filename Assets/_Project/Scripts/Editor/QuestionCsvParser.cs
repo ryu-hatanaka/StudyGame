@@ -92,6 +92,10 @@ namespace StudyRPG.Editor
             }
 
             string[] expectedColumns = QuestionCsvSchema.GetColumns();
+            int firstChoiceColumn = Array.IndexOf(expectedColumns, "choice1");
+            int correctIndexColumn = Array.IndexOf(expectedColumns, "correctIndex");
+            int explanationColumn = Array.IndexOf(expectedColumns, "explanation");
+            int difficultyColumn = Array.IndexOf(expectedColumns, "difficulty");
             if (records.Count == 0)
             {
                 errors.Add(new QuestionCsvValidationError(1, "header", null, "CSVヘッダーがありません。"));
@@ -222,8 +226,8 @@ namespace StudyRPG.Editor
                 }
 
                 int correctIndex = 0;
-                if (!string.IsNullOrWhiteSpace(values[8])
-                    && (!int.TryParse(values[8], NumberStyles.None, CultureInfo.InvariantCulture, out correctIndex)
+                if (!string.IsNullOrWhiteSpace(values[correctIndexColumn])
+                    && (!int.TryParse(values[correctIndexColumn], NumberStyles.None, CultureInfo.InvariantCulture, out correctIndex)
                         || correctIndex < QuestionCsvSchema.MINIMUM_CORRECT_INDEX
                         || correctIndex > QuestionCsvSchema.MAXIMUM_CORRECT_INDEX))
                 {
@@ -237,8 +241,8 @@ namespace StudyRPG.Editor
                 }
 
                 int difficulty = 0;
-                if (!string.IsNullOrWhiteSpace(values[10])
-                    && (!int.TryParse(values[10], NumberStyles.None, CultureInfo.InvariantCulture, out difficulty)
+                if (!string.IsNullOrWhiteSpace(values[difficultyColumn])
+                    && (!int.TryParse(values[difficultyColumn], NumberStyles.None, CultureInfo.InvariantCulture, out difficulty)
                         || difficulty < QuestionCsvSchema.MINIMUM_DIFFICULTY
                         || difficulty > QuestionCsvSchema.MAXIMUM_DIFFICULTY))
                 {
@@ -253,15 +257,17 @@ namespace StudyRPG.Editor
 
                 if (errors.Count == errorCountBeforeRecord)
                 {
+                    string[] choices = new string[QuestionCsvSchema.CHOICE_COUNT];
+                    Array.Copy(values, firstChoiceColumn, choices, 0, choices.Length);
                     questions.Add(new QuestionData
                     {
                         id = values[0],
                         subjectId = values[1],
                         unitId = values[2],
                         questionText = values[3],
-                        choices = new[] { values[4], values[5], values[6], values[7] },
+                        choices = choices,
                         correctIndex = correctIndex,
-                        explanation = values[9],
+                        explanation = values[explanationColumn],
                         difficulty = difficulty
                     });
                 }
