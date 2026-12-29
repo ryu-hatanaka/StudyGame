@@ -53,6 +53,12 @@ namespace StudyRPG.Infrastructure
                 data.earnedBadges = data.earnedBadges ?? Array.Empty<EarnedBadge>();
             }
 
+            if (fromVersion < 3)
+            {
+                // version 3で見終えた案内を追加した。すでに遊んでいる人にも案内を一度ずつ出す。
+                data.seenGuides = data.seenGuides ?? Array.Empty<string>();
+            }
+
             data.schemaVersion = SaveData.CURRENT_SCHEMA_VERSION;
             ValidateCurrentSchema(data);
             return data;
@@ -92,7 +98,8 @@ namespace StudyRPG.Infrastructure
                 data.clearedUnits == null ||
                 data.appliedResultIds == null ||
                 data.dailyProgress == null ||
-                data.earnedBadges == null)
+                data.earnedBadges == null ||
+                data.seenGuides == null)
             {
                 throw new InvalidSaveDataException("セーブデータの配列または日次進捗が不足しています。");
             }
@@ -102,6 +109,7 @@ namespace StudyRPG.Infrastructure
             ValidateClearedUnits(data.clearedUnits);
             ValidateAppliedResultIds(data.appliedResultIds);
             ValidateEarnedBadges(data.earnedBadges);
+            ValidateSeenGuides(data.seenGuides);
 
             if (data.dailyProgress.streakDays < 0)
             {
@@ -175,6 +183,18 @@ namespace StudyRPG.Infrastructure
                     badge.earnedAtUtc == null)
                 {
                     throw new InvalidSaveDataException("獲得バッジの値が不正です。");
+                }
+            }
+        }
+
+        /// <summary>見終えた案内のIDに空値が含まれていないことを検証します。</summary>
+        private static void ValidateSeenGuides(string[] guideIds)
+        {
+            foreach (string guideId in guideIds)
+            {
+                if (string.IsNullOrWhiteSpace(guideId))
+                {
+                    throw new InvalidSaveDataException("見終えた案内のIDが不正です。");
                 }
             }
         }

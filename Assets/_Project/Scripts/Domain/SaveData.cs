@@ -6,7 +6,7 @@ namespace StudyRPG.Domain
     [Serializable]
     public sealed class SaveData
     {
-        public const int CURRENT_SCHEMA_VERSION = 2;
+        public const int CURRENT_SCHEMA_VERSION = 3;
 
         public int schemaVersion;
         public PlayerProgress player;
@@ -16,6 +16,9 @@ namespace StudyRPG.Domain
         public string[] appliedResultIds;
         public DailyProgress dailyProgress;
         public EarnedBadge[] earnedBadges;
+
+        /// <summary>見終えた「はじめての案内」のIDです。</summary>
+        public string[] seenGuides;
 
         /// <summary>新規ユーザー用の初期進捗データを作成します。</summary>
         /// <summary>新規ユーザーの初期レベル、空履歴、クリア情報を作成します。</summary>
@@ -34,7 +37,8 @@ namespace StudyRPG.Domain
                 clearedUnits = Array.Empty<ClearedUnitProgress>(),
                 appliedResultIds = Array.Empty<string>(),
                 dailyProgress = new DailyProgress(),
-                earnedBadges = Array.Empty<EarnedBadge>()
+                earnedBadges = Array.Empty<EarnedBadge>(),
+                seenGuides = Array.Empty<string>()
             };
         }
     }

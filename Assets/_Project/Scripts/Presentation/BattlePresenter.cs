@@ -20,6 +20,8 @@ namespace StudyRPG.Presentation
         private BattleService _battleService;
         private BattleSession _battleSession;
         private BattleView _battleView;
+        private UiGuideOverlay _guide;
+        private HelpOverlay _help;
         private bool _isAnswerLocked;
         private bool _isAbortConfirmationVisible;
         private bool _isFinishHandled;
@@ -96,6 +98,29 @@ namespace StudyRPG.Presentation
                 _battleSession.EnemyHp);
 
             ShowCurrentQuestion();
+            _help = new HelpOverlay(
+                _battleView.Ui,
+                "BattleHelpButton",
+                "？",
+                "対戦のあそび方",
+                GuideContent.CreateBattleTopics(_battleSession.BalanceConfig),
+                null);
+            _guide = _battleView.Ui.Get<UiGuideOverlay>("GuideOverlay");
+            GuideLauncher.ShowOnce(
+                _guide,
+                GuideService.BATTLE_ID,
+                GuideContent.CreateBattlePages(_battleSession.BalanceConfig),
+                _battleView.GetGuideTargets);
+        }
+
+        /// <summary>案内か「あそび方」を読んでいる間はtrueです。その間は対戦を進めません。</summary>
+        private bool IsReadingGuide
+        {
+            get
+            {
+                return (_guide != null && _guide.IsOpen) ||
+                    (_help != null && _help.IsOpen);
+            }
         }
 
         /// <summary>モードに合う見出しを返します。ランダム出題では問題ごとに科目名を付けて表示し直します。</summary>
@@ -120,7 +145,7 @@ namespace StudyRPG.Presentation
                 : GameFlowScreenPresenter.HOME_SCENE_NAME;
         }
 
-        /// <summary>システムの戻る操作でも中断確認を表示します。</summary>
+        /// <summary>システムの戻る操作を受け取ります。</summary>
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
@@ -128,14 +153,28 @@ namespace StudyRPG.Presentation
                 keyboard.escapeKey.wasPressedThisFrame &&
                 !_isFinishHandled)
             {
-                if (_isAbortConfirmationVisible)
-                {
-                    HideAbortConfirmation();
-                }
-                else
-                {
-                    ShowAbortConfirmation();
-                }
+                HandleBack();
+            }
+        }
+
+        /// <summary>案内は1枚戻り、「あそび方」は閉じます。どちらも開いていなければ、中断確認を開閉します。</summary>
+        public void HandleBack()
+        {
+            if (_guide != null && _guide.IsOpen)
+            {
+                _guide.MoveBack();
+            }
+            else if (_help != null && _help.IsOpen)
+            {
+                _help.Close();
+            }
+            else if (_isAbortConfirmationVisible)
+            {
+                HideAbortConfirmation();
+            }
+            else
+            {
+                ShowAbortConfirmation();
             }
         }
 
@@ -170,7 +209,7 @@ namespace StudyRPG.Presentation
         /// <summary>回答前に作戦を選びます。選択中の作戦をもう一度押すと取り消します。</summary>
         public void OnTacticSelected(BattleTactic tactic)
         {
-            if (_isAnswerLocked || _isAbortConfirmationVisible)
+            if (_isAnswerLocked || _isAbortConfirmationVisible || IsReadingGuide)
             {
                 return;
             }
@@ -183,7 +222,7 @@ namespace StudyRPG.Presentation
         /// <summary>選択肢をBattleServiceへ渡し、二重回答を画面とセッションの両方で防止します。</summary>
         public void OnChoiceSelected(int choiceIndex)
         {
-            if (_isAnswerLocked || _isAbortConfirmationVisible)
+            if (_isAnswerLocked || _isAbortConfirmationVisible || IsReadingGuide)
             {
                 return;
             }
@@ -241,6 +280,7 @@ namespace StudyRPG.Presentation
         private void AdvanceToNextQuestion()
         {
             if (_isAnswerLocked &&
+                !IsReadingGuide &&
                 !_battleSession.IsFinished &&
                 _battleSession.AdvanceToNextQuestion())
             {
@@ -251,7 +291,7 @@ namespace StudyRPG.Presentation
         /// <summary>戦闘中断確認を表示します。</summary>
         private void ShowAbortConfirmation()
         {
-            if (_isFinishHandled)
+            if (_isFinishHandled || IsReadingGuide)
             {
                 return;
             }
@@ -277,7 +317,7 @@ namespace StudyRPG.Presentation
         /// <summary>戦闘終了結果を保持し、重複遷移が起きないように一度だけ処理します。</summary>
         private void ShowBattleFinish()
         {
-            if (_isFinishHandled)
+            if (_isFinishHandled || IsReadingGuide)
             {
                 return;
             }

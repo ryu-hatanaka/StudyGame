@@ -293,7 +293,7 @@ namespace StudyRPG.Tests.EditMode
             repository.Save(migrated);
             SaveData reloaded = repository.Load();
 
-            Assert.That(reloaded.schemaVersion, Is.EqualTo(2));
+            Assert.That(reloaded.schemaVersion, Is.EqualTo(SaveData.CURRENT_SCHEMA_VERSION));
             Assert.That(reloaded.earnedBadges, Is.Empty);
             Assert.That(reloaded.player.level, Is.EqualTo(3));
             Assert.That(reloaded.player.exp, Is.EqualTo(190));

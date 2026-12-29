@@ -8,6 +8,9 @@ namespace StudyRPG.Application
     public sealed class ProgressService
     {
         public const int PRACTICE_CORRECT_EXP = 5;
+        public const int BATTLE_BASE_EXP = 20;
+        public const int BATTLE_CORRECT_EXP = 10;
+        public const int BATTLE_VICTORY_EXP = 20;
 
         /// <summary>未適用の戦闘結果だけを保存データへ反映します。</summary>
         public ProgressApplyResult Apply(
@@ -50,10 +53,10 @@ namespace StudyRPG.Application
                 }
             }
 
-            int gainedExp = 20 + battleResult.correctCount * 10;
+            int gainedExp = BATTLE_BASE_EXP + battleResult.correctCount * BATTLE_CORRECT_EXP;
             if (battleResult.isVictory)
             {
-                gainedExp += 20;
+                gainedExp += BATTLE_VICTORY_EXP;
             }
 
             LevelProgressionResult levelResult =

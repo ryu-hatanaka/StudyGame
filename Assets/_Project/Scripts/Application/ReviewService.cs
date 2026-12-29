@@ -8,7 +8,7 @@ namespace StudyRPG.Application
     /// <summary>不正解履歴と問題Catalogから復習戦の問題を選びます。</summary>
     public sealed class ReviewService
     {
-        private const int MAX_REVIEW_QUESTION_COUNT = 8;
+        public const int MAX_REVIEW_QUESTION_COUNT = 8;
 
         /// <summary>最終挑戦日時の古い誤答問題を安定した順序で最大8問返します。</summary>
         public IReadOnlyList<QuestionData> GetQuestionsForReview(

@@ -4,6 +4,7 @@ using StudyRPG.Application;
 using StudyRPG.Domain;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace StudyRPG.Presentation
 {
@@ -36,6 +37,9 @@ namespace StudyRPG.Presentation
 
         private TextMeshProUGUI _messageText;
         private GameObject _messageCard;
+        private UiGuideOverlay _guide;
+        private HelpOverlay _help;
+        private int _badgeCount;
 
         /// <summary>共有状態を確認して、現在のシーンに対応するUIを構築します。</summary>
         private void Start()
@@ -64,6 +68,29 @@ namespace StudyRPG.Presentation
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(_screenKind));
+            }
+        }
+
+        /// <summary>システムの戻る操作を、開いている案内か「あそび方」へ伝えます。</summary>
+        private void Update()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                HandleBack();
+            }
+        }
+
+        /// <summary>案内は1枚戻り、「あそび方」は閉じます。どちらも開いていなければ何もしません。</summary>
+        public void HandleBack()
+        {
+            if (_guide != null && _guide.IsOpen)
+            {
+                _guide.MoveBack();
+            }
+            else if (_help != null && _help.IsOpen)
+            {
+                _help.Close();
             }
         }
 
@@ -127,8 +154,45 @@ namespace StudyRPG.Presentation
                     : reviewQuestions.Count == 0
                         ? "復習対象はありません。復習戦を開始できません。"
                         : "");
-            new HomeBadgeOverlay(ui);
+            _guide = ui.Get<UiGuideOverlay>("GuideOverlay");
+            _badgeCount = new HomeBadgeOverlay(ui, ShowBadgeGuide).BadgeCount;
             new HomeSettingsOverlay(ui);
+            _help = new HelpOverlay(
+                ui,
+                "HomeHelpButton",
+                "あそび方",
+                "あそび方",
+                GuideContent.CreateAllTopics(BattleBalanceConfig.Default, _badgeCount),
+                ReplayGuides);
+            ShowHomeGuide();
+        }
+
+        /// <summary>初めてホームを開いたときの案内を表示します。</summary>
+        private void ShowHomeGuide()
+        {
+            GuideLauncher.ShowOnce(
+                _guide,
+                GuideService.HOME_ID,
+                GuideContent.CreateHomePages(
+                    GetAvailableSubjectIds().Count,
+                    GameFlowRuntime.Catalog.Questions.Count,
+                    _badgeCount));
+        }
+
+        /// <summary>初めてバッジの一覧を開いたときの案内を表示します。</summary>
+        private void ShowBadgeGuide()
+        {
+            GuideLauncher.ShowOnce(
+                _guide,
+                GuideService.BADGES_ID,
+                GuideContent.CreateBadgePages());
+        }
+
+        /// <summary>すべての案内をもう一度出る状態に戻し、ホームの案内から始めます。</summary>
+        private void ReplayGuides()
+        {
+            GuideLauncher.ClearSeen();
+            ShowHomeGuide();
         }
 
         /// <summary>科目別習熟度を添えて選択可能な科目を表示します。ランダム出題では、選ぶとすぐに戦闘を始めます。練習では、続けて単元か科目全体かを選びます。</summary>
@@ -202,6 +266,13 @@ namespace StudyRPG.Presentation
                 // 「全科目から出題」と並べるため、中央の戻るボタンを左へ寄せる。
                 backButton.anchoredPosition =
                     new Vector2(RANDOM_BACK_BUTTON_LEFT, backButton.anchoredPosition.y);
+                _guide = ui.Get<UiGuideOverlay>("GuideOverlay");
+                GuideLauncher.ShowOnce(
+                    _guide,
+                    isPractice ? GuideService.PRACTICE_ID : GuideService.RANDOM_ID,
+                    isPractice
+                        ? GuideContent.CreatePracticePages()
+                        : GuideContent.CreateRandomPages(BattleBalanceConfig.Default));
             }
         }
 

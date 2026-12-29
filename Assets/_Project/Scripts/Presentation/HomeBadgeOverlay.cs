@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using StudyRPG.Application;
 using UnityEngine;
@@ -12,11 +13,13 @@ namespace StudyRPG.Presentation
         private readonly UiBadgeRow _rowTemplate;
         private readonly UiBadgeIcons _icons;
         private readonly IReadOnlyList<BadgeStatus> _badges;
+        private readonly Action _onOpened;
         private bool _hasRows;
 
-        /// <summary>獲得数をホームのボタンへ表示し、一覧の開閉を結び付けます。</summary>
-        public HomeBadgeOverlay(ScreenUiBuilder ui)
+        /// <summary>獲得数をホームのボタンへ表示し、一覧の開閉と、開いたときの通知を結び付けます。</summary>
+        public HomeBadgeOverlay(ScreenUiBuilder ui, Action onOpened)
         {
+            _onOpened = onOpened;
             _badges = new BadgeService().GetStatuses(
                 GameFlowRuntime.SaveData,
                 GameFlowRuntime.Catalog.Questions,
@@ -44,10 +47,16 @@ namespace StudyRPG.Presentation
             _overlay.SetActive(false);
         }
 
+        public int BadgeCount
+        {
+            get { return _badges.Count; }
+        }
+
         /// <summary>一覧を開きます。行は初めて開いたときに作ります。</summary>
         private void Open()
         {
             _overlay.SetActive(true);
+            _onOpened();
             if (_hasRows)
             {
                 return;
@@ -56,7 +65,7 @@ namespace StudyRPG.Presentation
             _hasRows = true;
             for (int index = 0; index < _badges.Count; index++)
             {
-                UiBadgeRow row = Object.Instantiate(_rowTemplate, _list, false);
+                UiBadgeRow row = UnityEngine.Object.Instantiate(_rowTemplate, _list, false);
                 row.gameObject.SetActive(true);
                 row.Show(_badges[index], _icons.GetIcon(_badges[index]));
             }

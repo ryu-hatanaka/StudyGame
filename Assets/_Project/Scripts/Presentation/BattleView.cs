@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using StudyRPG.Application;
 using StudyRPG.Domain;
 using TMPro;
 using UnityEngine;
@@ -37,6 +38,7 @@ namespace StudyRPG.Presentation
         private readonly GameObject _feedbackCard;
         private readonly GameObject _explanationScroll;
         private readonly Image _feedbackFace;
+        private ScreenUiBuilder _ui;
         private bool _nextButtonWasVisible;
         private bool _finishButtonWasVisible;
 
@@ -197,7 +199,7 @@ namespace StudyRPG.Presentation
             UiGauge enemyHpGauge = ui.Get<UiGauge>("BattleEnemyHpGauge");
             playerHpGauge.SetValue(playerMaxHp, playerMaxHp);
             enemyHpGauge.SetValue(enemyMaxHp, enemyMaxHp);
-            return new BattleView(
+            BattleView view = new BattleView(
                 titleText,
                 progressText,
                 playerHpText,
@@ -225,6 +227,38 @@ namespace StudyRPG.Presentation
                 feedbackCard,
                 ui.Get<ScrollRect>("Explanation").gameObject,
                 feedbackFace);
+            view._ui = ui;
+            return view;
+        }
+
+        /// <summary>案内と「あそび方」を同じ画面へ結び付けるための、UIの組み立て役を取得します。</summary>
+        public ScreenUiBuilder Ui
+        {
+            get { return _ui; }
+        }
+
+        /// <summary>対戦の案内で示す場所にある部品を返します。</summary>
+        public RectTransform[] GetGuideTargets(GuideTarget target)
+        {
+            switch (target)
+            {
+                case GuideTarget.Choices:
+                    return Array.ConvertAll(
+                        _choiceButtons,
+                        delegate(Button button) { return (RectTransform)button.transform; });
+                case GuideTarget.Hp:
+                    return new[] { _ui.Get<RectTransform>("BattleHeaderCard") };
+                case GuideTarget.PlayerState:
+                    return new[] { _ui.Get<RectTransform>("PlayerStateCard") };
+                case GuideTarget.RivalState:
+                    return new[] { _ui.Get<RectTransform>("RivalStateCard") };
+                case GuideTarget.Guard:
+                    return new[] { _ui.Get<RectTransform>("TacticButton1") };
+                case GuideTarget.Bold:
+                    return new[] { _ui.Get<RectTransform>("TacticButton2") };
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(target));
+            }
         }
 
         /// <summary>現在の問題文、進行状況、選択肢を表示します。</summary>

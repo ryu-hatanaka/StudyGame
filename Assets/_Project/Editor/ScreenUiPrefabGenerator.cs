@@ -33,6 +33,8 @@ namespace StudyRPG.Presentation.Editor
         private const int RIVAL_REVISION = 7;
         // 版8は起動画面以外へ、練習、バッジ、設定の表示を追加する。
         private const int PRACTICE_REVISION = 8;
+        // 版9は起動画面と単元選択以外へ、はじめての案内と「あそび方」を追加する。
+        private const int GUIDE_REVISION = 9;
         private const float DESIGN_HEIGHT = 1920f;
 
         // 1080x1920で各ボタンが高さ132を保ち、互いに重ならない縦アンカー。
@@ -402,7 +404,7 @@ namespace StudyRPG.Presentation.Editor
                 bool isHome = string.Equals(root.name, "Home", StringComparison.Ordinal);
                 bool isBootstrap = string.Equals(root.name, "Bootstrap", StringComparison.Ordinal);
                 bool hasRivalElements = !isBootstrap;
-                int requiredRevision = hasRivalElements ? PRACTICE_REVISION : POLISH_REVISION;
+                int requiredRevision = hasRivalElements ? GUIDE_REVISION : POLISH_REVISION;
                 if (screenPrefab.ReadabilityRevision >= requiredRevision)
                 {
                     return;
@@ -456,9 +458,14 @@ namespace StudyRPG.Presentation.Editor
                     ScreenUiPolisher.AddRivalElements(root, font);
                 }
 
-                if (hasRivalElements)
+                if (hasRivalElements && screenPrefab.ReadabilityRevision < PRACTICE_REVISION)
                 {
                     ScreenUiPolisher.AddPracticeElements(root, font);
+                }
+
+                if (hasRivalElements)
+                {
+                    ScreenUiPolisher.AddGuideElements(root, font);
                 }
 
                 screenPrefab.SetReadabilityRevision(requiredRevision);

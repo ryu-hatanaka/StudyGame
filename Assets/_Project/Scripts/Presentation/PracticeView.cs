@@ -20,7 +20,8 @@ namespace StudyRPG.Presentation
             "BattleStage",
             "BattleNextButton",
             "BattleFinishButton",
-            "BattleBackButton"
+            "BattleBackButton",
+            "BattleHelpButton"
         };
 
         private static readonly string[] ConfirmationElements =
