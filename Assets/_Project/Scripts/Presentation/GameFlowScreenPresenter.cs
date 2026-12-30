@@ -51,6 +51,7 @@ namespace StudyRPG.Presentation
                 return;
             }
 
+            GameAudio.EnterScreen(MusicId.Home);
             ScreenUiBuilder ui = ScreenUiBuilder.Create(
                 _screenKind + "Canvas",
                 GameFlowRuntime.JapaneseFont,
@@ -91,6 +92,7 @@ namespace StudyRPG.Presentation
             }
             else if (_help != null && _help.IsOpen)
             {
+                GameAudio.Play(SoundId.Back);
                 _help.Close();
             }
         }

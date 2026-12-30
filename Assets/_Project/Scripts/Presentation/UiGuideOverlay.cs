@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using StudyRPG.Application;
+using StudyRPG.Domain;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -102,6 +103,7 @@ namespace StudyRPG.Presentation
         {
             if (IsOpen)
             {
+                GameAudio.Play(SoundId.Back);
                 _run.MoveBack();
                 ShowPageOrClose();
             }
@@ -112,6 +114,7 @@ namespace StudyRPG.Presentation
         {
             if (IsOpen)
             {
+                GameAudio.Play(SoundId.Button);
                 _run.MoveNext();
                 ShowPageOrClose();
             }
@@ -122,6 +125,7 @@ namespace StudyRPG.Presentation
         {
             if (IsOpen)
             {
+                GameAudio.Play(SoundId.Back);
                 _run.Skip();
                 ShowPageOrClose();
             }

@@ -39,6 +39,8 @@ namespace StudyRPG.Presentation.Editor
         private const int STRENGTH_SCOPE_REVISION = 10;
         // 「2つ選ぶ」問題の答え方の札と「回答する」を加えた版。
         private const int FORMAT_REVISION = 11;
+        // 版12はホームの設定だけへ、BGMと効果音の欄を追加する。
+        private const int SOUND_REVISION = 12;
         private const float DESIGN_HEIGHT = 1920f;
 
         // 1080x1920で各ボタンが高さ132を保ち、互いに重ならない縦アンカー。
@@ -408,7 +410,9 @@ namespace StudyRPG.Presentation.Editor
                 bool isHome = string.Equals(root.name, "Home", StringComparison.Ordinal);
                 bool isBootstrap = string.Equals(root.name, "Bootstrap", StringComparison.Ordinal);
                 bool hasRivalElements = !isBootstrap;
-                int requiredRevision = hasRivalElements ? FORMAT_REVISION : POLISH_REVISION;
+                int requiredRevision = isHome
+                    ? SOUND_REVISION
+                    : hasRivalElements ? FORMAT_REVISION : POLISH_REVISION;
                 if (screenPrefab.ReadabilityRevision >= requiredRevision)
                 {
                     return;
@@ -477,9 +481,14 @@ namespace StudyRPG.Presentation.Editor
                     ScreenUiPolisher.AddStrengthScope(root, font);
                 }
 
-                if (hasRivalElements)
+                if (hasRivalElements && screenPrefab.ReadabilityRevision < FORMAT_REVISION)
                 {
                     ScreenUiPolisher.AddFormatElements(root, font);
+                }
+
+                if (isHome)
+                {
+                    ScreenUiPolisher.AddSoundElements(root, font);
                 }
 
                 screenPrefab.SetReadabilityRevision(requiredRevision);
