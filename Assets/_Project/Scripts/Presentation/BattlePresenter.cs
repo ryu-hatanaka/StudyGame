@@ -38,12 +38,14 @@ namespace StudyRPG.Presentation
             BattleMode battleMode = GameFlowRuntime.CurrentBattleMode;
             if (battleMode == BattleMode.Practice)
             {
+                GameAudio.EnterSilence();
                 enabled = false;
                 gameObject.AddComponent<PracticePresenter>()
                     .Initialize(_battleBackground, _screenPrefab);
                 return;
             }
 
+            GameAudio.EnterScreen(MusicId.Battle);
             string unitId = GameFlowRuntime.Flow.SelectedUnitId;
             IReadOnlyList<QuestionData> questions;
             if (battleMode == BattleMode.Review)
@@ -171,8 +173,11 @@ namespace StudyRPG.Presentation
             if (_guide != null && _guide.IsOpen)
             {
                 _guide.MoveBack();
+                return;
             }
-            else if (_help != null && _help.IsOpen)
+
+            GameAudio.Play(SoundId.Back);
+            if (_help != null && _help.IsOpen)
             {
                 _help.Close();
             }
@@ -197,6 +202,7 @@ namespace StudyRPG.Presentation
             }
 
             _isAnswerLocked = false;
+            GameAudio.CancelSecondSound();
             _battleView.ShowQuestion(
                 question,
                 _battleSession.CurrentQuestionIndex,
@@ -227,6 +233,7 @@ namespace StudyRPG.Presentation
                 return;
             }
 
+            GameAudio.Play(SoundId.Tactic);
             _battleSession.SelectTactic(
                 _battleSession.Tactic == tactic ? BattleTactic.None : tactic);
             _battleView.ShowTactics(_battleSession);
@@ -269,6 +276,7 @@ namespace StudyRPG.Presentation
                 return;
             }
 
+            GameAudio.PlayAnswer(SoundRules.GetAnswerSounds(answer));
             QuestionData currentQuestion = _battleSession.Questions[
                 _battleSession.CurrentQuestionIndex];
             _battleView.ShowAnswerFeedback(

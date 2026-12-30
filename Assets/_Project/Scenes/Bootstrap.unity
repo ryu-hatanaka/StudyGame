@@ -165,6 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _screenPrefab: {fileID: 2485341862308849892, guid: d0915a2ef8637f542bd1d1124341a2c1, type: 3}
   _questionCatalog: {fileID: 11400000, guid: b634971f10be2984dab017ff4833b2c8, type: 2}
+  _soundCatalog: {fileID: 11400000, guid: 76bf989a88c2cff4c964bcc539eb7940, type: 2}
   _japaneseFont: {fileID: 11400000, guid: dc49c57ec52868d4b9f8376029a65e30, type: 2}
   _japaneseSourceFont: {fileID: 12800000, guid: 69f9781e7ab12ac40a401f2ef1daefd6, type: 3}
   _bootstrapBackground: {fileID: 21300000, guid: 184139f409c59de4b9367aac88bac3a3, type: 3}

@@ -1,4 +1,5 @@
 using System;
+using StudyRPG.Domain;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -68,7 +69,11 @@ namespace StudyRPG.Presentation
 
             _titleLabel.text = title;
             _detailLabel.text = detail;
-            _button.onClick.AddListener(delegate { onClick(); });
+            _button.onClick.AddListener(delegate
+            {
+                GameAudio.Play(SoundId.Button);
+                onClick();
+            });
         }
 
         /// <summary>科目アイコンと習熟度（0～100）を表示します。</summary>

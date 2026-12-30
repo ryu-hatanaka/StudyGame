@@ -19,6 +19,7 @@ namespace StudyRPG.Presentation
             "ゲームの準備ができませんでした。\n「再試行」を押して、\nもう一度お試しください。";
 
         [SerializeField] private QuestionCatalogAsset _questionCatalog;
+        [SerializeField] private SoundCatalogAsset _soundCatalog;
         [SerializeField] private TMP_FontAsset _japaneseFont;
         [SerializeField] private Font _japaneseSourceFont;
         [SerializeField] private Sprite _bootstrapBackground;
@@ -34,6 +35,7 @@ namespace StudyRPG.Presentation
         /// <summary>起動画面を構築して初期化を開始します。</summary>
         private void Start()
         {
+            GameAudio.Initialize(_soundCatalog);
             _resolvedJapaneseFont = ResolveJapaneseFont();
             ScreenUiBuilder ui = ScreenUiBuilder.Create(
                 "BootstrapCanvas",

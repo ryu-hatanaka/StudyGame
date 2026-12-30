@@ -1,4 +1,6 @@
 using System;
+using StudyRPG.Application;
+using StudyRPG.Domain;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -140,7 +142,7 @@ namespace StudyRPG.Presentation
             return label;
         }
 
-        /// <summary>Prefab内の固定ボタンへ表示内容とクリック処理を設定します。</summary>
+        /// <summary>Prefab内の固定ボタンへ表示内容、押したときの音、クリック処理を設定します。</summary>
         public Button AddButton(string name, string labelText, Action onClick)
         {
             if (onClick == null)
@@ -163,7 +165,16 @@ namespace StudyRPG.Presentation
                 label.font = _font;
             }
 
-            button.onClick.AddListener(delegate { onClick(); });
+            SoundId? sound = SoundRules.GetButtonSound(name);
+            button.onClick.AddListener(delegate
+            {
+                if (sound != null)
+                {
+                    GameAudio.Play(sound.Value);
+                }
+
+                onClick();
+            });
             return button;
         }
 

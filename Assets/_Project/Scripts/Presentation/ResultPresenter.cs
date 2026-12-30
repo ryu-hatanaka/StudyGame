@@ -98,6 +98,12 @@ namespace StudyRPG.Presentation
             IReadOnlyList<BadgeStatus> newBadges;
             ProgressApplyResult applyResult = ApplyProgress(battleResult, out newBadges);
             ShowNewBadges(ui, newBadges);
+            GameAudio.EnterResult(
+                SoundRules.GetBattleResultSounds(
+                    battleResult,
+                    applyResult != null && applyResult.LevelResult.LevelUps > 0,
+                    newBadges.Count > 0),
+                MusicId.Home);
             statusCard.SetActive(applyResult == null);
             if (applyResult != null)
             {
@@ -144,6 +150,7 @@ namespace StudyRPG.Presentation
         /// <summary>練習の正解数、正答率、EXP、間違えた問題と、解き直しの操作を表示します。進捗は回答ごとに保存済みです。</summary>
         private void BuildPracticeResult(PracticeRun practiceRun)
         {
+            GameAudio.EnterSilence();
             PracticeSession session = practiceRun.Session;
             PlayerProgress player = GameFlowRuntime.SaveData.player;
             long requiredExp = LevelProgression.GetRequiredExp(player.level);

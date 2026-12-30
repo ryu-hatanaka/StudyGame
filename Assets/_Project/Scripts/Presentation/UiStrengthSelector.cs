@@ -38,6 +38,7 @@ namespace StudyRPG.Presentation
                 RivalStrength strength = (RivalStrength)index;
                 _buttons[index].onClick.AddListener(delegate
                 {
+                    GameAudio.Play(SoundId.Button);
                     Show(strength);
                     onSelected(strength);
                 });

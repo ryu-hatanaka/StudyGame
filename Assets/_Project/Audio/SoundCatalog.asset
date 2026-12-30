@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9657a49c228da34a9f1d242d6eba5a8, type: 3}
+  m_Name: SoundCatalog
+  m_EditorClassIdentifier: StudyRPG.Infrastructure::StudyRPG.Infrastructure.SoundCatalogAsset
+  _music:
+  - id: 1
+    clip: {fileID: 8300000, guid: 288b058ddd49d754fb9b79e013aa9f67, type: 3}
+  - id: 2
+    clip: {fileID: 8300000, guid: dcc1a3022e01a2b4ca95c58611192ad9, type: 3}
+  _sounds:
+  - id: 0
+    clip: {fileID: 8300000, guid: f763e35e77ebbe842969a50105104cc0, type: 3}
+  - id: 1
+    clip: {fileID: 8300000, guid: e2c6dc5122be3054cbd2a891be7261d6, type: 3}
+  - id: 2
+    clip: {fileID: 8300000, guid: 865180b9dbe2b4e409c034e6492f95a8, type: 3}
+  - id: 3
+    clip: {fileID: 8300000, guid: 40e41d70bba50894bae3877d00040dac, type: 3}
+  - id: 4
+    clip: {fileID: 8300000, guid: 4cad1988c384452438f9d07fd1365a5b, type: 3}
+  - id: 5
+    clip: {fileID: 8300000, guid: 08ab3f29d6b2e3849a9d589a3480808d, type: 3}
+  - id: 6
+    clip: {fileID: 8300000, guid: 5b7d1c506486eec47830d68c35f8c0a4, type: 3}
+  - id: 7
+    clip: {fileID: 8300000, guid: eaf2b32f9f16eb74bb9e94d483aa2ab4, type: 3}
+  - id: 8
+    clip: {fileID: 8300000, guid: d0ac2114ea68f034aa8134b299978932, type: 3}
+  - id: 9
+    clip: {fileID: 8300000, guid: 6928fb369e3015847bff033087a90c56, type: 3}
+  - id: 10
+    clip: {fileID: 8300000, guid: ab40b0bbeaf518f4c972d2428aa01954, type: 3}
+  - id: 11
+    clip: {fileID: 8300000, guid: 499be0728ca5be44db70b6dd675a441a, type: 3}
+  - id: 12
+    clip: {fileID: 8300000, guid: 4b82b33699349214daea6279a2ad3e25, type: 3}

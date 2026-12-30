@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace StudyRPG.Presentation
 {
-    /// <summary>ホームの上に開く設定です。進捗のリセットと、リセット前への復元を確認付きで行います。</summary>
+    /// <summary>ホームの上に開く設定です。音の設定と、進捗のリセットと、リセット前への復元を確認付きで行います。</summary>
     internal sealed class HomeSettingsOverlay
     {
         private static readonly string[] PageNames =
@@ -32,6 +32,7 @@ namespace StudyRPG.Presentation
             ui.AddButton("HomeSettingsButton", "設定", Open);
 
             ui.AddLabel("SettingsMenuTitle", "設定");
+            new SoundSettingsPanel(ui, GameAudio.Settings);
             ui.AddButton("SettingsResetButton", "進捗をリセット", OpenResetPage);
             _statusText = ui.AddLabel("SettingsStatus", "");
             ui.AddButton("SettingsCloseButton", "閉じる", Close);
