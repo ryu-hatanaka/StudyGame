@@ -177,11 +177,11 @@ namespace StudyRPG.Tests.EditMode
             QuestionData pickTwo = CreateQuestion("b", QuestionFormat.PickTwo);
             QuestionData trueFalse = CreateQuestion("c", QuestionFormat.TrueFalse);
 
-            Assert.That(QuestionText.GetReview(single), Is.EqualTo("・問題\n正解: 2. イ\n解説: 理由"));
-            Assert.That(QuestionText.GetReview(pickTwo), Is.EqualTo("・問題\n正解: 2. イ\n正解: 4. エ\n解説: 理由"));
+            Assert.That(QuestionText.GetReview(single), Is.EqualTo("・問題\n正解: イ\n解説: 理由"));
+            Assert.That(QuestionText.GetReview(pickTwo), Is.EqualTo("・問題\n正解: イ\n正解: エ\n解説: 理由"));
             Assert.That(
                 QuestionText.GetReview(trueFalse),
-                Is.EqualTo("・問題\nA○ 記述1\nB× 記述2\nC○ 記述3\n正解: 2. A○ B× C○\n解説: 理由"));
+                Is.EqualTo("・問題\nA○ 記述1\nB× 記述2\nC○ 記述3\n正解: A○ B× C○\n解説: 理由"));
         }
 
         /// <summary>2つの形式の案内は1枚ずつで、「あそび方」にも説明があることを確認します。</summary>

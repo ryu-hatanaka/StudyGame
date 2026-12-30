@@ -142,7 +142,7 @@ namespace StudyRPG.Presentation
             _explanationText.text =
                 (isCorrect
                     ? ""
-                    : QuestionText.GetCorrectAnswer(question) + "\n") +
+                    : _questionPanel.GetCorrectAnswer() + "\n") +
                 "解説: " + question.explanation;
             _nextButton.GetComponentInChildren<TextMeshProUGUI>(true).text =
                 session.IsFinished ? "結果を見る" : "次の問題へ";

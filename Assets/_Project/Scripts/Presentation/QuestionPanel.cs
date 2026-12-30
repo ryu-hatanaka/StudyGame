@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace StudyRPG.Presentation
 {
-    /// <summary>対戦と練習で共通の、問題文、選択肢、「回答する」ボタンを、問題の形式に合わせて表示します。</summary>
+    /// <summary>対戦と練習で共通の、問題文、選択肢、「回答する」ボタンを、問題の形式に合わせて表示します。選択肢を並べ替えるのはこの中だけで、外とは問題データの選択肢番号でやり取りします。</summary>
     internal sealed class QuestionPanel
     {
         private const float QUESTION_FONT_SIZE = 48f;
@@ -32,6 +32,7 @@ namespace StudyRPG.Presentation
         private readonly UiChoiceButton[] _choiceViews =
             new UiChoiceButton[QuestionCsvSchema.CHOICE_COUNT];
         private QuestionData _question;
+        private ChoiceOrder _choiceOrder;
         private float _nextGuardEndTime;
 
         /// <summary>画面の部品へ、選択と回答の操作を結び付けます。</summary>
@@ -47,10 +48,10 @@ namespace StudyRPG.Presentation
             _confirmButton = ui.AddButton("AnswerConfirmButton", "回答する", onAnswerConfirmed);
             for (int index = 0; index < _choiceButtons.Length; index++)
             {
-                int choiceIndex = index;
+                int position = index;
                 string name = "BattleChoice" + index;
                 _choiceButtons[index] =
-                    ui.AddButton(name, "", delegate { onChoiceSelected(choiceIndex); });
+                    ui.AddButton(name, "", delegate { onChoiceSelected(_choiceOrder.GetChoiceIndex(position)); });
                 _choiceViews[index] = ui.Get<UiChoiceButton>(name);
             }
         }
@@ -72,10 +73,17 @@ namespace StudyRPG.Presentation
                 delegate(Button button) { return (RectTransform)button.transform; });
         }
 
-        /// <summary>新しい問題を、何も選んでいない状態で表示します。</summary>
+        /// <summary>画面と同じ番号を付けた、正解の文を返します。</summary>
+        public string GetCorrectAnswer()
+        {
+            return QuestionText.GetCorrectAnswer(_question, _choiceOrder);
+        }
+
+        /// <summary>新しい問題を、何も選んでいない状態で表示します。選択肢の並びはここで1回だけ決めます。</summary>
         public void Show(QuestionData question)
         {
             _question = question;
+            _choiceOrder = ChoiceOrder.CreateShuffled(question.choices.Length);
             SelectedChoices = default(ChoiceSet);
             _hintBadge.SetActive(question.format == QuestionFormat.PickTwo);
             ShowProblem(false);
@@ -122,20 +130,21 @@ namespace StudyRPG.Presentation
             bool isPickTwo = _question.format == QuestionFormat.PickTwo;
             _nextGuardEndTime = isPickTwo ? Time.unscaledTime + NEXT_GUARD_SECONDS : 0f;
             ChoiceSet correctChoices = _question.GetCorrectChoices();
-            for (int index = 0; index < _choiceViews.Length; index++)
+            for (int position = 0; position < _choiceOrder.Count; position++)
             {
-                bool isSelected = selectedChoices.Contains(index);
-                if (correctChoices.Contains(index))
+                int choiceIndex = _choiceOrder.GetChoiceIndex(position);
+                bool isSelected = selectedChoices.Contains(choiceIndex);
+                if (correctChoices.Contains(choiceIndex))
                 {
-                    _choiceViews[index].ShowCorrect(isPickTwo && isSelected);
+                    _choiceViews[position].ShowCorrect(isPickTwo && isSelected);
                 }
                 else if (isSelected)
                 {
-                    _choiceViews[index].ShowWrong();
+                    _choiceViews[position].ShowWrong();
                 }
                 else
                 {
-                    _choiceViews[index].ShowDimmed();
+                    _choiceViews[position].ShowDimmed();
                 }
             }
 
@@ -150,11 +159,11 @@ namespace StudyRPG.Presentation
         /// <summary>ライバルが選んだすべての選択肢に札を付けます。</summary>
         public void ShowRivalChoices(ChoiceSet rivalChoices)
         {
-            for (int index = 0; index < _choiceViews.Length; index++)
+            for (int position = 0; position < _choiceOrder.Count; position++)
             {
-                if (rivalChoices.Contains(index))
+                if (rivalChoices.Contains(_choiceOrder.GetChoiceIndex(position)))
                 {
-                    _choiceViews[index].ShowRivalAnswer();
+                    _choiceViews[position].ShowRivalAnswer();
                 }
             }
         }
@@ -163,16 +172,17 @@ namespace StudyRPG.Presentation
         private void RefreshSelection()
         {
             bool isFull = SelectedChoices.Count >= _question.RequiredChoiceCount;
-            for (int index = 0; index < _question.choices.Length; index++)
+            for (int position = 0; position < _choiceOrder.Count; position++)
             {
-                _choiceViews[index].ShowChoice(GetChoiceText(index));
-                if (SelectedChoices.Contains(index))
+                int choiceIndex = _choiceOrder.GetChoiceIndex(position);
+                _choiceViews[position].ShowChoice(GetChoiceText(choiceIndex));
+                if (SelectedChoices.Contains(choiceIndex))
                 {
-                    _choiceViews[index].ShowSelected();
+                    _choiceViews[position].ShowSelected();
                 }
                 else if (isFull)
                 {
-                    _choiceViews[index].ShowDimmed();
+                    _choiceViews[position].ShowDimmed();
                 }
             }
 

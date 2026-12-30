@@ -161,6 +161,7 @@ namespace StudyRPG.Application
                     BATTLE_SECTION,
                     "対戦の流れ",
                     "選んだ単元から、最大" + config.MaxQuestionCount + "問が出ます。" +
+                    "選択肢の並びは、出題のたびに変わります。" +
                     "ライバルも同じ問題に答えます。" +
                     "途中でやめると、その対戦の結果は記録されません。"),
                 new HelpTopic(

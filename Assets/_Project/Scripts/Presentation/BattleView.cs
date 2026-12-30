@@ -307,7 +307,7 @@ namespace StudyRPG.Presentation
                 : new Color(0.68f, 0.17f, 0.2f);
             string correctAnswer = isCorrect
                 ? ""
-                : QuestionText.GetCorrectAnswer(question) + "\n";
+                : _questionPanel.GetCorrectAnswer() + "\n";
             _explanationText.text = correctAnswer + "解説: " + question.explanation;
             _nextButton.gameObject.SetActive(true);
         }

@@ -36,23 +36,26 @@ namespace StudyRPG.Application
             return string.Join(" ", marks);
         }
 
-        /// <summary>正解の番号と選択肢を返します。正解が2つなら2行になります。</summary>
-        public static string GetCorrectAnswer(QuestionData question)
+        /// <summary>正解の選択肢を返します。正解が2つなら2行になります。</summary>
+        /// <param name="order">画面に出ている並びです。指定すると、画面と同じ番号を付けて画面の順に並べます。</param>
+        public static string GetCorrectAnswer(QuestionData question, ChoiceOrder order = null)
         {
             ChoiceSet correctChoices = question.GetCorrectChoices();
             List<string> lines = new List<string>();
-            for (int index = 0; index < question.choices.Length; index++)
+            for (int position = 0; position < question.choices.Length; position++)
             {
-                if (correctChoices.Contains(index))
+                int choiceIndex = order == null ? position : order.GetChoiceIndex(position);
+                if (correctChoices.Contains(choiceIndex))
                 {
-                    lines.Add("正解: " + (index + 1) + ". " + GetChoiceText(question, index));
+                    string number = order == null ? "" : (position + 1) + ". ";
+                    lines.Add("正解: " + number + GetChoiceText(question, choiceIndex));
                 }
             }
 
             return string.Join("\n", lines);
         }
 
-        /// <summary>振り返りに載せる、問題文、記述と正しい○×、正解、解説を返します。</summary>
+        /// <summary>振り返りに載せる、問題文、記述と正しい○×、正解、解説を返します。並びは出題のたびに変わるため、番号は付けません。</summary>
         public static string GetReview(QuestionData question)
         {
             List<string> lines = new List<string> { "・" + question.questionText };
